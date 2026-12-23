@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-accent="lime" data-geo="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CorreQueDá — Feito para os estudantes da EREM Martins Júnior</title>
+<meta name="claude:search" content="Painel de estudos para estudantes de Pernambuco: radar de Enem, SSA da UPE, SiSU, ProUni, Fies, Ganhe o Mundo e intercâmbios, calendário com lembretes, plano de estudo completo feito por IA, cronômetro, mascotes que evoluem com atividades e uma vaquinha guia chamada Mimu que ensina a usar o app. Lembra um app de organização de estudos e editais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f7f4ee;--side:#f2eee6;--card:#fff;--soft:#faf8f4;--inp:#f4f1ea;--tx:#18181b;--mu:#5c5c66;--bd:rgba(24,24,27,.1);--bd2:rgba(24,24,27,.2);--sh:0 8px 30px rgba(24,24,27,.05);--dk:#141416;--dkt:#f9fafb;--ac:#d9f941;--acs:rgba(217,249,65,.28);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="pastel"]){--bg:#0f1012;--side:#141518;--card:#1a1c20;--soft:#22252b;--inp:#252830;--tx:#f4f4f6;--mu:#a1a1aa;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.2);--sh:0 10px 30px rgba(0,0,0,.3);--dk:#09090b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1012;--side:#141518;--card:#1a1c20;--soft:#22252b;--inp:#252830;--tx:#f4f4f6;--mu:#a1a1aa;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.2);--sh:0 10px 30px rgba(0,0,0,.3);--dk:#09090b;color-scheme:dark}
+:root[data-theme="pastel"]{--bg:#f4effa;--side:#ebe4f6;--card:#fffdfe;--soft:#f8f3fc;--inp:#f1e9f8;--tx:#251d33;--mu:#685c7a;--bd:rgba(74,46,110,.12);--bd2:rgba(74,46,110,.22);--sh:0 8px 30px rgba(98,68,138,.07);--dk:#241b35}
+html[data-accent=lilac]{--ac:#b9a7f8;--acs:rgba(185,167,248,.28)}
+html[data-accent=salmon]{--ac:#f8a98a;--acs:rgba(248,169,138,.28)}
+html[data-accent=blue]{--ac:#8acbff;--acs:rgba(138,203,255,.28)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);margin:0;min-height:100%;overflow-x:hidden;transition:background .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:25}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle at 90% 15%,var(--acs),transparent 30%),radial-gradient(circle at 8% 88%,var(--acs),transparent 28%);transition:opacity .3s}
+html[data-geo="1"] body::after{opacity:1}
+h1,h2,h3,h4,.fd{font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.card{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,background .3s}
+.hov{cursor:pointer}.hov:hover{transform:translateY(-2px);border-color:var(--bd2)}
+.soft{background:var(--soft);border:1px solid var(--bd)}
+.inp{background:var(--inp);border:1px solid var(--bd);color:var(--tx)}.inp:focus{outline:none;box-shadow:0 0 0 3px var(--acs)}
+.dk{background:var(--dk);color:var(--dkt)}
+.btn{background:var(--ac);color:#18181b;font-weight:700;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-1px);filter:brightness(.96)}
+.mu{color:var(--mu)}.bt{border-color:var(--bd)}.acs{background:var(--acs)}
+.nav{color:var(--mu);transition:.2s}.nav:hover{background:var(--soft);color:var(--tx)}
+.nav.on{background:var(--card);color:var(--tx);font-weight:600;border:1px solid var(--bd);box-shadow:var(--sh)}
+.tab{display:none}.tab.on{display:block;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.boca{transform-box:fill-box;transform-origin:center;animation:fala 1.3s ease-in-out infinite}
+@keyframes fala{0%,100%{transform:scaleY(.85)}25%{transform:scaleY(1.9) scaleX(.92)}50%{transform:scaleY(1.1)}75%{transform:scaleY(2.1) scaleX(.88)}}
+.float{animation:fl 3.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}
+.tour-hl{outline:3px solid var(--ac);outline-offset:4px;border-radius:20px;position:relative;z-index:15;box-shadow:0 0 0 9999px rgba(0,0,0,.3);scroll-margin-top:90px}
+.task{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:8px 10px;border-radius:14px;font-size:13px}
+.task:hover{background:var(--acs)}.task.done{opacity:.55;text-decoration:line-through}
+.task .bx{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:12px}
+.task.done .bx{background:var(--ac);border-color:var(--ac);color:#18181b}
+.day{aspect-ratio:1;border-radius:14px;position:relative;transition:.15s}.day:hover{background:var(--acs)}
+.day.today{background:var(--ac);color:#18181b;font-weight:800}.day.sel{outline:2px solid var(--tx)}
+.dot{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:9px;background:#f43f5e}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:9px}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#d9f941">
+<link rel="apple-touch-icon" href="/icon-192.png">
+</head>
+<body>
+<div id="ov" class="fixed inset-0 bg-black/40 z-30 hidden"></div>
+<div class="relative z-10 flex min-h-screen">
+
+<aside id="side" class="fixed lg:sticky top-0 left-0 h-screen w-72 flex flex-col justify-between p-5 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto" style="background:var(--side);border-right:1px solid var(--bd);padding-top:calc(1.25rem + env(safe-area-inset-top,0px))">
+  <div>
+    <div class="flex items-center justify-between mb-6">
+      <button onclick="switchTab('overview')" class="flex items-center gap-2.5 text-left">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center btn text-lg">✦</span>
+        <span><span class="fd font-extrabold text-xl leading-none block">CorreQueDá</span><span class="text-[10px] font-bold tracking-widest uppercase mu">📍 Feito para os estudantes da EREM Martins Júnior</span></span>
+      </button>
+      <button id="closeSide" class="lg:hidden p-2 rounded-xl soft mu" aria-label="Fechar menu">✕</button>
+    </div>
+    <div class="text-[10px] font-bold tracking-widest uppercase mu px-3 mb-2">Seu próximo passo</div>
+    <nav id="nav" class="space-y-1.5" aria-label="Menu principal"></nav>
+  </div>
+  <div class="px-3 mt-6"><button id="resetBtn" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold mb-2">♻️ Recomeçar do zero</button><button id="logoutBtn" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">🚪 Sair da conta</button><div id="acctName" class="text-[11px] mu text-center mt-1"></div></div>
+</aside>
+
+<div class="flex-1 flex flex-col min-w-0">
+<header class="sticky z-20 px-4 sm:px-8 py-3 backdrop-blur-md border-b bt" style="top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 85%,transparent)">
+  <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 flex-1 max-w-md">
+      <button id="openSide" class="lg:hidden p-2.5 rounded-2xl card" aria-label="Abrir menu">☰</button>
+      <input id="gs" type="text" placeholder="Buscar Enem, SSA, SiSU, intercâmbio..." class="inp w-full px-4 py-2.5 rounded-2xl text-sm">
+    </div>
+    <div class="flex items-center gap-2 relative">
+      <button id="hello" class="card hov px-3.5 py-2.5 rounded-2xl text-sm font-semibold hidden sm:block"></button><button onclick="tourGo(0)" class="card hov px-3.5 py-2.5 rounded-2xl text-sm font-semibold" title="Guia da Mimu">🐮 <span class="hidden sm:inline">Guia</span></button>
+      <button id="themeBtn" class="card hov px-3.5 py-2.5 rounded-2xl text-sm font-medium" title="Seu espaço, do seu jeito.">🎨 <span class="hidden sm:inline">Personalizar</span></button>
+      <button id="bell" class="card hov p-2.5 rounded-2xl relative" title="Alertas do radar" aria-label="Notificações">🔔<span id="bellDot" class="w-2 h-2 rounded-full bg-rose-500 absolute top-2 right-2"></span></button>
+      <div id="notif" class="hidden absolute right-0 top-14 w-80 max-w-[calc(100vw-2rem)] card rounded-3xl p-4 space-y-2">
+        <div class="font-bold text-sm">Alertas do radar</div>
+        <div id="notifList" class="space-y-1.5"></div>
+        <button onclick="switchTab('updates');$('#notif').classList.add('hidden')" class="btn w-full py-2 rounded-xl text-xs">Ver todas as atualizações</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 px-4 sm:px-8 py-6 sm:py-8"><div class="max-w-6xl mx-auto">
+
+<!-- VISÃO GERAL -->
+<section id="tab-overview" class="tab on space-y-6"><div id="helloBig" class="fd font-extrabold text-2xl"></div>
+  <div class="card rounded-[28px] p-6 sm:p-8"><div class="grid lg:grid-cols-12 gap-6 items-center">
+    <div class="lg:col-span-7 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full soft text-[11px] font-bold tracking-wider uppercase"><span class="w-2 h-2 rounded-full" style="background:var(--ac)"></span>Radar diário · Pernambuco &amp; Brasil</div>
+      <h1 class="fd font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.08]">Para quem vive no modo ‘depois eu vejo’ e sempre se arrepende.</h1>
+      <p class="text-sm sm:text-base mu max-w-xl">Um app pra não perder data de concurso e estudar sem caos.<br>Ele te lembra do que importa, organiza seu dia e te salva daquele famoso “ué, já abriu inscrição?”</p>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="tourGo(0)" class="btn px-5 py-3 rounded-2xl text-sm">🐮 Tour com a Mimu</button>
+        <button onclick="switchTab('opportunities')" class="soft px-5 py-3 rounded-2xl text-sm font-semibold hover:opacity-80">Explorar oportunidades</button>
+        <button onclick="switchTab('study')" class="soft px-5 py-3 rounded-2xl text-sm font-semibold hover:opacity-80">Meu estudo</button>
+      </div>
+    </div>
+    <div class="lg:col-span-5"><div class="soft rounded-3xl p-5 space-y-4">
+      <div class="flex items-center gap-4">
+        <button onclick="tourGo(0)" class="float shrink-0 p-2 rounded-3xl acs border bt" aria-label="Falar com a Mimu" title="Clique na Mimu!"><span id="mimuBig"></span></button>
+        <div class="card rounded-2xl p-3.5 flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider mu mb-1">Oi, eu sou a Mimu!</div>
+          <p id="speech" class="text-sm font-medium leading-snug"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2" id="steps"></div>
+    </div></div>
+  </div></div>
+
+  <div id="sumCards" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div onclick="switchTab('opportunities')" class="card hov rounded-3xl p-5"><div class="text-2xl mb-2">🧭</div><div class="text-xs mu font-medium">Oportunidades no radar</div><div class="fd font-extrabold text-3xl">08</div><div class="text-xs mu">caminhos para explorar ↗</div></div>
+    <div onclick="switchTab('updates')" class="card hov rounded-3xl p-5"><div class="text-2xl mb-2">📰</div><div class="text-xs mu font-medium">Publicações recentes</div><div class="fd font-extrabold text-3xl">04</div><div class="text-xs mu">fontes oficiais ↗</div></div>
+    <div onclick="switchTab('opportunities');filterOpp('Intercâmbios')" class="card hov rounded-3xl p-5"><div class="text-2xl mb-2">🌍</div><div class="text-xs mu font-medium">Além das fronteiras</div><div class="fd font-extrabold text-3xl">02</div><div class="text-xs mu">programas de intercâmbio ↗</div></div>
+    <div onclick="toast('Todo card tem um link para a fonte oficial 🛡️')" class="hov rounded-3xl p-5 text-[#141416]" style="background:#8acbff"><div class="text-2xl mb-2">🛡️</div><div class="fd font-extrabold text-lg leading-tight">Informação com origem.</div><div class="text-xs font-medium opacity-80 mt-1">Links oficiais. Sem achismos.</div></div>
+  </div>
+
+  <div class="space-y-4">
+    <div class="flex items-end justify-between gap-4"><div><div class="text-[11px] font-bold tracking-widest uppercase mu">O futuro tem mais de um caminho</div><h2 class="fd font-extrabold text-2xl sm:text-3xl">No seu radar.</h2></div>
+    <button onclick="switchTab('opportunities')" class="text-sm font-semibold underline underline-offset-4">Ver todas</button></div>
+    <div id="ovGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </div>
+</section>
+
+<!-- OPORTUNIDADES -->
+<section id="tab-opportunities" class="tab space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div><div class="text-[11px] font-bold tracking-widest uppercase mu">Monitoramento oficial</div><h2 class="fd font-extrabold text-3xl">Oportunidades.</h2><p class="text-sm mu mt-1">Toque num cartão para ver detalhes, favoritar ou criar um lembrete.</p></div>
+    <div id="filters" class="flex flex-wrap gap-2"></div>
+  </div>
+  <div id="oppGrid" class="grid md:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- ATUALIZAÇÕES -->
+<section id="tab-updates" class="tab space-y-6">
+  <div class="flex items-end justify-between gap-4"><div><div class="text-[11px] font-bold tracking-widest uppercase mu">Direto da fonte</div><h2 class="fd font-extrabold text-3xl">Últimas do radar.</h2><p class="text-sm mu mt-1">Atalhos para os portais oficiais. Sempre confira o edital.</p></div>
+  <button onclick="toast('Radar conferido com as fontes oficiais!')" class="card hov p-3 rounded-2xl" title="Atualizar lista">🔄</button></div>
+  <div id="updList" class="space-y-3"></div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section id="tab-calendar" class="tab space-y-6">
+  <div><div class="text-[11px] font-bold tracking-widest uppercase mu">Um passo de cada vez</div><h2 class="fd font-extrabold text-3xl">Seu calendário.</h2><p class="text-sm mu mt-1">Toque num dia para anotar um lembrete. Nenhuma data de prova é presumida: confira no edital.</p></div>
+  <div class="grid lg:grid-cols-12 gap-5">
+    <div class="lg:col-span-7 card rounded-[28px] p-6">
+      <div class="flex items-center justify-between mb-5"><h3 id="calTitle" class="fd font-extrabold text-xl"></h3>
+        <div class="flex gap-2"><button id="prevM" class="w-9 h-9 rounded-full soft" aria-label="Mês anterior">‹</button><button id="nextM" class="w-9 h-9 rounded-full soft" aria-label="Próximo mês">›</button></div></div>
+      <div class="grid grid-cols-7 gap-2 text-center text-[11px] font-bold mu mb-2"><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div><div>DOM</div></div>
+      <div id="calDays" class="grid grid-cols-7 gap-2 text-center text-sm font-medium"></div>
+      <div id="dayPanel" class="hidden soft rounded-2xl p-4 mt-4 space-y-2">
+        <div id="dayLabel" class="text-sm font-bold"></div>
+        <textarea id="dayNote" rows="2" class="inp w-full px-3 py-2 rounded-xl text-sm resize-none" placeholder="Ex.: conferir edital do SSA"></textarea>
+        <div class="flex gap-2"><button id="daySave" class="btn px-4 py-2 rounded-xl text-xs">Salvar lembrete</button><button id="dayDel" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Apagar</button></div>
+      </div>
+    </div>
+    <div class="lg:col-span-5 rounded-[28px] p-6 text-[#18181b] space-y-3" style="background:#f8a98a">
+      <h3 class="fd font-extrabold text-2xl leading-tight">Nada de perder um prazo.</h3>
+      <p class="text-sm opacity-85">Confira o cronograma atualizado no edital oficial antes de enviar documentos.</p>
+      <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem" target="_blank" rel="noopener" class="flex justify-between px-4 py-3 rounded-2xl bg-white/45 hover:bg-white/65 font-semibold text-sm"><span>Enem · Inep</span><span>↗</span></a>
+      <a href="http://processodeingresso.upe.pe.gov.br/" target="_blank" rel="noopener" class="flex justify-between px-4 py-3 rounded-2xl bg-white/45 hover:bg-white/65 font-semibold text-sm"><span>SSA · UPE</span><span>↗</span></a>
+      <a href="https://www.educacao.pe.gov.br/" target="_blank" rel="noopener" class="flex justify-between px-4 py-3 rounded-2xl bg-white/45 hover:bg-white/65 font-semibold text-sm"><span>Ganhe o Mundo &amp; PE no Campus</span><span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAVORITOS -->
+<section id="tab-favorites" class="tab space-y-6">
+  <div><div class="text-[11px] font-bold tracking-widest uppercase mu">Acompanhe de perto</div><h2 class="fd font-extrabold text-3xl">Meus favoritos.</h2><p class="text-sm mu mt-1">As oportunidades que você salvou para não perder nenhum detalhe.</p></div>
+  <div id="favBox"></div>
+</section>
+
+<section id="tab-saved" class="tab space-y-6"><div><div class="text-[11px] font-bold tracking-widest uppercase mu">Tudo guardado</div><h2 class="fd font-extrabold text-3xl">Meus salvos.</h2><p class="text-sm mu mt-1">Planos e pesquisas feitas com a IA ficam salvos neste navegador.</p></div><div id="savedBox" class="space-y-6"></div></section>
+<!-- MEU ESTUDO -->
+<section id="tab-study" class="tab space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div><div class="text-[11px] font-bold tracking-widest uppercase mu">✦ Aprender tem que fazer sentido para você</div><h2 class="fd font-extrabold text-3xl mt-1">Seu jeito de estudar.</h2></div>
+    <span class="px-3 py-1.5 rounded-full card text-xs font-bold w-fit">💾 Progresso salvo no navegador</span>
+  </div>
+  <div class="grid lg:grid-cols-12 gap-5">
+    <div id="planForm" class="lg:col-span-7 card rounded-[28px] p-6 space-y-4">
+      <div><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">01 · Orientador com IA</span><h3 class="fd font-extrabold text-xl mt-2">Monte um planejamento completo</h3><p class="text-xs mu mt-1">A IA cria 4 semanas, dia a dia, com tarefas que você marca ao concluir.</p></div>
+      <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pSubj">O que você quer estudar?</label>
+        <input id="pSubj" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Ex.: Matemática para o SSA 2, Redação do Enem..."></div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pExam">Para qual prova?</label>
+          <select id="pExam" class="inp w-full px-4 py-3 rounded-2xl text-sm"><option>Enem</option><option>SSA (UPE)</option><option>SiSU / ProUni</option><option>Seleção do Ganhe o Mundo</option><option>Escola / outra prova</option></select></div>
+        <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pLvl">Seu nível hoje</label>
+          <select id="pLvl" class="inp w-full px-4 py-3 rounded-2xl text-sm"><option>Iniciante</option><option selected>Intermediário</option><option>Avançado</option></select></div>
+      </div>
+      <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pDiff">Qual é a sua maior dificuldade?</label>
+        <textarea id="pDiff" rows="2" class="inp w-full px-4 py-3 rounded-2xl text-sm resize-none" placeholder="Descreva ou toque num atalho..."></textarea>
+        <div class="flex flex-wrap gap-2 mt-2" id="chips"></div></div>
+      <div class="grid sm:grid-cols-3 gap-3 items-end">
+        <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pTime">Tempo por dia</label>
+          <select id="pTime" class="inp w-full px-4 py-3 rounded-2xl text-sm"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">1 hora</option><option value="120">2 horas</option></select></div>
+        <div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pDays">Dias por semana</label>
+          <select id="pDays" class="inp w-full px-4 py-3 rounded-2xl text-sm"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+        <button id="genBtn" class="btn w-full py-3 rounded-2xl text-sm">Gerar plano ↗</button>
+      </div>
+      <div id="planOut" class="hidden soft rounded-2xl p-5 space-y-4"></div>
+    </div>
+
+    <div class="lg:col-span-5 card rounded-[28px] p-6 flex flex-col justify-between gap-5">
+      <div>
+        <div class="flex items-center justify-between mb-3"><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">02 · Seu mascote</span><span id="lvBadge" class="text-xs font-bold"></span></div>
+        <div id="mascotStage" class="rounded-3xl p-6 text-center border bt" style="background:var(--acs);color:#18181b">
+          <div id="mEmoji" class="text-6xl mb-2 float select-none"></div><div class="flex items-center justify-center gap-2"><div id="mName" class="fd font-extrabold text-lg"></div><button id="mRename" class="rounded-full w-7 h-7 text-xs bg-white/60" title="Trocar o nome" aria-label="Trocar o nome do mascote">✏️</button></div><div id="nameEdit" class="hidden mt-2"><div class="flex items-center justify-center gap-2"><input id="nameIn" maxlength="20" class="px-3 py-1.5 rounded-xl text-sm w-36 bg-white/80 text-[#18181b]" placeholder="Nome do mascote"><button id="nameOk" class="btn px-3 py-1.5 rounded-xl text-xs">Salvar</button></div></div><div id="mDesc" class="text-xs mt-1 opacity-70"></div><p id="mSpeech" class="text-xs italic mt-2"></p>
+        </div>
+        <div class="mt-4"><div class="flex justify-between text-xs font-semibold mb-1.5"><span>Evolução do mascote</span><span id="xpLabel"></span></div>
+          <div class="w-full h-3 rounded-full soft overflow-hidden"><div id="xpBar" class="h-full rounded-full transition-all duration-500" style="background:var(--ac);width:0"></div></div>
+          <div class="grid grid-cols-4 text-[10px] mu font-semibold mt-2 text-center"><span>Filhote</span><span>Aprendiz</span><span>Focado</span><span>Mestre</span></div></div>
+      </div>
+      <div class="space-y-3 pt-2 border-t bt">
+        <div class="text-[11px] font-bold uppercase tracking-wider mu">Escolha seu companheiro</div>
+        <div id="mPick" class="grid grid-cols-4 gap-2"></div><div class="text-[11px] font-bold uppercase tracking-wider mu">Estilo</div><div id="accPick" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center justify-between"><div id="bgPick" class="flex items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-wider mu">Fundo:</span></div>
+          <button id="testXp" class="text-[11px] font-semibold mu underline underline-offset-2">+15 min de teste</button></div>
+      </div>
+    </div>
+
+    <div id="evoCard" class="lg:col-span-12 card rounded-[28px] p-6 space-y-5"><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">Minha evolução e dedicação</span><div id="evoBody" class="space-y-5"></div></div>
+    <div id="actCard" class="lg:col-span-12 card rounded-[28px] p-6 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">03 · Atividades que fazem seu mascote evoluir</span><span class="text-xs mu">Toque quando concluir. Vale XP!</span></div><div id="actGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div></div>
+    <div id="timerCard" class="lg:col-span-6 card rounded-[28px] p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">04 · Cronômetro</span>
+        <div id="tModes" class="flex gap-1.5"></div></div>
+      <div class="text-center py-3"><div id="tDisp" class="fd font-extrabold text-6xl tabular-nums">25:00</div><p id="quote" class="text-sm mu italic mt-4 max-w-md mx-auto cursor-pointer" title="Toque para outra frase"></p></div>
+      <div class="flex justify-center gap-3"><button id="tToggle" class="btn px-6 py-3 rounded-2xl text-sm">Iniciar</button><button id="tReset" class="soft px-5 py-3 rounded-2xl text-sm font-semibold">Reiniciar</button></div>
+    </div>
+
+    <div id="retroCard" class="lg:col-span-6 card rounded-[28px] p-6 space-y-5">
+      <div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-1 rounded-full acs">05 · Retrospectiva</span><span class="text-xs mu font-medium">Semana atual</span></div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="soft rounded-2xl p-3.5"><div class="text-[11px] mu font-semibold">Total</div><div id="sTotal" class="fd font-extrabold text-2xl"></div></div>
+        <div class="soft rounded-2xl p-3.5"><div class="text-[11px] mu font-semibold">Sequência</div><div id="sStreak" class="fd font-extrabold text-2xl"></div></div>
+        <div class="soft rounded-2xl p-3.5"><div class="text-[11px] mu font-semibold">Nível</div><div id="sLevel" class="fd font-extrabold text-2xl"></div></div>
+      </div>
+      <div id="chart" class="h-32 flex items-end justify-between gap-2 pt-2"></div>
+    </div>
+  </div>
+</section>
+</div></main></div></div>
+
+<!-- Detalhe da oportunidade -->
+<div id="detail" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4"><div id="detailBox" class="card w-full max-w-md rounded-[32px] p-6 space-y-4 max-h-[90vh] overflow-auto"></div></div>
+
+<!-- Personalizar -->
+<div id="themeModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+  <div class="card w-full max-w-md rounded-[32px] p-6 space-y-5">
+    <div class="flex items-start justify-between gap-4"><div><h3 class="fd font-extrabold text-2xl">Seu espaço, do seu jeito.</h3><p class="text-sm mu mt-1">Tudo fica salvo neste navegador.</p></div><button id="closeTheme" class="p-2 rounded-full soft mu" aria-label="Fechar">✕</button></div>
+    <div><div class="text-xs font-bold uppercase tracking-wider mu mb-2">Aparência</div><div class="grid grid-cols-3 gap-2.5">
+      <button data-th="light" class="thb p-3 rounded-2xl border-2 border-transparent text-sm font-bold text-[#18181b]" style="background:#f7f4ee">☀️<br>Claro</button>
+      <button data-th="dark" class="thb p-3 rounded-2xl border-2 border-transparent text-sm font-bold text-white" style="background:#141518">🌙<br>Escuro</button>
+      <button data-th="pastel" class="thb p-3 rounded-2xl border-2 border-transparent text-sm font-bold text-[#251d33]" style="background:#ebe4f6">✨<br>Pastel</button></div></div>
+    <div><div class="text-xs font-bold uppercase tracking-wider mu mb-2">Cor de destaque</div><div class="flex gap-3">
+      <button data-ac="lime" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#d9f941" aria-label="Verde-limão"></button>
+      <button data-ac="lilac" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#b9a7f8" aria-label="Lilás"></button>
+      <button data-ac="salmon" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#f8a98a" aria-label="Salmão"></button>
+      <button data-ac="blue" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#8acbff" aria-label="Azul"></button></div></div>
+    <label class="soft rounded-2xl p-4 flex items-center justify-between cursor-pointer"><span><span class="block text-sm font-bold">Um toque de personalidade</span><span class="text-xs mu">Detalhes suaves no fundo</span></span><input id="geo" type="checkbox" checked class="w-5 h-5"></label>
+    <button id="saveTheme" class="dk w-full py-3.5 rounded-2xl font-bold text-sm">Ficou a minha cara ✓</button>
+  </div>
+</div>
+
+<!-- Guia da Mimu -->
+<div id="tour" class="hidden fixed z-[60] left-3 right-3 sm:left-auto sm:right-5 sm:w-[25rem] card rounded-3xl p-4 space-y-3" style="bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
+  <div class="flex items-center gap-3"><span id="mimuTour" class="shrink-0"></span>
+    <div class="flex-1 min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest mu">Guia da Mimu · <span id="tourN"></span></div><div id="tourT" class="fd font-extrabold text-base leading-tight"></div></div>
+    <button onclick="tourClose()" class="p-2 rounded-full soft mu" aria-label="Fechar guia">✕</button></div>
+  <p id="tourP" class="text-sm leading-relaxed"></p>
+  <div id="tourDots" class="flex flex-wrap gap-1.5"></div>
+  <div class="flex items-center gap-2"><button id="tourPrev" class="soft px-4 py-2 rounded-xl text-xs font-semibold">‹ Voltar</button><button id="tourNext" class="btn px-5 py-2 rounded-xl text-xs flex-1">Próximo ›</button><button id="tourIdxBtn" class="soft px-3 py-2 rounded-xl text-xs font-semibold">Índice</button></div>
+  <div id="tourIdx" class="hidden grid grid-cols-2 gap-1.5 max-h-44 overflow-auto"></div>
+</div>
+
+<div id="onb" class="hidden fixed inset-0 bg-black/50 z-[65] items-center justify-center p-4"><div class="card w-full max-w-md rounded-[32px] p-6 space-y-4"><div class="flex items-center gap-3"><span id="onbImg"></span><div><h3 class="fd font-extrabold text-2xl leading-tight">Vamos nos conhecer!</h3><p class="text-sm mu">Seus dados ficam salvos só neste navegador.</p></div></div><div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="onbName">Como você quer ser chamado(a)?</label><input id="onbName" maxlength="24" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Seu nome ou apelido"></div><div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="onbSerie">Qual é a sua série?</label><select id="onbSerie" class="inp w-full px-4 py-3 rounded-2xl text-sm"><option value="1">1º ano do Ensino Médio</option><option value="2">2º ano do Ensino Médio</option><option value="3">3º ano do Ensino Médio</option><option value="c">Já concluí o Ensino Médio</option></select></div><p class="text-xs mu">Mostramos só os concursos que combinam com a sua série. Você pode trocar quando quiser.</p><button id="onbOk" class="btn w-full py-3 rounded-2xl text-sm">Começar ↗</button></div></div>
+<button id="floatM" onclick="greet()" class="fixed right-4 z-40 rounded-full card p-2" style="bottom:calc(5rem + env(safe-area-inset-bottom,0px))" aria-label="Falar com meu mascote"></button>
+<div id="greet" class="hidden fixed z-[55] left-3 right-3 sm:left-5 sm:right-auto sm:w-[22rem] card rounded-3xl p-4" style="bottom:calc(.75rem + env(safe-area-inset-bottom,0px))"><div class="flex items-start gap-3"><span id="greetImg" class="shrink-0"></span><div class="flex-1 min-w-0"><div id="greetT" class="fd font-extrabold text-base"></div><p id="greetP" class="text-sm mt-1"></p></div><button onclick="closeGreet()" class="p-2 rounded-full soft mu" aria-label="Fechar">✕</button></div></div>
+<div id="toast" class="fixed right-5 dk px-4 py-3 rounded-2xl text-sm font-medium shadow-lg translate-y-20 opacity-0 transition-all duration-300 z-[70]" style="bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))"></div>
+
+<script id="appsrc" type="text/plain">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const __ACT=localStorage.getItem('cqd_active')||'',__kk=k=>__ACT&&k.indexOf('cqd_')===0&&k!=='cqd_active'&&k!=='cqd_users'?'u_'+__ACT+'_'+k:k;
+const store={get(k,d){try{const v=localStorage.getItem(__kk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(__kk(k),JSON.stringify(v))}catch(e){}}};
+const mimu=z=>`<svg viewBox="0 0 120 120" width="${z}" height="${z}" aria-label="Mimu, a vaquinha"><ellipse cx="60" cy="108" rx="30" ry="6" fill="#E39A84" opacity=".5"/><path d="M40 72C37 82 36 94 40 104c4 4 13 4 15 0l1-7h8l1 7c2 4 11 4 15 0 4-10 3-22 0-32Z" fill="#FFF3DC" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M41 88c6 0 8 7 4 13-3 2-5 1-6-3Z" fill="#8C5A3C"/><path d="M78 86c-6-1-9 6-6 12 3 3 7 1 9-4Z" fill="#8C5A3C"/><ellipse cx="27" cy="40" rx="8" ry="4.5" transform="rotate(-22 27 40)" fill="#FFF3DC" stroke="#4A2E20" stroke-width="3"/><ellipse cx="93" cy="40" rx="8" ry="4.5" transform="rotate(22 93 40)" fill="#8C5A3C" stroke="#4A2E20" stroke-width="3"/><path d="M43 26c-3-9 1-14 5-4ZM77 26c3-9-1-14-5-4Z" fill="#fff" stroke="#4A2E20" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 50C30 28 43 20 60 20s30 8 30 30c0 17-13 25-30 25S30 67 30 50Z" fill="#FFF3DC" stroke="#4A2E20" stroke-width="3"/><path d="M68 22c12 3 21 13 20 29-6-4-10-12-14-17-3-4-5-8-6-12Z" fill="#8C5A3C"/><rect x="38" y="38" width="44" height="30" rx="14" fill="#fff" stroke="#4A2E20" stroke-width="2.5"/><path d="M46 52q4-6 8 0M66 52q4-6 8 0" fill="none" stroke="#4A2E20" stroke-width="2.6" stroke-linecap="round"/><path class="boca" d="M56 56q4 5 8 0" fill="none" stroke="#4A2E20" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="46" cy="58" rx="4.5" ry="2.6" fill="#F6A6B2" opacity=".8"/><ellipse cx="74" cy="58" rx="4.5" ry="2.6" fill="#F6A6B2" opacity=".8"/></svg>`;$('#mimuBig').innerHTML=mimu(110);$('#mimuTour').innerHTML=mimu(56);
+
+const OPP=[
+{id:'enem',s:'En',c:'#8acbff',cat:'Vestibulares',t:'Enem',org:'Inep · Ministério da Educação',st:'Em andamento',d:'Exame nacional que abre portas para universidades públicas, bolsas e financiamento estudantil. Podem participar estudantes concluindo ou que já concluíram o Ensino Médio (e treineiros).',u:'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem'},
+{id:'ssa',s:'Ss',c:'#b9a7f8',cat:'Vestibulares',t:'SSA · UPE',org:'Universidade de Pernambuco',st:'Em andamento',d:'Sistema Seriado de Avaliação em 3 etapas para estudantes do Ensino Médio que desejam ingressar na UPE. Podem participar alunos matriculados nos três anos do Ensino Médio.',u:'http://processodeingresso.upe.pe.gov.br/'},
+{id:'gm',s:'GM',c:'#f8a98a',cat:'Intercâmbios',t:'Ganhe o Mundo',org:'SEE-PE · Governo de Pernambuco',st:'Em andamento',d:'Programa gratuito de intercâmbio do Governo de Pernambuco para estudantes da rede estadual com bom desempenho escolar e frequência regular.',u:'https://www.educacao.pe.gov.br/'},
+{id:'sisu',s:'Si',c:'#d9f941',cat:'Faculdades',t:'SiSU',org:'MEC · Ensino Superior',st:'Em andamento',d:'Sistema de Seleção Unificada para disputar vagas em universidades públicas usando a nota do Enem mais recente, desde que não tenha zerado a redação.',u:'https://acessounico.mec.gov.br/sisu'},
+{id:'prouni',s:'Pr',c:'#8acbff',cat:'Faculdades',t:'ProUni',org:'MEC · Bolsas de Estudo',st:'Previsto',d:'Bolsas integrais (100%) e parciais (50%) em faculdades particulares para quem fez o Enem e atende aos critérios de renda familiar e escolaridade.',u:'https://acessounico.mec.gov.br/prouni'},
+{id:'pec',s:'PE',c:'#f8a98a',cat:'Faculdades',t:'PE no Campus',org:'Governo de Pernambuco',st:'Em andamento',d:'Programa de permanência estudantil que oferece bolsas em dinheiro para estudantes de baixa renda da rede estadual que ingressam no ensino superior.',u:'https://www.educacao.pe.gov.br/'},
+{id:'fies',s:'Fi',c:'#b9a7f8',cat:'Faculdades',t:'Fies',org:'MEC · Financiamento',st:'Previsto',d:'Financiamento estudantil para cursos superiores em instituições privadas participantes, destinado a estudantes que fizeram o Enem a partir de 2010.',u:'https://acessounico.mec.gov.br/fies'},
+{id:'uwc',s:'UW',c:'#d9f941',cat:'Intercâmbios',t:'UWC Brasil',org:'United World Colleges',st:'Inscrições em breve',d:'Bolsas parciais e integrais para cursar o Ensino Médio internacional em colégios UWC no exterior. Aberto a jovens brasileiros de 16 a 18 anos.',u:'https://www.uwc.org.br/'}];
+const STHELP={'Em andamento':'Etiqueta verde: o programa está no radar agora. Confirme no edital se as inscrições estão abertas.','Previsto':'Etiqueta amarela: a edição ainda não foi confirmada. Fique de olho na fonte oficial.','Inscrições em breve':'Etiqueta amarela: as inscrições ainda vão abrir. Favorite para acompanhar.'};
+const UPD=[
+['01','UWC · Bolsas de estudo','Bolsas parciais e integrais para Ensino Médio internacional','Recife','https://www.uwc.org.br/'],
+['02','SSA · UPE','Acompanhe os editais e comunicados do Processo de Ingresso','Recife','http://processodeingresso.upe.pe.gov.br/'],
+['03','Enem · Inep','Consulte a Página do Participante e as orientações oficiais','Brasil','https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem'],
+['04','PE no Campus · SEE-PE','Verifique critérios e cronograma de permanência estudantil','Pernambuco','https://www.educacao.pe.gov.br/']];
+const WELCOME=['1. Escolha seus editais favoritos no radar de Pernambuco.','2. Acompanhe atualizações e links oficiais sem perder prazos.','3. Estude no seu ritmo com seu mascote e veja sua evolução!'];
+const QUOTES=['“Um passo por dia já é caminho. Hoje conta.”','“Você não precisa estar pronto(a) para começar, só começar.”','“Cada vez que você volta, seu futuro fica mais perto.”','“Errou? Ótimo, achou o que revisar antes da prova.”','“20 minutos com atenção valem mais que 2 horas distraído(a).”','“Descansar também faz parte do plano.”','“Sua dedicação de hoje é a vaga de amanhã.”','“Pouco a pouco, o difícil vira rotina.”','“Compare-se só com quem você era ontem.”','“Respira, bebe água e volta com calma. Você consegue.”','“Hoje você já fez mais do que quem só pensou em estudar.”','“Constância vence pressa. Continue.”'];
+const MASC={
+tigre:{n:'Tigre',bg:'#FFE5C7',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#E3B3A1" opacity=".45"/><path d="M77 91C90 89 96 81 94 73" fill="none" stroke="#4A2E20" stroke-width="6.5" stroke-linecap="round"/><path d="M77 91C90 89 96 81 94 73" fill="none" stroke="#F49A3E" stroke-width="3.2" stroke-linecap="round"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#F49A3E" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="88" rx="12" ry="10" fill="#FFF8EB" stroke="#4A2E20" stroke-width="2"/><path d="M41 76C34 80 33 88 39 89M79 76C86 80 87 88 81 89" fill="#F49A3E" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M39 84L45 85M81 84L75 85" stroke="#4A2E20" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="30" r="9.5" fill="#F49A3E" stroke="#4A2E20" stroke-width="3"/><circle cx="34" cy="30" r="4.5" fill="#FFE8C2"/><circle cx="86" cy="30" r="9.5" fill="#F49A3E" stroke="#4A2E20" stroke-width="3"/><circle cx="86" cy="30" r="4.5" fill="#FFE8C2"/><path d="M27 52C27 32 41 24 60 24C79 24 93 32 93 52C93 68 79 76 60 76C41 76 27 68 27 52Z" fill="#F49A3E" stroke="#4A2E20" stroke-width="3"/><path d="M31 59C39 68 50 74 60 74C70 74 81 68 89 59C83 56 76 55 60 55C44 55 37 56 31 59Z" fill="#FFF8EB"/><path d="M60 24L60 32M53 25L56 30M67 25L64 30" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M28 47L36 49M29 53L35 53M92 47L84 49M91 53L85 53" stroke="#4A2E20" stroke-width="2.6" stroke-linecap="round"/><circle cx="46" cy="52" r="3" fill="#4A2E20"/><circle cx="74" cy="52" r="3" fill="#4A2E20"/><circle cx="45" cy="50.8" r="1" fill="#fff"/><circle cx="73" cy="50.8" r="1" fill="#fff"/><ellipse cx="42" cy="58" rx="4.5" ry="2.5" fill="#F6A6B2" opacity=".85"/><ellipse cx="78" cy="58" rx="4.5" ry="2.5" fill="#F6A6B2" opacity=".85"/><ellipse cx="60" cy="54" rx="3.2" ry="2.2" fill="#4A2E20"/><path d="M55 58Q57.5 61 60 58Q62.5 61 65 58" fill="none" stroke="#4A2E20" stroke-width="2.2" stroke-linecap="round"/>`},
+crocodilo:{n:'Crocodilo',bg:'#DDF2DA',s:`<ellipse cx="60" cy="106" rx="30" ry="5" fill="#A5C9A1" opacity=".5"/><path d="M77 95C92 95 98 87 95 79C89 82 82 85 75 88Z" fill="#6BB86D" stroke="#4A2E20" stroke-width="2.8" stroke-linejoin="round"/><path d="M40 70C37 82 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 82 80 70Z" fill="#6BB86D" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="59" cy="88" rx="12.5" ry="10.5" fill="#D9F2C6" stroke="#4A2E20" stroke-width="2"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#6BB86D" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M35 30C35 23 44 23 46 28C48 23 58 23 60 28C76 28 89 35 89 50C89 65 76 72 60 72L33 72C22 72 19 61 24 53C28 47 34 45 35 30Z" fill="#6BB86D" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M24 63C35 67 60 67 82 64C78 70 69 72 58 72L34 72C28 72 24 68 24 63Z" fill="#D9F2C6"/><circle cx="46" cy="41" r="3" fill="#4A2E20"/><circle cx="71" cy="43" r="3" fill="#4A2E20"/><circle cx="45" cy="40" r="1" fill="#fff"/><circle cx="70" cy="42" r="1" fill="#fff"/><circle cx="30" cy="54" r="1.8" fill="#4A2E20"/><ellipse cx="42" cy="48" rx="4" ry="2.2" fill="#F6A6B2" opacity=".75"/><ellipse cx="75" cy="50" rx="4" ry="2.2" fill="#F6A6B2" opacity=".75"/><path d="M28 60Q43 65 56 59" fill="none" stroke="#4A2E20" stroke-width="2.3" stroke-linecap="round"/>`},
+panda:{n:'Panda',bg:'#ECEEF2',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#C4C9D4" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#4A4E54" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="87" rx="14" ry="11.5" fill="#fff" stroke="#4A2E20" stroke-width="2"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#4A4E54" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><circle cx="33" cy="29" r="9.5" fill="#4A4E54" stroke="#4A2E20" stroke-width="3"/><circle cx="87" cy="29" r="9.5" fill="#4A4E54" stroke="#4A2E20" stroke-width="3"/><path d="M27 51C27 31 41 24 60 24C79 24 93 31 93 51C93 68 79 75 60 75C41 75 27 68 27 51Z" fill="#fff" stroke="#4A2E20" stroke-width="3"/><ellipse cx="45" cy="51" rx="8.5" ry="7" transform="rotate(-18 45 51)" fill="#4A4E54"/><ellipse cx="75" cy="51" rx="8.5" ry="7" transform="rotate(18 75 51)" fill="#4A4E54"/><circle cx="46" cy="51" r="2.6" fill="#fff"/><circle cx="74" cy="51" r="2.6" fill="#fff"/><circle cx="46" cy="51" r="1.4" fill="#4A2E20"/><circle cx="74" cy="51" r="1.4" fill="#4A2E20"/><ellipse cx="39" cy="59" rx="4.2" ry="2.4" fill="#F6A6B2" opacity=".8"/><ellipse cx="81" cy="59" rx="4.2" ry="2.4" fill="#F6A6B2" opacity=".8"/><ellipse cx="60" cy="54.5" rx="3.2" ry="2.2" fill="#4A2E20"/><path d="M55.5 59Q60 63 64.5 59" fill="none" stroke="#4A2E20" stroke-width="2.2" stroke-linecap="round"/>`},
+coala:{n:'Coala',bg:'#E8ECEF',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#C4CCD4" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#C9D1D9" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="88" rx="12.5" ry="10.5" fill="#F4F6F8" stroke="#4A2E20" stroke-width="2"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#C9D1D9" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="40" r="12" fill="#C9D1D9" stroke="#4A2E20" stroke-width="3"/><circle cx="24" cy="40" r="6" fill="#F4F6F8"/><circle cx="96" cy="40" r="12" fill="#C9D1D9" stroke="#4A2E20" stroke-width="3"/><circle cx="96" cy="40" r="6" fill="#F4F6F8"/><path d="M29 51C29 31 42 24 60 24C78 24 91 31 91 51C91 68 78 75 60 75C42 75 29 68 29 51Z" fill="#C9D1D9" stroke="#4A2E20" stroke-width="3"/><circle cx="45" cy="52" r="2.8" fill="#4A2E20"/><circle cx="75" cy="52" r="2.8" fill="#4A2E20"/><circle cx="44" cy="50.8" r="1" fill="#fff"/><circle cx="74" cy="50.8" r="1" fill="#fff"/><ellipse cx="60" cy="54" rx="5.5" ry="7.2" fill="#4A4E54" stroke="#4A2E20" stroke-width="2"/><ellipse cx="42" cy="59" rx="4.2" ry="2.4" fill="#F6A6B2" opacity=".8"/><ellipse cx="78" cy="59" rx="4.2" ry="2.4" fill="#F6A6B2" opacity=".8"/>`},
+ovelha:{n:'Ovelha',bg:'#F7F3EA',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#D4C9BA" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#fff" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#fff" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M42 74Q60 80 78 74" fill="none" stroke="#E05252" stroke-width="4.2" stroke-linecap="round"/><circle cx="60" cy="79" r="4.2" fill="#F7C948" stroke="#4A2E20" stroke-width="2"/><path d="M35 30C32 22 44 19 49 24C54 17 66 17 71 24C76 19 88 22 85 30C95 33 96 45 90 50C96 58 90 69 82 69C79 76 68 78 60 74C52 78 41 76 38 69C30 69 24 58 30 50C24 45 25 33 35 30Z" fill="#fff" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="53" rx="22" ry="17" fill="#FFF2DF" stroke="#4A2E20" stroke-width="2.2"/><circle cx="50" cy="51" r="2.7" fill="#4A2E20"/><circle cx="70" cy="51" r="2.7" fill="#4A2E20"/><circle cx="49" cy="50" r=".9" fill="#fff"/><circle cx="69" cy="50" r=".9" fill="#fff"/><ellipse cx="45" cy="56.5" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="75" cy="56.5" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><path d="M56 57.5Q60 61.5 64 57.5" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/>`},
+ourico:{n:'Ouriço',bg:'#EFE1D5',s:`<ellipse cx="60" cy="105" rx="30" ry="5" fill="#C9B29E" opacity=".5"/><path d="M60 22C69 17 78 21 80 28C89 27 95 36 91 45C99 50 98 61 91 66C97 73 93 84 85 86C86 95 77 101 69 98C65 104 55 104 51 98C43 101 34 95 35 86C27 84 23 73 29 66C22 61 21 50 29 45C25 36 31 27 40 28C42 21 51 17 60 22Z" fill="#8C5E3C" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="67" rx="24" ry="27" fill="#F7E3CC" stroke="#4A2E20" stroke-width="2.5"/><circle cx="48" cy="60" r="2.7" fill="#4A2E20"/><circle cx="72" cy="60" r="2.7" fill="#4A2E20"/><circle cx="47" cy="59" r=".9" fill="#fff"/><circle cx="71" cy="59" r=".9" fill="#fff"/><ellipse cx="43" cy="65.5" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="77" cy="65.5" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="60" cy="62" rx="3" ry="2" fill="#4A2E20"/><path d="M56 66Q60 69.5 64 66" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="46" cy="96" rx="5.5" ry="4" fill="#F7E3CC" stroke="#4A2E20" stroke-width="2.4"/><ellipse cx="74" cy="96" rx="5.5" ry="4" fill="#F7E3CC" stroke="#4A2E20" stroke-width="2.4"/>`},
+leao:{n:'Leão',bg:'#FFF2CC',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#E3C88E" opacity=".5"/><path d="M77 92C91 90 96 81 94 74" fill="none" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><circle cx="94" cy="72" r="4.5" fill="#EA8C38" stroke="#4A2E20" stroke-width="2"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#FBE083" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#FBE083" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M60 16C68 12 76 17 77 24C86 22 93 30 90 38C98 42 98 53 91 58C95 66 89 75 80 74C76 82 65 83 60 77C55 83 44 82 40 74C31 75 25 66 29 58C22 53 22 42 30 38C27 30 34 22 43 24C44 17 52 12 60 16Z" fill="#EA8C38" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="49" rx="22" ry="18" fill="#FBE083" stroke="#4A2E20" stroke-width="2.6"/><circle cx="50" cy="47" r="2.8" fill="#4A2E20"/><circle cx="70" cy="47" r="2.8" fill="#4A2E20"/><circle cx="49" cy="46" r=".9" fill="#fff"/><circle cx="69" cy="46" r=".9" fill="#fff"/><ellipse cx="45" cy="53" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="75" cy="53" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="60" cy="49.5" rx="3" ry="2" fill="#4A2E20"/><path d="M55.5 53.5Q57.8 56.5 60 53.5Q62.2 56.5 64.5 53.5" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/>`},
+gato:{n:'Gato',bg:'#F8ECD7',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#D8C6AB" opacity=".5"/><path d="M77 92C90 92 94 82 91 74" fill="none" stroke="#4A2E20" stroke-width="6" stroke-linecap="round"/><path d="M77 92C90 92 94 82 91 74" fill="none" stroke="#F4DFB8" stroke-width="3" stroke-linecap="round"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#F4DFB8" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#F4DFB8" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M42 74Q60 80 78 74" fill="none" stroke="#E05252" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="79" r="4" fill="#F7C948" stroke="#4A2E20" stroke-width="1.8"/><path d="M33 38L31 17L49 27Z" fill="#F4DFB8" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M87 38L89 17L71 27Z" fill="#8C6239" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><path d="M28 50C28 31 41 24 60 24C79 24 92 31 92 50C92 67 79 75 60 75C41 75 28 67 28 50Z" fill="#F4DFB8" stroke="#4A2E20" stroke-width="3"/><path d="M62 24C77 25 89 34 90 48C82 47 72 41 62 24Z" fill="#8C6239"/><path d="M26 52L34 53M26 58L34 57M94 52L86 53M94 58L86 57" stroke="#4A2E20" stroke-width="2" stroke-linecap="round"/><circle cx="47" cy="52" r="2.8" fill="#4A2E20"/><circle cx="73" cy="52" r="2.8" fill="#4A2E20"/><circle cx="46" cy="50.8" r="1" fill="#fff"/><circle cx="72" cy="50.8" r="1" fill="#fff"/><ellipse cx="42" cy="58" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><ellipse cx="78" cy="58" rx="4" ry="2.2" fill="#F6A6B2" opacity=".8"/><path d="M55.5 57Q57.8 60 60 57Q62.2 60 64.5 57" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/>`},
+girafa:{n:'Girafa',bg:'#FFF4CE',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#E3CE93" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#FDE084" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="88" rx="12" ry="10" fill="#FFF9E8"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#FDE084" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><line x1="48" y1="26" x2="46" y2="14" stroke="#4A2E20" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="13" r="4.5" fill="#9E6A44" stroke="#4A2E20" stroke-width="2.4"/><line x1="72" y1="26" x2="74" y2="14" stroke="#4A2E20" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="13" r="4.5" fill="#9E6A44" stroke="#4A2E20" stroke-width="2.4"/><ellipse cx="29" cy="36" rx="8" ry="4.5" transform="rotate(-20 29 36)" fill="#FDE084" stroke="#4A2E20" stroke-width="2.8"/><ellipse cx="91" cy="36" rx="8" ry="4.5" transform="rotate(20 91 36)" fill="#FDE084" stroke="#4A2E20" stroke-width="2.8"/><path d="M29 50C29 31 42 24 60 24C78 24 91 31 91 50C91 67 78 75 60 75C42 75 29 67 29 50Z" fill="#FDE084" stroke="#4A2E20" stroke-width="3"/><ellipse cx="60" cy="59" rx="19" ry="12" fill="#FFF9E8"/><circle cx="40" cy="36" r="3.5" fill="#D99B4E" opacity=".65"/><circle cx="78" cy="37" r="4" fill="#D99B4E" opacity=".65"/><circle cx="47" cy="52" r="2.8" fill="#4A2E20"/><circle cx="73" cy="52" r="2.8" fill="#4A2E20"/><circle cx="46" cy="50.8" r=".9" fill="#fff"/><circle cx="72" cy="50.8" r=".9" fill="#fff"/><ellipse cx="42" cy="58" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/><ellipse cx="78" cy="58" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/><path d="M56 58Q60 62 64 58" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/>`},
+urso:{n:'Urso',bg:'#EFE0D0',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#CCB39B" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#B57E53" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="88" rx="12.5" ry="10.5" fill="#EBD3B8" stroke="#4A2E20" stroke-width="2"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#B57E53" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><circle cx="33" cy="29" r="9.5" fill="#B57E53" stroke="#4A2E20" stroke-width="3"/><circle cx="33" cy="29" r="4.5" fill="#EBD3B8"/><circle cx="87" cy="29" r="9.5" fill="#B57E53" stroke="#4A2E20" stroke-width="3"/><circle cx="87" cy="29" r="4.5" fill="#EBD3B8"/><path d="M27 51C27 31 41 24 60 24C79 24 93 31 93 51C93 68 79 75 60 75C41 75 27 68 27 51Z" fill="#B57E53" stroke="#4A2E20" stroke-width="3"/><ellipse cx="60" cy="56" rx="12" ry="8.5" fill="#EBD3B8"/><circle cx="46" cy="50" r="2.9" fill="#4A2E20"/><circle cx="74" cy="50" r="2.9" fill="#4A2E20"/><circle cx="45" cy="49" r="1" fill="#fff"/><circle cx="73" cy="49" r="1" fill="#fff"/><ellipse cx="60" cy="53.5" rx="3.5" ry="2.4" fill="#4A2E20"/><path d="M55.5 57.5Q57.8 60.5 60 57.5Q62.2 60.5 64.5 57.5" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="41" cy="57" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/><ellipse cx="79" cy="57" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/>`},
+alce:{n:'Alce',bg:'#F7E7CE',s:`<ellipse cx="60" cy="106" rx="28" ry="5" fill="#D8BF9E" opacity=".5"/><path d="M40 72C37 83 37 95 41 103C45 106 53 106 55 102L56 96L64 96L65 102C67 106 75 106 79 103C83 95 83 83 80 72Z" fill="#E8B978" stroke="#4A2E20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="88" rx="12" ry="10" fill="#FFF7E6"/><path d="M41 75C34 80 34 89 40 89M79 75C86 80 86 89 80 89" fill="#E8B978" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/><path d="M44 26C40 16 32 10 28 15C26 19 32 22 36 22M36 22C33 12 38 7 43 13C46 17 45 23 44 26" fill="#8C5E3C" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/><path d="M76 26C80 16 88 10 92 15C94 19 88 22 84 22M84 22C87 12 82 7 77 13C74 17 75 23 76 26" fill="#8C5E3C" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="26" cy="39" rx="8" ry="4" transform="rotate(-18 26 39)" fill="#E8B978" stroke="#4A2E20" stroke-width="2.8"/><ellipse cx="94" cy="39" rx="8" ry="4" transform="rotate(18 94 39)" fill="#E8B978" stroke="#4A2E20" stroke-width="2.8"/><path d="M29 50C29 31 42 24 60 24C78 24 91 31 91 50C91 67 78 75 60 75C42 75 29 67 29 50Z" fill="#E8B978" stroke="#4A2E20" stroke-width="3"/><ellipse cx="60" cy="59" rx="20" ry="12" fill="#FFF7E6"/><circle cx="47" cy="51" r="2.8" fill="#4A2E20"/><circle cx="73" cy="51" r="2.8" fill="#4A2E20"/><circle cx="46" cy="50" r=".9" fill="#fff"/><circle cx="72" cy="50" r=".9" fill="#fff"/><ellipse cx="42" cy="57" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/><ellipse cx="78" cy="57" rx="4.2" ry="2.3" fill="#F6A6B2" opacity=".8"/><ellipse cx="60" cy="54" rx="3.2" ry="2.2" fill="#4A2E20"/><path d="M56 58Q60 62 64 58" fill="none" stroke="#4A2E20" stroke-width="2.1" stroke-linecap="round"/>`}};
+const an=(k,z)=>`<svg viewBox="0 0 120 120" width="${z}" height="${z}" aria-hidden="true">${MASC[k].s}</svg>`;
+const LV=[[1,'Filhote',0,30,'Pronto para começar sua jornada!'],[2,'Aprendiz',30,90,'Já pegou o ritmo dos estudos!'],[3,'Focado',90,180,'Concentração de respeito!'],[4,'Mestre',180,360,'Nível máximo de dedicação!']];
+const NAV=[['overview','🏠','Visão geral'],['opportunities','🧭','Oportunidades','8'],['updates','📰','Atualizações'],['calendar','📅','Calendário'],['favorites','🔖','Meus favoritos','0'],['study','🎓','Meu estudo','IA']];
+const CHIPS=['Não consigo me concentrar','Esqueço o que estudo','Não sei por onde começar','Tenho pouco tempo'];
+
+let favs=store.get('cqd_fav',[]),cat='Todas',q='',minutes=store.get('cqd_min',0),mascot=store.get('cqd_mascot','tigre'),mbg=store.get('cqd_mbg',null);
+let weekly=store.get('cqd_week',{k:'',v:[0,0,0,0,0,0,0]}),streak=store.get('cqd_streak',{d:'',n:0}),plan=store.get('cqd_plan',null),done=store.get('cqd_done',{}),notes=store.get('cqd_notes',{});
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
+if(weekly.k!==weekKey())weekly={k:weekKey(),v:[0,0,0,0,0,0,0]};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('translate-y-20','opacity-0');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.add('translate-y-20','opacity-0'),2400)}
+function openSide(){$('#side').classList.remove('-translate-x-full');$('#ov').classList.remove('hidden')}
+function closeSide(){$('#side').classList.add('-translate-x-full');$('#ov').classList.add('hidden')}
+function switchTab(id,keep){$$('.tab').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));$$('.nav').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));closeSide();$('#notif').classList.add('hidden');if(!keep)window.scrollTo({top:0,behavior:'smooth'});if(id==='favorites')renderFavs()}
+$('#nav').innerHTML=NAV.map(n=>`<button data-tab="${n[0]}" class="nav w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm ${n[0]==='overview'?'on':''}"><span class="flex items-center gap-3"><span>${n[1]}</span>${n[2]}</span>${n[3]?`<span ${n[0]==='favorites'?'id="favCount"':''} class="text-[11px] font-semibold px-2 py-0.5 rounded-full soft">${n[3]}</span>`:''}</button>`).join('');
+$$('.nav').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('#openSide').onclick=openSide;$('#closeSide').onclick=closeSide;$('#ov').onclick=closeSide;
+
+// Boas-vindas
+function setStep(i){$('#speech').textContent=WELCOME[i];$$('.stp').forEach((b,j)=>{b.style.background=j===i?'var(--ac)':'';b.style.color=j===i?'#18181b':''})}
+$('#steps').innerHTML=['1. Escolha','2. Acompanhe','3. Evolua'].map((t,i)=>`<button class="stp card rounded-2xl py-2 text-[11px] font-bold" onclick="setStep(${i})">${t}</button>`).join('');setStep(0);
+
+// Oportunidades
+function card(o,compact){const f=favs.includes(o.id),ok=o.st==='Em andamento';
+return `<article onclick="openOpp('${o.id}')" class="card hov rounded-3xl p-5 flex flex-col justify-between gap-4"><div>
+<div class="flex items-start justify-between gap-3 mb-3"><div class="w-11 h-11 rounded-2xl flex items-center justify-center fd font-extrabold text-sm text-[#18181b]" style="background:${o.c}">${o.s}</div>
+<div class="flex items-center gap-2"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${ok?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'}">${o.st}</span>
+<button onclick="event.stopPropagation();toggleFav('${o.id}')" class="w-9 h-9 rounded-full soft text-sm" title="${f?'Remover dos favoritos':'Salvar nos favoritos'}" aria-label="Favoritar ${o.t}">${f?'★':'☆'}</button></div></div>
+<div class="text-[10px] font-bold uppercase tracking-widest mu">${o.cat}</div><h3 class="fd font-extrabold text-xl mt-0.5">${o.t}</h3><div class="text-xs mu font-medium mb-2">${o.org}</div>
+${compact?'':`<p class="text-sm mu">${o.d}</p>`}</div>
+<div class="flex items-center justify-between pt-3 border-t bt"><a href="${o.u}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-xs font-bold hover:opacity-75">🛡️ Fonte oficial ↗</a><span class="text-xs font-semibold mu">Ver detalhes ›</span></div></article>`}
+function renderOpp(){const k=q.trim().toLowerCase();const r=OPP.filter(o=>(cat==='Todas'||o.cat===cat)&&(!k||(o.t+o.org+o.d).toLowerCase().includes(k)));
+$('#oppGrid').innerHTML=r.length?r.map(o=>card(o)).join(''):'<div class="col-span-full card rounded-3xl p-10 text-center mu">Nenhuma oportunidade encontrada para essa busca.</div>';
+$('#ovGrid').innerHTML=OPP.slice(0,4).map(o=>card(o,true)).join('')}
+function filterOpp(c){cat=c;$$('.fb').forEach(b=>{b.classList.toggle('btn',b.dataset.c===c);b.classList.toggle('card',b.dataset.c!==c)});renderOpp()}
+$('#filters').innerHTML=['Todas','Vestibulares','Faculdades','Intercâmbios'].map(c=>`<button data-c="${c}" class="fb px-4 py-2 rounded-full text-xs font-bold ${c==='Todas'?'btn':'card'}">${c}</button>`).join('');
+$$('.fb').forEach(b=>b.onclick=()=>filterOpp(b.dataset.c));
+$('#gs').oninput=e=>{q=e.target.value;if(q.trim())switchTab('opportunities');renderOpp()};
+function toggleFav(id){if(favs.includes(id)){favs=favs.filter(x=>x!==id);toast('Removido dos favoritos')}else{favs.push(id);toast('Salvo em Meus favoritos ★')}store.set('cqd_fav',favs);$('#favCount').textContent=favs.length;renderOpp();renderFavs();if(!$('#detail').classList.contains('hidden'))openOpp(id)}
+function renderFavs(){const l=OPP.filter(o=>favs.includes(o.id));$('#favBox').innerHTML=l.length?`<div class="grid md:grid-cols-2 gap-4">${l.map(o=>card(o)).join('')}</div>`:`<div class="card rounded-[28px] p-12 text-center" style="border-style:dashed"><div class="text-3xl mb-3">🔖</div><h3 class="fd font-extrabold text-xl">Seu radar está pronto para começar.</h3><p class="text-sm mu mt-1 mb-5">Toque na estrela de uma oportunidade para salvá-la aqui.</p><button onclick="switchTab('opportunities')" class="btn px-5 py-2.5 rounded-2xl text-sm">Explorar oportunidades</button></div>`}
+function openOpp(id){const o=OPP.find(x=>x.id===id);if(!o)return;const f=favs.includes(id);
+$('#detailBox').innerHTML=`<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl flex items-center justify-center fd font-extrabold text-[#18181b]" style="background:${o.c}">${o.s}</div><div><div class="text-[10px] font-bold uppercase tracking-widest mu">${o.cat}</div><h3 class="fd font-extrabold text-2xl leading-tight">${o.t}</h3><div class="text-xs mu">${o.org}</div></div></div><button onclick="closeDetail()" class="p-2 rounded-full soft mu" aria-label="Fechar">✕</button></div>
+<p class="text-sm leading-relaxed">${o.d}</p><div class="soft rounded-2xl p-3 text-xs"><b>${o.st}.</b> ${STHELP[o.st]}</div>
+<div class="grid grid-cols-2 gap-2"><button onclick="toggleFav('${id}')" class="soft py-3 rounded-2xl text-sm font-semibold">${f?'★ Acompanhando':'☆ Acompanhar'}</button><button onclick="remind('${id}')" class="soft py-3 rounded-2xl text-sm font-semibold">📅 Criar lembrete</button></div>
+<a href="${o.u}" target="_blank" rel="noopener" class="btn block text-center py-3 rounded-2xl text-sm">Abrir fonte oficial ↗</a>`;$('#detail').classList.replace('hidden','flex')}
+function closeDetail(){$('#detail').classList.replace('flex','hidden')}
+$('#detail').onclick=e=>{if(e.target.id==='detail')closeDetail()};
+function remind(id){const o=OPP.find(x=>x.id===id),k=todayKey();notes[k]=(notes[k]?notes[k]+' · ':'')+'Conferir edital: '+o.t;store.set('cqd_notes',notes);closeDetail();toast('Lembrete criado para hoje 📅');renderCal()}
+
+// Atualizações e sino
+$('#updList').innerHTML=UPD.map(u=>`<a href="${u[4]}" target="_blank" rel="noopener" class="card hov rounded-3xl p-5 flex items-center gap-4"><div class="w-11 h-11 rounded-2xl acs flex items-center justify-center fd font-extrabold text-sm shrink-0">${u[0]}</div><div class="min-w-0 flex-1"><div class="text-xs font-semibold mu">${u[1]}</div><div class="fd font-bold text-base sm:text-lg">${u[2]}</div><div class="text-[11px] mu mt-0.5">Atalho oficial · ${u[3]}</div></div><span class="text-lg mu">↗</span></a>`).join('');
+$('#notifList').innerHTML=UPD.map(u=>`<a href="${u[4]}" target="_blank" rel="noopener" class="block soft rounded-xl px-3 py-2 text-xs hover:opacity-80"><b>${u[1]}</b><br><span class="mu">${u[2]}</span></a>`).join('');
+$('#bell').onclick=()=>{$('#notif').classList.toggle('hidden');$('#bellDot').classList.add('hidden')};
+
+// Calendário
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let cy=new Date().getFullYear(),cm=new Date().getMonth(),selDay=null;
+function renderCal(){$('#calTitle').textContent=MESES[cm]+' de '+cy;const first=(new Date(cy,cm,1).getDay()+6)%7,n=new Date(cy,cm+1,0).getDate(),t=todayKey();let h='';
+for(let i=0;i<first;i++)h+='<div></div>';
+for(let d=1;d<=n;d++){const k=cy+'-'+String(cm+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');h+=`<button data-k="${k}" class="day ${k===t?'today':''} ${k===selDay?'sel':''}" aria-label="Dia ${d}">${d}${notes[k]?'<span class="dot"></span>':''}</button>`}
+$('#calDays').innerHTML=h;$$('.day').forEach(b=>b.onclick=()=>{selDay=b.dataset.k;const[y,m,d]=selDay.split('-');$('#dayLabel').textContent=`${+d} de ${MESES[m-1]} de ${y}`;$('#dayNote').value=notes[selDay]||'';$('#dayPanel').classList.remove('hidden');renderCal()})}
+$('#prevM').onclick=()=>{cm--;if(cm<0){cm=11;cy--}renderCal()};$('#nextM').onclick=()=>{cm++;if(cm>11){cm=0;cy++}renderCal()};
+$('#daySave').onclick=()=>{const v=$('#dayNote').value.trim();if(v)notes[selDay]=v;else delete notes[selDay];store.set('cqd_notes',notes);toast('Lembrete salvo ✓');renderCal()};
+$('#dayDel').onclick=()=>{delete notes[selDay];$('#dayNote').value='';store.set('cqd_notes',notes);toast('Lembrete apagado');renderCal()};
+
+// Evolução, XP e gráfico
+let bonus=store.get('cqd_bonus',0),names=store.get('cqd_names',{});
+const ev=()=>minutes+bonus,curK=()=>MASC[mascot]?mascot:'tigre',displayName=k=>names[k]||MASC[k].n;
+function lvl(){return LV.find(l=>ev()<l[3])||LV[3]}
+function addBonus(x){const before=lvl()[0];bonus+=x;store.set('cqd_bonus',bonus);renderStudy();if(lvl()[0]>before)toast('🎉 Seu mascote subiu para o nível '+lvl()[0]+'!')}
+function addMin(m){const before=lvl()[0];minutes=Math.max(0,minutes+m);const i=(new Date().getDay()+6)%7;weekly.v[i]=Math.max(0,weekly.v[i]+m);
+if(m>0){const t=todayKey();if(streak.d!==t){const y=new Date();y.setDate(y.getDate()-1);streak={d:t,n:streak.d===y.toISOString().slice(0,10)?streak.n+1:1}}}
+store.set('cqd_min',minutes);store.set('cqd_week',weekly);store.set('cqd_streak',streak);renderStudy();if(lvl()[0]>before)toast('🎉 Seu mascote subiu para o nível '+lvl()[0]+'!')}
+function renderStudy(){const l=lvl(),mk=MASC[mascot]?mascot:'tigre',m=MASC[mk],pct=Math.min(100,Math.round((ev()-l[2])/(l[3]-l[2])*100));
+$('#mEmoji').innerHTML=an(mk,120);renderPick();$('#mName').textContent=displayName(mk);$('#mDesc').textContent=l[4];$('#lvBadge').textContent=`Nível ${l[0]} · ${l[1]}`;
+$('#xpBar').style.width=(ev()>=360?100:pct)+'%';$('#xpLabel').textContent=ev()>=360?ev()+' XP · máximo':`${ev()} / ${l[3]} XP`;
+$('#sTotal').textContent=weekly.v.reduce((a,b)=>a+b,0)+'m';$('#sStreak').textContent=(streak.n||0)+(streak.n===1?' dia':' dias');$('#sLevel').textContent=l[0];
+$('#mascotStage').style.background=mbg||m.bg;
+const mx=Math.max(30,...weekly.v),td=(new Date().getDay()+6)%7;
+$('#chart').innerHTML=weekly.v.map((v,i)=>`<button class="flex-1 flex flex-col items-center justify-end h-full gap-1" onclick="toast('${['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'][i]}: ${v} min')" aria-label="${v} minutos"><div class="w-full rounded-xl" style="height:${Math.max(6,v/mx*100)}%;background:${i===td?'var(--ac)':'var(--bd2)'}"></div><span class="text-[10px] mu font-semibold">${'STQQSSD'[i]}</span></button>`).join('')}
+function renderPick(){const mk=MASC[mascot]?mascot:'tigre';$('#mPick').innerHTML=Object.keys(MASC).map(k=>`<button onclick="mascot='${k}';mbg=null;$('#nameEdit').classList.add('hidden');store.set('cqd_mascot',mascot);store.set('cqd_mbg',null);renderStudy()" class="soft rounded-2xl p-1 flex justify-center hover:scale-105 transition" style="${k===mk?'outline:2px solid var(--tx)':''}" title="${MASC[k].n}" aria-label="${MASC[k].n}">${an(k,44)}</button>`).join('');}
+$('#bgPick').innerHTML='<span class="text-[11px] font-bold uppercase tracking-wider mu">Fundo:</span>'+['#e9f9d6','#efe9fe','#fdebe3','#e4f3ff'].map(c=>`<button onclick="mbg='${c}';store.set('cqd_mbg',mbg);renderStudy()" class="w-5 h-5 rounded-full border border-black/15" style="background:${c}" aria-label="Cor de fundo"></button>`).join('');
+$('#testXp').onclick=()=>addMin(15);
+
+// Cronômetro
+let tMode=25,tLeft=1500,tRun=null,tFree=0;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function tShow(){$('#tDisp').textContent=fmt(tMode?tLeft:tFree)}
+function tStop(){clearInterval(tRun);tRun=null;$('#tToggle').textContent='Iniciar'}
+function setMode(m){tStop();tMode=m;tLeft=m*60;tFree=0;tShow();$$('.tm').forEach(b=>{b.classList.toggle('btn',+b.dataset.m===m);b.classList.toggle('soft',+b.dataset.m!==m)})}
+$('#tModes').innerHTML=[[25,'25 min'],[50,'50 min'],[0,'Livre']].map(a=>`<button data-m="${a[0]}" class="tm px-3 py-1 rounded-full text-xs font-bold ${a[0]===25?'btn':'soft'}">${a[1]}</button>`).join('');
+$$('.tm').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+$('#tToggle').onclick=()=>{if(tRun){tStop();return}$('#tToggle').textContent='Pausar';tRun=setInterval(()=>{if(tMode){tLeft--;tShow();if(tLeft<=0){tStop();addMin(tMode);toast('Sessão concluída! +'+tMode+' min 🎉');tLeft=tMode*60;tShow()}}else{tFree++;tShow();if(tFree%60===0)addMin(1)}},1000)};
+$('#tReset').onclick=()=>setMode(tMode);
+let qSlot=-1,qOff=0;const slot=()=>Math.floor(Date.now()/6e5);
+function showQuote(){const t0=slot();if(t0!==qSlot){qSlot=t0;qOff=0}const t=QUOTES[(t0+qOff)%QUOTES.length];$('#quote').textContent=t;$('#mSpeech').textContent=t}
+$('#quote').onclick=()=>{qOff++;showQuote()};showQuote();setInterval(showQuote,20000);
+
+// Plano de estudo com IA
+$('#chips').innerHTML=CHIPS.map(c=>`<button type="button" class="soft px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-80">${c}</button>`).join('');
+$$('#chips button').forEach(b=>b.onclick=()=>{$('#pDiff').value=b.textContent});
+const DN=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+function localPlan(o){const n=+o.days,m=+o.time,d=DN.slice(0,n);const mk=(w,j)=>{const a=Math.round(m*.5),b=Math.round(m*.3),c=m-a-b;return[{t:`${w%2?'Teoria':'Resumo'} de ${o.subj} (parte ${j+1})`,min:a},{t:'Exercícios práticos e correção',min:b},{t:'Revisão rápida do que errou',min:c}]};
+return{title:'Plano base de '+o.subj,summary:'Plano simples gerado sem IA: teoria, exercícios e revisão em ciclos. Tente de novo para um plano personalizado.',weeks:[1,2,3,4].map(w=>({week:w,focus:['Base','Prática','Aprofundar','Simulado e revisão'][w-1],days:d.map((x,j)=>({day:x,tasks:mk(w,j)}))})),techniques:['Pomodoro: blocos curtos com pausa','Revisão espaçada: 1, 7 e 15 dias'],goals:['Concluir as 4 semanas','Refazer as questões erradas'],tips:['Durma bem antes da prova','Estude no mesmo horário']}}
+async function genPlan(){const o={subj:$('#pSubj').value.trim(),exam:$('#pExam').value,lvl:$('#pLvl').value,diff:$('#pDiff').value.trim()||'não informada',time:$('#pTime').value,days:$('#pDays').value};
+if(!o.subj){toast('Conte o que você quer estudar ✍️');$('#pSubj').focus();return}
+const b=$('#genBtn');b.disabled=true;b.textContent='A Mimu está pensando...';let p=null,ia=false;
+try{const sm=window.claude&&await claude.use('sample');if(sm){p=await sm.json(`Você é uma orientadora de estudos brasileira, acolhedora e prática. Crie um planejamento COMPLETO de 4 semanas para um estudante.
+Assunto: ${o.subj}. Prova: ${o.exam}. Nível: ${o.lvl}. Maior dificuldade: ${o.diff}. Tempo por dia: ${o.time} minutos. Dias de estudo por semana: ${o.days}.
+Regras: cada semana tem exatamente ${o.days} dias, nomeados Seg, Ter, Qua, Qui, Sex, Sáb, Dom em ordem, começando por Seg. Cada dia tem 2 a 3 tarefas concretas (com tópicos reais do assunto), e a soma dos minutos do dia fica perto de ${o.time}. Progrida de base para prática, aprofundamento e simulado/revisão final. Inclua revisão espaçada, exercícios, pausas e, quando fizer sentido, redação. Adapte tudo à dificuldade informada. Não invente datas de prova.
+Responda SOMENTE com JSON, sem texto extra nem crases, neste formato: {"title":"","summary":"2 frases","weeks":[{"week":1,"focus":"","days":[{"day":"Seg","tasks":[{"t":"","min":25}]}]}],"techniques":["3 a 4 técnicas adaptadas à dificuldade"],"goals":["3 metas mensuráveis"],"tips":["3 dicas de rotina e bem-estar"]}`,{modelTier:'default',cache:false});ia=true}}catch(e){p=null}
+if(!p||!Array.isArray(p.weeks)||!p.weeks.length){p=localPlan(o);ia=false;toast('IA indisponível agora: criei um plano base')}
+plan={p,ia,at:todayKey()};done={};store.set('cqd_plan',plan);store.set('cqd_done',done);b.disabled=false;b.textContent='Gerar plano ↗';renderPlan();$('#planOut').scrollIntoView({behavior:'smooth',block:'start'})}
+function progress(){if(!plan)return;let t=0,d=0;$$('.task').forEach(x=>{t++;if(x.classList.contains('done'))d++});$('#planProg').textContent=`${d} de ${t} tarefas`;$('#planBar').style.width=(t?d/t*100:0)+'%'}
+function renderPlan(){const out=$('#planOut');if(!plan){out.classList.add('hidden');return}const p=plan.p;out.classList.remove('hidden');
+const list=(a)=>(Array.isArray(a)?a:[]).map(x=>`<li>• ${esc(x)}</li>`).join('');
+out.innerHTML=`<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider mu">Seu caminho</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full acs">${plan.ia?'Feito por IA':'Plano base'}</span></div>
+<h4 class="fd font-bold text-lg">${esc(p.title)}</h4><p class="text-sm mu">${esc(p.summary)}</p>
+<div><div class="flex justify-between text-xs font-semibold mb-1"><span>Progresso do plano</span><span id="planProg"></span></div><div class="h-2.5 rounded-full card overflow-hidden"><div id="planBar" class="h-full" style="background:var(--ac);width:0"></div></div><p class="text-[11px] mu mt-1">Cada tarefa concluída soma minutos ao seu mascote.</p></div>
+${p.weeks.map((w,i)=>`<details class="card rounded-2xl p-3" ${i===0?'open':''}><summary class="cursor-pointer font-bold text-sm">Semana ${esc(w.week||i+1)} · ${esc(w.focus)}</summary><div class="mt-2 space-y-2">${(w.days||[]).map((d,j)=>`<div><div class="text-[11px] font-bold uppercase tracking-wider mu px-2">${esc(d.day)}</div>${(d.tasks||[]).map((t,k)=>{const id=`w${i}d${j}t${k}`,mn=Math.max(0,parseInt(t.min,10)||0);return`<button class="task ${done[id]?'done':''}" data-id="${id}" data-min="${mn}"><span class="bx">${done[id]?'✓':''}</span><span class="flex-1">${esc(t.t)}</span><span class="mu text-xs shrink-0">${mn} min</span></button>`}).join('')}</div>`).join('')}</div></details>`).join('')}
+${[['🧠 Técnicas',p.techniques],['🎯 Metas',p.goals],['💡 Dicas',p.tips]].map(x=>`<details class="card rounded-2xl p-3"><summary class="cursor-pointer font-bold text-sm">${x[0]}</summary><ul class="text-sm mt-2 space-y-1">${list(x[1])}</ul></details>`).join('')}
+<div class="flex gap-2"><button id="newPlan" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Novo plano</button><button id="resetDone" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Desmarcar tudo</button></div>`;
+$$('.task').forEach(b=>b.onclick=()=>{const id=b.dataset.id,m=+b.dataset.min,on=!b.classList.contains('done');b.classList.toggle('done',on);b.querySelector('.bx').textContent=on?'✓':'';if(on)done[id]=1;else delete done[id];store.set('cqd_done',done);addMin(on?m:-m);progress()});
+$('#newPlan').onclick=()=>{plan=null;done={};store.set('cqd_plan',null);store.set('cqd_done',{});renderPlan();$('#pSubj').focus()};
+$('#resetDone').onclick=()=>{done={};store.set('cqd_done',done);renderPlan();toast('Tarefas desmarcadas')};
+progress()}
+$('#genBtn').onclick=genPlan;
+
+// Personalizar
+let theme=store.get('cqd_theme',null),accent=store.get('cqd_accent','lime'),geo=store.get('cqd_geo',true);
+function applyTheme(){const r=document.documentElement;if(theme)r.dataset.theme=theme;else r.removeAttribute('data-theme');r.dataset.accent=accent;r.dataset.geo=geo?'1':'0';$$('.thb').forEach(b=>b.style.borderColor=b.dataset.th===theme?'var(--tx)':'transparent');$$('.acb').forEach(b=>b.style.borderColor=b.dataset.ac===accent?'var(--tx)':'transparent');$('#geo').checked=geo}
+$$('.thb').forEach(b=>b.onclick=()=>{theme=b.dataset.th;applyTheme()});$$('.acb').forEach(b=>b.onclick=()=>{accent=b.dataset.ac;applyTheme()});$('#geo').onchange=e=>{geo=e.target.checked;applyTheme()};
+$('#themeBtn').onclick=()=>$('#themeModal').classList.replace('hidden','flex');
+const closeTheme=()=>$('#themeModal').classList.replace('flex','hidden');
+$('#closeTheme').onclick=closeTheme;$('#saveTheme').onclick=()=>{store.set('cqd_theme',theme);store.set('cqd_accent',accent);store.set('cqd_geo',geo);closeTheme();toast('Visual salvo ✓')};
+$('#themeModal').onclick=e=>{if(e.target.id==='themeModal')closeTheme()};
+document.onkeydown=e=>{if(e.key==='Escape'){closeTheme();closeDetail();tourClose()}};
+
+// Guia da Mimu
+const TOUR=[
+{tab:'overview',t:'Oi! Eu sou a Mimu 🐮',p:'Vou te mostrar o app inteiro, cantinho por cantinho. Quando aparecer o balão “Clique”, é a sua vez de apertar! Toque em Próximo, nas bolinhas ou em Índice para ir direto ao que quiser. Pode fechar quando quiser e voltar pelo botão Guia, lá em cima.'},
+{tab:'overview',sel:'#nav',side:1,t:'O menu lateral',p:'Cada botão abre uma área do app. Os números ao lado são contadores: as oportunidades no radar e quantas você favoritou. A etiqueta IA marca o Meu estudo, onde a inteligência artificial monta seu plano.'},
+{tab:'overview',sel:'#gs',t:'Busca',p:'Digite o nome de uma prova, como Enem, SSA ou SiSU, e o app leva você direto às oportunidades que combinam.'},
+{tab:'overview',sel:'#themeBtn',t:'Personalizar 🎨',p:'Troque entre claro, escuro e pastel, escolha a cor de destaque e ligue ou desligue os detalhes de fundo. Fica salvo neste navegador.'},
+{tab:'overview',sel:'#bell',t:'O sininho 🔔',p:'Mostra atalhos para as publicações oficiais do radar. O pontinho vermelho some depois que você abre.'},
+{tab:'overview',sel:'#sumCards',t:'Cartões de resumo',p:'São atalhos clicáveis: oportunidades no radar, publicações recentes e programas de intercâmbio. O azul lembra que todo conteúdo tem link oficial.'},
+{tab:'overview',sel:'#ovGrid',t:'Como ler um cartão',p:'A sigla colorida identifica o programa. A etiqueta verde quer dizer Em andamento; a amarela, Previsto ou Em breve. A estrela salva nos favoritos, Fonte oficial abre o site de origem, e tocar no cartão abre os detalhes.'},
+{tab:'opportunities',sel:'#filters',t:'Filtros',p:'Separe por Vestibulares, Faculdades ou Intercâmbios. Dentro de cada cartão você pode criar um lembrete direto no calendário.'},
+{tab:'updates',sel:'#updList',t:'Atualizações',p:'Atalhos para os portais oficiais de cada programa. Sempre confira o edital: datas e regras podem mudar.'},
+{tab:'calendar',sel:'#calDays',t:'Calendário',p:'O dia de hoje fica colorido. Toque em qualquer dia para escrever um lembrete; dias com lembrete ganham uma bolinha vermelha. O app não presume datas de prova.'},
+{tab:'favorites',sel:'#favBox',t:'Meus favoritos',p:'Tudo o que você marcou com a estrela fica aqui, para acompanhar de perto.'},
+{tab:'study',sel:'#planForm',t:'Plano de estudo com IA 🎓',p:'Conte o que quer estudar, para qual prova, seu nível, sua dificuldade, o tempo por dia e os dias por semana. A IA monta 4 semanas completas, dia a dia, com técnicas, metas e dicas. Marque cada tarefa ao concluir.'},
+{tab:'study',sel:'#fireCard',t:'Ofensiva 🔥',p:'Estude um pouquinho todos os dias para manter seu foguinho aceso. Aqui você vê quantos dias seguidos já conseguiu, seu recorde e a semana em andamento.'},
+{tab:'study',sel:'#mascotStage',t:'Seu mascote',p:'Escolha seu companheiro e toque no ✏️ para dar um nome a ele. Minutos de estudo e atividades dão XP, e a barra mostra a evolução: Filhote, Aprendiz, Focado e Mestre.'},
+{tab:'study',sel:'#actCard',t:'Atividades',p:'Fez um simulado, uma redação, uma lista de exercícios ou revisou seus erros? Toque no botão correspondente e seu mascote ganha XP para evoluir.'},
+{tab:'study',sel:'#timerCard',t:'Cronômetro',p:'Toque em Marcar início quando começar e em Terminei ao acabar. O app guarda horário e duração e soma XP ao mascote.'},
+{tab:'study',sel:'#retroCard',t:'Retrospectiva',p:'Mostra o total da semana, sua sequência de dias e seu nível. Toque numa barrinha para ver os minutos daquele dia.'},
+{tab:'exams',sel:'#exMain',t:'Provas e simulados 📝',p:'Importe o gabarito oficial de uma prova antiga e refaça para ver sua nota, ou gere um simulado só com as matérias em que você precisa melhorar. Nas questões erradas, peça a explicação.'},
+{tab:'chat',sel:'#chMain',t:'Tire dúvidas com a IA 💬',p:'Pergunte sobre qualquer matéria ou edital. Cada aluno tem 10 perguntas gratuitas por dia, e o contador no topo mostra quantas ainda restam.'},
+{tab:'friends',sel:'#frMain',t:'Amigos 👥',p:'Troque códigos com colegas para ver o progresso deles, mandar incentivos e manter o foguinho em dupla: ele só acende se os dois estudarem no mesmo dia.'},
+{tab:'overview',t:'Pronto! 🎉',p:'Agora é com você. Comece favoritando uma oportunidade ou gerando seu plano. Um passo de cada vez, e eu fico por aqui!',last:1}];
+let ti=0;
+$('#tourIdx').innerHTML=TOUR.map((s,i)=>`<button onclick="tourGo(${i})" class="soft rounded-xl px-2 py-1.5 text-[11px] font-semibold text-left">${i+1}. ${s.t.replace(/ [\u{1F300}-\u{1FAFF}]+$/u,'')}</button>`).join('');
+$('#tourDots').innerHTML=TOUR.map((s,i)=>`<button onclick="tourGo(${i})" class="td w-2.5 h-2.5 rounded-full" style="background:var(--bd2)" aria-label="Passo ${i+1}"></button>`).join('');
+function tourGo(i){ti=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[ti];$$('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));closeSide();switchTab(s.tab,true);
+$('#tour').classList.remove('hidden');$('#tourN').textContent=`${ti+1}/${TOUR.length}`;$('#tourT').textContent=s.t;$('#tourP').textContent=s.p;
+$$('.td').forEach((d,j)=>{d.style.background=j===ti?'var(--tx)':'var(--bd2)'});$('#tourPrev').style.visibility=ti?'visible':'hidden';$('#tourNext').textContent=s.last?'Concluir ✓':'Próximo ›';
+setTimeout(()=>{const el=s.sel&&$(s.sel);if(!el)return;if(s.side&&innerWidth<1024)openSide();el.classList.add('tour-hl');el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+function tourClose(){$$('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));$('#tour').classList.add('hidden');closeSide();const f=!store.get('cqd_tour',0);store.set('cqd_tour',1);if(f)setTimeout(greet,300)}
+$('#tourNext').onclick=()=>TOUR[ti].last?tourClose():tourGo(ti+1);$('#tourPrev').onclick=()=>tourGo(ti-1);$('#tourIdxBtn').onclick=()=>$('#tourIdx').classList.toggle('hidden');
+
+// Atividades, nome e parabéns
+const ACT=[['sim','📝','Fiz um simulado',45],['red','✍️','Fiz uma redação',30],['list','🧮','Lista de exercícios',20],['aula','🎧','Vi ou li uma aula',20],['rev','🔁','Revisei meus erros',15],['fc','🃏','Flashcards',10]];let acts=store.get('cqd_act',{});
+function renderAct(){$('#actGrid').innerHTML=ACT.map(a=>`<button onclick="doAct('${a[0]}')" class="soft hov rounded-2xl p-3 text-left"><div class="text-2xl">${a[1]}</div><div class="text-sm font-bold mt-1">${a[2]}</div><div class="text-[11px] mu mt-0.5">+${a[3]} XP · feito ${acts[a[0]]||0}x</div></button>`).join('')}
+function doAct(id){const a=ACT.find(x=>x[0]===id);acts[id]=(acts[id]||0)+1;store.set('cqd_act',acts);addBonus(a[3]);renderAct();toast(`${a[1]} ${a[2]}! +${a[3]} XP para ${displayName(curK())}`)}
+$('#mRename').onclick=()=>{$('#nameEdit').classList.remove('hidden');$('#nameIn').value=names[curK()]||'';$('#nameIn').focus()};
+function saveName(){const v=$('#nameIn').value.trim().slice(0,20),k=curK();if(v)names[k]=v;else delete names[k];store.set('cqd_names',names);$('#nameEdit').classList.add('hidden');renderStudy();toast(v?'Agora ele se chama '+v+' 💚':'Nome original de volta')}
+$('#nameOk').onclick=saveName;$('#nameIn').onkeydown=e=>{if(e.key==='Enter')saveName()};
+let gT=null;function closeGreet(){$('#greet').classList.add('hidden');clearTimeout(gT)}
+function greet(){const k=curK(),n=displayName(k),l=lvl(),h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',hot=streak.d===todayKey()&&streak.n>0;
+const m=ev()===0?['Que bom ter você aqui! Cada tarefa e cada minuto de estudo me ajudam a evoluir. Bora começar?']:['Parabéns por voltar hoje! Já somamos '+ev()+' XP e estamos no nível '+l[0]+' ('+l[1]+').','Orgulho de você por aparecer! Estamos no nível '+l[0]+'. Vamos para mais um passo?','Você é demais! Cada visita é um passo a mais rumo ao seu objetivo.'];
+if(hot)m.push('Parabéns! Sua sequência é de '+streak.n+(streak.n===1?' dia':' dias')+'. Bora manter o ritmo!');
+$('#greetImg').innerHTML=an(k,64);$('#greetT').textContent=sd+'! Aqui é '+n+' 🎉';$('#greetP').textContent=m[Math.floor(Math.random()*m.length)];$('#greet').classList.remove('hidden');clearTimeout(gT);gT=setTimeout(closeGreet,20000)}
+renderAct();
+// v2
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const SERIE={'1':'1º ano','2':'2º ano','3':'3º ano','c':'Concluí o EM'},ELIG={enem:['1','2','3','c'],ssa:['1','2','3'],gm:['1','2'],sisu:['3','c'],prouni:['3','c'],fies:['c'],pec:['3','c'],uwc:['1','2','3']};
+let prof=store.get('cqd_prof',null),saved=store.get('cqd_saved',[]),plans=store.get('cqd_plans',[]),sess=store.get('cqd_sess',[]),hist=store.get('cqd_hist',{}),fb=store.get('cqd_fb',{}),acc=store.get('cqd_acc','none'),showAll=false,onbFirst=false;
+// perfil e filtro por série
+function openProf(first){onbFirst=!!first;$('#onbImg').innerHTML=mimu(56);$('#onbName').value=prof?prof.name:'';$('#onbSerie').value=prof?prof.s:'1';$('#onb').classList.replace('hidden','flex')}
+$('#onbOk').onclick=()=>{const v=$('#onbName').value.trim();if(!v){toast('Diga como quer ser chamado(a) ✍️');$('#onbName').focus();return}prof={name:v.slice(0,24),s:$('#onbSerie').value};store.set('cqd_prof',prof);$('#onb').classList.replace('flex','hidden');applyProf();if(onbFirst){if(!store.get('cqd_tour',0))tourGo(0);else greet()}else toast('Perfil atualizado ✓')};
+$('#onbName').onkeydown=e=>{if(e.key==='Enter')$('#onbOk').click()};
+function applyProf(){if(prof){$('#hello').textContent='Olá, '+prof.name+' · '+SERIE[prof.s]+' ✎';$('#helloBig').textContent='Olá, '+prof.name+'! 👋'}renderOpp()}
+$('#hello').onclick=()=>openProf(false);
+const elig=o=>showAll||!prof||ELIG[o.id].includes(prof.s);
+function renderOpp(){const k=q.trim().toLowerCase(),L=OPP.filter(elig),r=L.filter(o=>(cat==='Todas'||o.cat===cat)&&(!k||(o.t+o.org+o.d).toLowerCase().includes(k)));
+const bar=prof?`<div class="col-span-full flex flex-wrap items-center gap-2 text-xs"><span class="soft px-3 py-1.5 rounded-full font-semibold">${showAll?'Mostrando todos os concursos':'Para a sua série: '+SERIE[prof.s]}</span><button onclick="showAll=!showAll;renderOpp()" class="underline font-semibold">${showAll?'Só os da minha série':'Mostrar todos'}</button><button onclick="openProf(false)" class="underline font-semibold">Trocar série</button><span class="mu">Confirme as regras no edital.</span></div>`:'';
+$('#oppGrid').innerHTML=bar+(r.length?r.map(o=>card(o)).join(''):'<div class="col-span-full card rounded-3xl p-10 text-center mu">Nada encontrado para a sua série. Toque em “Mostrar todos”.</div>');
+$('#ovGrid').innerHTML=L.slice(0,4).map(o=>card(o,true)).join('');$('[data-tab=opportunities] .soft').textContent=L.length;$('#sumCards .fd').textContent=String(L.length).padStart(2,'0')}
+// IA por concurso
+const _oo=openOpp;openOpp=function(id){_oo(id);$('#detailBox').insertAdjacentHTML('beforeend',`<div class="grid sm:grid-cols-3 gap-2"><button onclick="askAI('${id}','cai')" class="soft py-2.5 rounded-2xl text-xs font-semibold">🎯 O que costuma cair?</button><button onclick="askAI('${id}','prep')" class="soft py-2.5 rounded-2xl text-xs font-semibold">📚 Como se preparar?</button><button onclick="$('#edBox').classList.toggle('hidden')" class="soft py-2.5 rounded-2xl text-xs font-semibold">📄 Plano pelo edital</button></div><div id="edBox" class="hidden space-y-2"><p class="text-xs mu">O app não vê o edital sozinho. Quando ele sair, cole aqui o conteúdo programático e a IA monta o plano com todos os tópicos, no seu ritmo.</p><textarea id="edIn" rows="4" class="inp w-full px-3 py-2 rounded-xl text-sm" placeholder="Cole o conteúdo programático do edital"></textarea><button onclick="askAI('${id}','ed')" class="btn w-full py-2.5 rounded-2xl text-xs">Gerar plano pelo edital ↗</button></div><div id="aiOut" class="hidden soft rounded-2xl p-4 text-sm whitespace-pre-wrap"></div>`)};
+const selDays=()=>DN.filter(d=>{const b=$('.dchip[data-d='+d+']');return b&&b.classList.contains('on')});
+async function askAI(id,kind){const o=OPP.find(x=>x.id===id),out=$('#aiOut'),ed=$('#edIn')?$('#edIn').value.trim():'';
+if(kind==='ed'&&ed.length<20){toast('Cole o conteúdo programático primeiro');return}
+const perfil='Aluno: '+(prof?SERIE[prof.s]:'ensino médio')+', de Pernambuco. Rotina: '+(selDays().join(', ')||'Seg a Sex')+', '+$('#pTime').value+' min por dia.';
+const Q={cai:`O que costuma cair na prova de ${o.t} (${o.org})? Organize por área, com os temas mais recorrentes e o estilo das questões.`,prep:`Como se preparar para ${o.t} (${o.org})? Dê um passo a passo e um cronograma adaptados ao perfil.`,ed:`Monte um plano de estudos baseado TOTALMENTE neste conteúdo programático do edital de ${o.t}, sem excluir nenhum tópico. Distribua por semanas conforme a rotina, inclua revisões e diga em que semanas fazer provas anteriores e simulados de cada área estudada.\nEDITAL:\n${ed}`};
+const lab={cai:'O que costuma cair',prep:'Como se preparar',ed:'Plano pelo edital'}[kind];out.classList.remove('hidden');out.textContent='A IA está pensando...';let txt='';
+try{const sm=window.claude&&await claude.use('sample');if(sm){const r=await sm(`Você é uma orientadora de estudos brasileira, clara e honesta. ${perfil}\n${Q[kind]}\nNão invente datas, vagas nem links; se não souber algo, diga que é preciso conferir no edital oficial (${o.u}). Responda em português, em texto simples.`,{modelTier:'default',cache:false});txt=r.text}}catch(e){}
+if(!txt){out.textContent='A IA não respondeu agora. Tente de novo em instantes.';return}
+out.textContent=txt;saved.unshift({t:o.t+' · '+lab,txt,at:todayKey()});saved.length=Math.min(saved.length,30);store.set('cqd_saved',saved);toast('Salvo em Meus salvos 💾')}
+// salvos
+$('#nav').insertAdjacentHTML('beforeend','<button data-tab="saved" class="nav w-full flex items-center px-3.5 py-2.5 rounded-2xl text-sm"><span class="flex items-center gap-3"><span>💾</span>Meus salvos</span></button>');$$('.nav').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+const _st=switchTab;switchTab=function(id,k){_st(id,k);if(id==='saved')renderSaved()};
+function renderSaved(){$('#savedBox').innerHTML=`<div class="space-y-3"><h3 class="fd font-bold text-xl">📅 Planos de estudo</h3>${plans.length?plans.map((p,i)=>`<div class="card rounded-2xl p-4 flex items-center gap-3"><div class="flex-1 min-w-0"><div class="font-bold truncate">${esc(p.t)}</div><div class="text-xs mu">${esc(p.exam)} · ${esc(p.at)}</div></div><button onclick="openPlan(${i})" class="btn px-3 py-2 rounded-xl text-xs">Abrir</button><button onclick="plans.splice(${i},1);store.set('cqd_plans',plans);renderSaved()" class="soft px-3 py-2 rounded-xl text-xs" aria-label="Excluir">🗑️</button></div>`).join(''):'<p class="text-sm mu">Nenhum plano salvo ainda.</p>'}</div><div class="space-y-3"><h3 class="fd font-bold text-xl">🔎 Pesquisas com a IA</h3>${saved.length?saved.map((x,i)=>`<details class="card rounded-2xl p-4"><summary class="cursor-pointer font-bold text-sm">${esc(x.t)} <span class="mu font-normal">· ${esc(x.at)}</span></summary><div class="text-sm mt-3 whitespace-pre-wrap">${esc(x.txt)}</div><button onclick="saved.splice(${i},1);store.set('cqd_saved',saved);renderSaved()" class="soft px-3 py-1.5 rounded-xl text-xs mt-3">Excluir</button></details>`).join(''):'<p class="text-sm mu">Nenhuma pesquisa salva ainda. Abra um concurso e pergunte à IA.</p>'}</div>`}
+function openPlan(i){plan={p:plans[i].p,ia:plans[i].ia,at:plans[i].at};done={};store.set('cqd_plan',plan);store.set('cqd_done',done);switchTab('study');renderPlan()}
+// plano: dias da rotina, salvar, feedback, agenda
+$('#pDays').parentNode.innerHTML='<div class="block text-xs font-bold uppercase tracking-wider mu mb-1.5">Dias que você estuda</div><div class="flex flex-wrap gap-1">'+DN.map((d,i)=>`<button type="button" data-d="${d}" class="dchip px-2 py-1.5 rounded-lg text-[11px] font-bold ${i<5?'on btn':'soft'}">${d}</button>`).join('')+'</div>';
+$$('.dchip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.toggle('btn');b.classList.toggle('soft')});
+async function genPlan(ex){const sel=selDays(),extra=typeof ex==='string'?ex:'',o={subj:$('#pSubj').value.trim(),exam:$('#pExam').value,lvl:$('#pLvl').value,diff:$('#pDiff').value.trim()||'não informada',time:$('#pTime').value,days:sel.length};
+if(!o.subj){toast('Conte o que você quer estudar ✍️');$('#pSubj').focus();return}
+if(!sel.length){toast('Escolha ao menos um dia de estudo');return}
+const b=$('#genBtn');b.disabled=true;b.textContent='A Mimu está pensando...';let p=null,ia=false;
+try{const sm=window.claude&&await claude.use('sample');if(sm){p=await sm.json(`Você é uma orientadora de estudos brasileira, acolhedora e prática. Crie um planejamento COMPLETO de 4 semanas.
+Assunto: ${o.subj}. Prova: ${o.exam}. Nível: ${o.lvl}. Série: ${prof?SERIE[prof.s]:'não informada'}. Maior dificuldade: ${o.diff}. Tempo por dia: ${o.time} minutos. Dias de estudo (rotina do aluno): ${sel.join(', ')}. ${extra}
+Regras: cada semana tem exatamente ${sel.length} dias, nomeados ${sel.join(', ')} nessa ordem. Cada dia tem 2 a 3 tarefas concretas com tópicos reais, somando perto de ${o.time} minutos. Progrida de base para prática, aprofundamento e simulado/revisão final; inclua revisão espaçada, exercícios, resolução de provas anteriores e simulados do assunto, pausas e, se couber, redação. Não invente datas de prova nem links.
+Responda SOMENTE com JSON, sem texto extra nem crases: {"title":"","summary":"2 frases","weeks":[{"week":1,"focus":"","days":[{"day":"Seg","tasks":[{"t":"","min":25}]}]}],"techniques":["3 a 4 técnicas"],"goals":["3 metas mensuráveis"],"tips":["3 dicas de rotina e bem-estar"]}`,{modelTier:'default',cache:false});ia=true}}catch(e){p=null}
+if(!p||!Array.isArray(p.weeks)||!p.weeks.length){p=localPlan(o);ia=false;toast('IA indisponível agora: criei um plano base')}
+p.weeks.forEach(w=>(w.days||[]).forEach((d,j)=>{d.day=sel[j]||d.day}));
+plan={p,ia,at:todayKey()};done={};store.set('cqd_plan',plan);store.set('cqd_done',done);plans.unshift({t:p.title||o.subj,exam:o.exam,at:todayKey(),p,ia});plans.length=Math.min(plans.length,12);store.set('cqd_plans',plans);
+b.disabled=false;b.textContent='Gerar plano ↗';renderPlan();$('#planOut').scrollIntoView({behavior:'smooth',block:'start'});toast('Plano salvo em Meus salvos 💾')}
+const _rp=renderPlan;renderPlan=function(){_rp();if(!plan)return;
+$$('#planOut li').forEach(li=>{const t=li.textContent.replace(/^• /,'').trim(),w=document.createElement('span'),bs=[];w.className='ml-1 whitespace-nowrap';[['up','👍','Gostei'],['chg','🔄','Quero mudar']].forEach(a=>{const b=document.createElement('button');b.textContent=a[1];b.title=a[2];b.className='px-1.5 rounded-lg';b.paint=()=>{b.style.background=fb[t]===a[0]?'var(--ac)':'transparent'};b.onclick=()=>{fb[t]=fb[t]===a[0]?'':a[0];store.set('cqd_fb',fb);bs.forEach(x=>x.paint())};b.paint();bs.push(b);w.append(b)});li.append(w)});
+$('#newPlan').parentNode.insertAdjacentHTML('beforeend','<button id="toAgenda" class="btn px-4 py-2 rounded-xl text-xs">📅 Colocar na agenda</button><button id="redo" class="soft px-4 py-2 rounded-xl text-xs font-semibold">🔄 Refazer com minhas marcações</button>');
+$('#toAgenda').onclick=toAgenda;$('#redo').onclick=()=>{const up=Object.keys(fb).filter(x=>fb[x]==='up'),ch=Object.keys(fb).filter(x=>fb[x]==='chg');if(!up.length&&!ch.length){toast('Marque 👍 ou 🔄 nas dicas primeiro');return}genPlan(`Ajuste conforme o feedback do aluno. Mantenha e reforce o que ele gostou: ${up.join(' | ')||'nada marcado'}. Troque por alternativas diferentes o que ele quer mudar: ${ch.join(' | ')||'nada marcado'}.`)}};
+function toAgenda(){if(!plan)return;const t=new Date();t.setHours(0,0,0,0);const mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
+const late=((plan.p.weeks[0]||{}).days||[]).some(d=>{const i=DN.indexOf(d.day);const x=new Date(mon);x.setDate(mon.getDate()+i);return i>=0&&x<t}),sh=late?7:0;let n=0;
+plan.p.weeks.forEach((w,wi)=>(w.days||[]).forEach(d=>{const i=DN.indexOf(d.day);if(i<0)return;const x=new Date(mon);x.setDate(mon.getDate()+sh+wi*7+i);const k=dk(x);notes[k]=(notes[k]&&!notes[k].includes('📚')?notes[k]+' · ':'')+'📚 '+(d.tasks||[]).map(a=>a.t+' ('+a.min+' min)').join('; ');n++}));
+store.set('cqd_notes',notes);renderCal();toast(n+' dias de estudo na agenda 📅');switchTab('calendar')}
+// cronômetro: início e fim
+$('#tDisp').style.cssText='width:11rem;height:11rem;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:radial-gradient(closest-side,var(--card) 84%,transparent 85%),conic-gradient(var(--ac) calc(var(--p,0)*1%),var(--bd2) 0)';
+$('#quote').insertAdjacentHTML('beforebegin','<div id="tInfo" class="text-sm font-semibold mt-3 min-h-5"></div>');$('#tReset').parentNode.insertAdjacentHTML('afterend','<div id="tRes" class="hidden soft rounded-2xl p-4 text-center space-y-1"></div>');
+let tStart=0,tHM='';$('#tToggle').textContent='▶ Marcar início';
+function tShow(){const sec=tStart?Math.floor((Date.now()-tStart)/1000):0,tot=tMode?tMode*60:3600,d=$('#tDisp');d.textContent=fmt(tStart?(tMode?Math.max(0,tMode*60-sec):sec):(tMode?tMode*60:0));d.style.setProperty('--p',tStart?Math.min(100,sec/tot*100):0)}
+function tStop(){clearInterval(tRun);tRun=null;tStart=0;$('#tToggle').textContent='▶ Marcar início'}
+$('#tToggle').onclick=()=>{if(tStart){finish();return}tStart=Date.now();tHM=hm(new Date());$('#tRes').classList.add('hidden');tRun=setInterval(()=>{tShow();if(tMode&&Date.now()-tStart>=tMode*60000)finish()},500);$('#tToggle').textContent='■ Terminei de estudar';$('#tInfo').textContent='▶ Você começou às '+tHM;tShow()};
+$('#tReset').onclick=()=>{tStop();$('#tInfo').textContent='';tShow()};
+function finish(){const mins=Math.round((Date.now()-tStart)/60000),st=tHM,en=hm(new Date()),goal=tMode||(+$('#pTime').value)||25,r=mins/goal;tStop();$('#tInfo').textContent='';
+const ph=r>1.1?'Parabéns! Você estudou mais do que pensou. 🎉':r>=.8?'Meta batida! Constância é o que constrói resultado. 💪':r>=.4?'Boa! Cada minuto conta e amanhã você faz ainda mais. 🌱':'Tudo bem, aos poucos você chega lá. 💚';
+if(mins>0){addMin(mins);sess.unshift({d:todayKey(),s:st,e:en,m:mins});sess.length=Math.min(sess.length,100);store.set('cqd_sess',sess)}
+$('#tRes').innerHTML=`<div class="text-xs mu">Início ${st} · Fim ${en} · <b>${mins} min</b></div><div class="fd font-bold text-base">${ph}</div><div class="text-xs mu">${mins>0?'+'+mins+' XP para '+esc(displayName(curK())):'Sessão curta demais para somar XP'}</div>`;$('#tRes').classList.remove('hidden');tShow()}
+const _am=addMin;addMin=function(m){_am(m);const k=todayKey();hist[k]=Math.max(0,(hist[k]||0)+m);store.set('cqd_hist',hist)};
+// mascote: estilo e evolução
+const ACC={none:'',bow:'<path d="M60 24L50 17V31ZM60 24L70 17V31Z" fill="#F6A6B2" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="24" r="3.5" fill="#E05252" stroke="#4A2E20" stroke-width="2"/>',glasses:'<g fill="none" stroke="#4A2E20" stroke-width="2.6"><circle cx="47" cy="52" r="8"/><circle cx="73" cy="52" r="8"/><path d="M55 52h10"/></g>',cap:'<path d="M36 28L60 16L84 28L60 38Z" fill="#2D3A5A" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/><path d="M84 28v14" stroke="#F7C948" stroke-width="2.4"/><circle cx="84" cy="44" r="2.5" fill="#F7C948"/>',scarf:'<path d="M38 76Q60 86 82 76L80 84Q60 94 40 84Z" fill="#E05252" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/>',crown:'<path d="M42 28L46 14L53 22L60 11L67 22L74 14L78 28Z" fill="#F7C948" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/>'};
+const ACCN=[['none','✨','Sem'],['bow','🎀','Laço'],['glasses','👓','Óculos'],['cap','🎓','Capelo'],['scarf','🧣','Lenço'],['crown','👑','Coroa']],SC=[.72,.86,1,1.14];
+function setAcc(a){if(a==='crown'&&lvl()[0]<4){toast('👑 A coroa libera no nível Mestre!');return}acc=a;store.set('cqd_acc',acc);paintMascot()}
+function paintMascot(){const k=curK(),l=lvl()[0];if(l<4&&acc==='crown')acc='none';
+$('#mEmoji').innerHTML=`<div style="position:relative;width:120px;height:120px;margin:auto;transform:scale(${SC[l-1]});transform-origin:bottom center;transition:transform .6s;${l===4?'filter:drop-shadow(0 0 10px #f7c948)':''}">${an(k,120)}<svg viewBox="0 0 120 120" width="120" height="120" style="position:absolute;inset:0">${ACC[acc]||''}</svg></div><div class="text-sm mt-1">${'★'.repeat(l)}${'☆'.repeat(4-l)}</div>`;
+$('#accPick').innerHTML=ACCN.map(a=>`<button onclick="setAcc('${a[0]}')" class="soft rounded-xl px-2 py-1 text-xs font-semibold" style="${a[0]===acc?'outline:2px solid var(--tx);':''}${a[0]==='crown'&&l<4?'opacity:.45':''}" title="${a[2]}">${a[1]} ${a[2]}</button>`).join('');$('#floatM').innerHTML=an(k,52)}
+function renderEvo(){const k=curK(),l=lvl()[0],n=esc(displayName(k)),days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return[d.getDate(),hist[dk(d)]||0]}),mx=Math.max(30,...days.map(x=>x[1])),sm=sess.reduce((a,b)=>a+b.m,0),an2=Object.values(acts).reduce((a,b)=>a+b,0);
+$('#evoBody').innerHTML=`<div><div class="text-sm font-bold mb-2">Evolução de ${n}</div><div class="grid grid-cols-4 gap-2 items-end text-center">${LV.map((v,i)=>`<div class="soft rounded-2xl p-2" style="${i+1===l?'outline:2px solid var(--ac);':''}${i+1>l?'opacity:.4;filter:grayscale(1)':''}"><div class="flex justify-center items-end" style="height:84px">${an(k,40+i*14)}</div><div class="text-[11px] font-bold">${v[1]}</div><div class="text-[10px] mu">${'★'.repeat(i+1)}</div><div class="text-[10px] mu">${v[2]}+ XP</div></div>`).join('')}</div></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${[['Tempo total',minutes+' min'],['Sessões',sess.length],['Média por sessão',(sess.length?Math.round(sm/sess.length):0)+' min'],['Atividades e tarefas',an2+Object.keys(done).length]].map(x=>`<div class="soft rounded-2xl p-3.5"><div class="text-[11px] mu font-semibold">${x[0]}</div><div class="fd font-extrabold text-xl">${x[1]}</div></div>`).join('')}</div>
+<div><div class="text-sm font-bold mb-2">Últimos 14 dias</div><div class="h-24 flex items-end gap-1">${days.map(x=>`<button class="flex-1 flex flex-col items-center justify-end h-full gap-1" onclick="toast('Dia ${x[0]}: ${x[1]} min')" aria-label="${x[1]} minutos"><div class="w-full rounded-lg" style="height:${Math.max(5,x[1]/mx*100)}%;background:${x[1]?'var(--ac)':'var(--bd2)'}"></div><span class="text-[9px] mu">${x[0]}</span></button>`).join('')}</div></div>
+${sess.length?'<div class="text-xs mu space-y-1">'+sess.slice(0,4).map(s=>`<div>🕒 ${esc(s.d)} · ${esc(s.s)}–${esc(s.e)} · ${s.m} min</div>`).join('')+'</div>':''}`}
+const _rs=renderStudy;renderStudy=function(){_rs();paintMascot();renderEvo()};
+const _g=greet;greet=function(){_g();if(prof)$('#greetT').textContent=$('#greetT').textContent.replace('! Aqui é',', '+prof.name+'! Aqui é')};
+function startFlow(){if(!prof){openProf(true);return}applyProf();if(!store.get('cqd_tour',0))setTimeout(()=>tourGo(0),600);else setTimeout(greet,700)}
+// Início
+$('#favCount').textContent=favs.length;
+applyTheme();renderOpp();renderFavs();renderCal();renderStudy();renderPlan();tShow();
+startFlow();
+// ===== v3: personalidade dos mascotes, elogios, ofensiva (foguinho) e Modo Lenda =====
+const PHR={
+tigre:['Rrrawr! Foco total, caçador de aprovação!','Tigre não desiste da presa: a meta é sua!','Salta nessa questão com garra!','Seu rugido hoje vale nota amanhã!'],
+crocodilo:['Devagar e sempre: eu espero, você aprova.','Paciência de jacaré: quem aguarda o momento certo, abocanha a vaga!','Silêncio, foco e mordida certeira!','Quem estuda um pouco todo dia nunca é pego de surpresa.'],
+panda:['Respira fundo, estuda um pouquinho e depois vem o lanchinho!','Calma e bambu: o conhecimento cresce aos poucos.','Rolando morro abaixo ou estudando, o importante é seguir em frente!','Um dia leve de estudo também conta, viu?'],
+coala:['Abraçado no conhecimento, sem pressa e sem culpa.','Descansou? Então bora estudar com carinho!','Pequenas sonecas, grandes aprendizados, mas hoje a gente estuda primeiro.','Eucalipto e foco: combinação perfeita!'],
+ovelha:['Maaa-ravilha! Mais um passo, lã de ouro!','Fofura e disciplina caminham juntas.','Conta uma ovelhinha, conta uma questão: você está indo muito bem!','Aconchego e constância levam longe!'],
+ourico:['Espinhos pra fora: nenhuma distração passa!','Eu me protejo da procrastinação, e você?','Quem é preparado não se encolhe na prova.','Pequeno por fora, gigante em dedicação!'],
+leao:['Um rei não desiste: assuma o trono dos estudos!','Lidere sua rotina como lidera a savana!','Quem ruge com estudo conquista território.','A juba da vitória cresce a cada dia de dedicação!'],
+gato:['Miau! Com elegância e curiosidade, você chega lá.','Sete vidas, mas só uma chance de aprender isso agora, vai!','Ágil, esperto e sempre caindo de pé na prova.','Curiosidade matou o gato? Não: ela aprovou ele!'],
+girafa:['Olha o horizonte lá de cima: sua meta está logo ali!','Quem enxerga longe sabe que cada estudo conta.','De cabeça erguida, até a questão mais alta fica ao seu alcance!','Pescoço alto, planos altos, notas altas!'],
+urso:['Força de urso: constância pesada e resultados grandes!','Hibernar só depois da prova, hein?','Abraço de urso em cada conteúdo difícil!','Quem cultiva o hábito colhe mel na aprovação.'],
+alce:['Atravessando a floresta dos estudos, um passo firme de cada vez.','Chifres altos, foco firme: bora conquistar!','Nobre e persistente, o alce chega ao topo.','Cada trilha estudada abre um caminho novo!']};
+const say=k=>{const a=PHR[k]||PHR.tigre;return a[Math.floor(Math.random()*a.length)]};
+const who=()=>esc((typeof prof!=='undefined'&&prof&&prof.name)||'estudante');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function hidePop(){const p=$('#cqdPop');if(p){p.style.transform='translate(-50%,40px)';p.style.opacity=0}}
+function popup(t,msg,big){let p=$('#cqdPop');if(!p){p=document.createElement('div');p.id='cqdPop';p.className='fixed z-[90] card rounded-3xl p-4 flex gap-3 items-center cursor-pointer';p.style.cssText='left:50%;width:min(26rem,92vw);bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;transition:.35s';p.onclick=hidePop;document.body.append(p)}
+p.innerHTML=`<div class="flex-none float">${an(curK(),big?76:54)}</div><div><div class="fd font-extrabold text-sm">${t}</div><div class="text-xs mu mt-0.5">${msg}</div></div>`;
+requestAnimationFrame(()=>{p.style.transform='translate(-50%,0)';p.style.opacity=1});clearTimeout(p._t);p._t=setTimeout(hidePop,big?7000:4200)}
+function praise(kind){const k=curK(),n=esc(displayName(k)),h={task:`Tarefa concluída, ${who()}! ✅`,act:`Mais uma atividade feita, ${who()}! 💪`}[kind]||`Muito bem, ${who()}!`;popup(h,`<b>${n}:</b> ${esc(say(k))}`)}
+function levelUp(){const k=curK(),l=lvl();popup(`🎉 ${esc(displayName(k))} subiu para o nível ${l[0]} (${l[1]})!`,`${who()}, isso é fruto da sua dedicação. <b>${esc(say(k))}</b>`+(l[0]===4?' <br>🏆 Modo Lenda desbloqueado!':''),true)}
+// ---- dias de estudo e ofensiva
+let days=new Set(store.get('cqd_days',[])),best=store.get('cqd_best',0),chal=store.get('cqd_chal',{k:'',id:'',done:false,total:0}),wk2=store.get('cqd_wk2',{k:'',tasks:0});
+try{Object.keys(hist).forEach(x=>{if(hist[x]>0)days.add(x)})}catch(e){}
+if(wk2.k!==weekKey())wk2={k:weekKey(),tasks:0};
+function curStreak(){const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function touchDay(){days.add(ymd(new Date()));const n=curStreak();best=Math.max(best,n);streak={d:todayKey(),n};store.set('cqd_streak',streak);store.set('cqd_best',best);store.set('cqd_days',[...days].sort().slice(-400))}
+function weekDone(){const t=new Date();t.setHours(0,0,0,0);const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return[...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);return[days.has(ymd(x)),ymd(x)===ymd(t)]})}
+const CH=[['a','⏱️','Maratona de foco','Estudar 150 minutos nesta semana','Foco profundo é o que separa quem sonha de quem conquista.',150,()=>weekly.v.reduce((a,b)=>a+b,0),'min'],['b','🔥','Constância de ferro','Estudar em 5 dias diferentes nesta semana','Constância vence talento: seu futuro é feito de dias comuns.',5,()=>weekDone().filter(x=>x[0]).length,'dias'],['c','🎯','Missão cumprida','Concluir 8 tarefas ou atividades nesta semana','Cada tarefa feita é uma promessa que você cumpriu com você mesmo.',8,()=>wk2.tasks,'tarefas']];
+const MED=[['🔥','Faísca','Ofensiva de 3 dias',()=>best>=3],['🥉','Constante','7 dias seguidos',()=>best>=7],['🥈','Imparável','14 dias seguidos',()=>best>=14],['🥇','Lenda viva','30 dias seguidos',()=>best>=30],['⏱️','Maratonista','600 min de estudo',()=>minutes>=600],['🎯','Mestre dos desafios','4 desafios semanais',()=>chal.total>=4],['🌟','Nível máximo','Mascote no nível Mestre',()=>lvl()[0]===4]];
+function chooseChal(id){chal={k:weekKey(),id,done:false,total:chal.total||0};store.set('cqd_chal',chal);toast('Desafio escolhido! Você manda no seu caminho 💪');renderGame()}
+function renderGame(){const n=curStreak(),today=days.has(ymd(new Date())),dn=['S','T','Q','Q','S','S','D'];best=Math.max(best,n);
+const msg=today?`Foguinho aceso hoje! Volte amanhã para chegar a ${n+1}.`:n>0?`Estude hoje para não perder sua ofensiva de ${n} ${n===1?'dia':'dias'}!`:'Estude hoje para acender seu foguinho!';
+const fc=$('#fireCard');if(fc)fc.innerHTML=`<div class="flex items-center gap-4"><div class="text-5xl ${today?'float':''}" style="${today?'':'filter:grayscale(1);opacity:.6'}">🔥</div><div><div class="fd font-extrabold text-3xl">${n} ${n===1?'dia':'dias'}</div><div class="text-xs mu">${msg}</div></div><div class="ml-auto text-right text-xs mu">Recorde<br><b class="fd text-lg" style="color:var(--tx)">${best}</b></div></div><div class="grid grid-cols-7 gap-1.5 mt-4">${weekDone().map((x,i)=>`<div class="text-center"><div class="text-[10px] mu font-bold">${dn[i]}</div><div class="soft rounded-xl py-1.5 text-base" style="${x[1]?'outline:2px solid var(--tx);':''}${x[0]?'background:var(--ac)':''}">${x[0]?'🔥':'·'}</div></div>`).join('')}</div>`;
+const fs=$('#fireSide');if(fs)fs.innerHTML=`<span style="${today?'':'filter:grayscale(1)'}">🔥</span> <b>${n}</b> ${n===1?'dia':'dias'} de ofensiva`;
+const lc=$('#legendCard');if(!lc)return;const mx=lvl()[0]===4&&ev()>=LV[3][2];
+if(!mx){lc.innerHTML=`<div class="text-sm font-bold">🏆 Modo Lenda</div><div class="text-xs mu mt-1">Desbloqueia quando seu mascote chegar ao nível Mestre. Faltam <b>${Math.max(0,LV[3][2]-ev())} XP</b> para começar os desafios de maestria e ganhar medalhas de honra.</div>`;return}
+if(chal.k!==weekKey())chal={k:weekKey(),id:'',done:false,total:chal.total||0};
+const c=CH.find(x=>x[0]===chal.id);
+if(c&&!chal.done&&c[6]()>=c[5]){chal.done=true;chal.total++;store.set('cqd_chal',chal);setTimeout(()=>{addBonus(40);popup(`🏅 Desafio de maestria concluído, ${who()}!`,`Você completou "${c[2]}" e ganhou <b>+40 XP</b>. Reconhecimento merecido!`,true)},50)}
+const tg=[7,14,30,60,100].find(x=>x>n)||n+50,pc=Math.min(100,Math.round(n/tg*100));
+lc.innerHTML=`<div class="flex items-center justify-between gap-2"><div><div class="text-[11px] font-bold tracking-widest uppercase mu">Modo Lenda · Prestígio ${'★'.repeat(Math.min(5,chal.total))||'☆'}</div><h3 class="fd font-extrabold text-xl">Seu estudo agora é maestria 🏆</h3></div></div>
+<p class="text-xs mu">Você chegou ao topo, ${who()}. Agora o jogo é seu: escolha o desafio da semana que mais combina com o seu propósito.</p>
+<div class="grid sm:grid-cols-3 gap-2">${CH.map(x=>{const v=Math.min(x[5],x[6]()),on=chal.id===x[0];return`<button onclick="chooseChal('${x[0]}')" class="soft rounded-2xl p-3 text-left" style="${on?'outline:2px solid var(--ac)':''}"><div class="text-xl">${x[1]}</div><div class="text-sm font-bold">${x[2]}</div><div class="text-[11px] mu">${x[3]}</div>${on?`<div class="h-1.5 rounded-full mt-2" style="background:var(--bd2)"><div class="h-full rounded-full" style="width:${v/x[5]*100}%;background:var(--ac)"></div></div><div class="text-[10px] mu mt-1">${chal.done?'✅ Concluído!':v+'/'+x[5]+' '+x[7]}</div><div class="text-[10px] mt-1 italic">${x[4]}</div>`:''}</button>`}).join('')}</div>
+<div><div class="text-xs font-bold mb-1">Meta de constância: ${n}/${tg} dias</div><div class="h-2 rounded-full" style="background:var(--bd2)"><div class="h-full rounded-full" style="width:${pc}%;background:var(--ac)"></div></div></div>
+<div><div class="text-xs font-bold mb-1">Medalhas de honra</div><div class="flex flex-wrap gap-2">${MED.map(m=>{const ok=m[3]();return`<div class="soft rounded-xl px-2.5 py-1.5 text-xs" title="${m[2]}" style="${ok?'':'opacity:.4;filter:grayscale(1)'}">${m[0]} <b>${m[1]}</b><div class="text-[10px] mu">${m[2]}</div></div>`}).join('')}</div></div>`}
+$('#tab-study').insertAdjacentHTML('afterbegin','<div id="fireCard" class="card rounded-[28px] p-5"></div><div id="legendCard" class="card rounded-[28px] p-5 space-y-3"></div>');
+$('#nav').insertAdjacentHTML('beforebegin','<div id="fireSide" class="soft rounded-2xl px-3 py-2 text-xs mb-2"></div>');
+// ---- ganchos: XP, nível, tarefas, atividades
+const _am3=addMin;addMin=function(m){const b=lvl()[0];_am3(m);if(m>0)touchDay();renderGame();if(lvl()[0]>b)levelUp()};
+const _ab3=addBonus;addBonus=function(x){const b=lvl()[0];_ab3(x);if(x>0)touchDay();renderGame();if(lvl()[0]>b)levelUp()};
+const _da3=doAct;doAct=function(id){const b=lvl()[0];_da3(id);wk2.tasks++;store.set('cqd_wk2',wk2);if(lvl()[0]===b)praise('act');renderGame()};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.task');if(t&&t.classList.contains('done')){wk2.tasks++;store.set('cqd_wk2',wk2);setTimeout(()=>{if(!$('#cqdPop')||$('#cqdPop').style.opacity!=='1')praise('task');renderGame()},120)}});
+// ---- troca imediata de mascote (funciona com qualquer modal aberto)
+function setMascotNow(k){if(!MASC[k])return;mascot=k;mbg=null;store.set('cqd_mascot',k);store.set('cqd_mbg',null);const ne=$('#nameEdit');if(ne)ne.classList.add('hidden');renderStudy();greet()}
+const _rp3=renderPick;renderPick=function(){_rp3();Object.keys(MASC).forEach((k,i)=>{const b=$$('#mPick button')[i];if(b)b.onclick=()=>setMascotNow(k)})};
+$('#floatM').style.zIndex=60;$('#greet').style.zIndex=65;
+const _g3=greet;greet=function(){_g3();const k=curK();if(Math.random()<.7)$('#greetP').textContent=say(k);
+let gp=$('#greetPick');if(!gp){gp=document.createElement('div');gp.id='greetPick';gp.className='flex flex-wrap gap-1 mt-3';$('#greet').append(gp)}
+gp.innerHTML=Object.keys(MASC).map(x=>`<button onclick="setMascotNow('${x}')" class="soft rounded-xl p-0.5" style="${x===k?'outline:2px solid var(--tx)':''}" title="${MASC[x].n}" aria-label="Trocar para ${MASC[x].n}">${an(x,28)}</button>`).join('')};
+const _rs3=renderStudy;renderStudy=function(){_rs3();renderGame()};
+touchDay&&days.has(ymd(new Date()))&&touchDay();renderGame();
+// ===== v4: guia interativo (spotlight, cursor animado e indicador "Clique") =====
+(function(){
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.head.insertAdjacentHTML('beforeend',`<style>
+#tour{left:50%!important;right:auto!important;width:min(36rem,calc(100vw - 1.5rem))!important;transform:translateX(-50%);padding:1.25rem;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tour #tourP{font-size:1.05rem;line-height:1.6}#tour #tourT{font-size:1.35rem}#tour #mimuTour svg{width:84px;height:84px}
+#tSpot{position:fixed;z-index:58;pointer-events:none;border-radius:20px;outline:3px solid var(--ac);box-shadow:0 0 0 9999px rgba(10,10,12,.62),0 0 0 8px var(--acs);opacity:0;transition:opacity .35s}
+#tCur{position:fixed;z-index:62;left:0;top:0;pointer-events:none;width:34px;height:34px;opacity:0;transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .3s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#tCur.click svg{animation:tcl .5s ease}
+#tCur .rg{position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;border:3px solid var(--ac);opacity:0}
+#tCur.click .rg{animation:trg .6s ease-out}
+@keyframes tcl{40%{transform:scale(.78)}}@keyframes trg{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(2.6)}}
+#tClq{position:absolute;z-index:63;pointer-events:none;background:var(--tx);color:var(--bg);font-weight:800;font-size:.85rem;padding:.4rem .8rem;border-radius:999px;opacity:0;transform:translateX(-50%);transition:opacity .3s;white-space:nowrap}
+#tClq::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--tx);transform:rotate(45deg)}
+#tClq.on{opacity:1;animation:tbob 1s ease-in-out infinite}@keyframes tbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<div id="tSpot"></div><div id="tCur"><div class="rg"></div><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M5 2l14 9-6 1.5L16 20l-3 1.2-3-7.5L5 17z" fill="#fff" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round"/></svg></div>');
+$('#tour').insertAdjacentHTML('beforeend','<div id="tClq">👆 Clique</div>');
+let tgt=null,R=null,raf=0,tk=0;
+function loop(){const sp=$('#tSpot');
+if(tgt&&document.contains(tgt)){const b=tgt.getBoundingClientRect();
+if(b.width<2&&b.height<2){sp.style.opacity=0}else{const p=8,T={x:b.left-p,y:b.top-p,w:b.width+p*2,h:b.height+p*2};
+if(!R)R={x:T.x+T.w/2-10,y:T.y+T.h/2-10,w:20,h:20};const f=rm?1:.16;for(const k in T)R[k]+=(T[k]-R[k])*f;
+sp.style.left=R.x+'px';sp.style.top=R.y+'px';sp.style.width=R.w+'px';sp.style.height=R.h+'px';sp.style.opacity=1}}
+else sp.style.opacity=0;
+raf=requestAnimationFrame(loop)}
+function place(el){const box=$('#tour');let top=false;if(el){const b=el.getBoundingClientRect();top=(b.top+b.height/2>innerHeight*.55)&&b.height<innerHeight*.6}
+box.style.top=top?'calc(.75rem + env(safe-area-inset-top,0px))':'auto';box.style.bottom=top?'auto':'calc(.75rem + env(safe-area-inset-bottom,0px))'}
+function showClq(my){if(my!==tk)return;const b=$('#tourNext'),q=$('#tClq');q.style.left=(b.offsetLeft+b.offsetWidth/2)+'px';q.style.top=(b.offsetTop-38)+'px';q.classList.add('on')}
+function fly(el,my){const c=$('#tCur'),bx=$('#tour').getBoundingClientRect();
+c.style.transition='none';c.style.transform=`translate(${bx.left+bx.width/2}px,${bx.top+bx.height/2}px)`;c.style.opacity=1;void c.offsetWidth;c.style.transition='';
+requestAnimationFrame(()=>{const b=el.getBoundingClientRect(),x=Math.min(b.left+b.width/2,innerWidth-40),y=Math.min(Math.max(b.top+b.height/2,20),innerHeight-60);c.style.transform=`translate(${x}px,${y}px)`});
+setTimeout(()=>{if(my!==tk)return;c.classList.remove('click');void c.offsetWidth;c.classList.add('click');setTimeout(()=>{if(my!==tk)return;c.style.opacity=0;showClq(my)},700)},rm?100:1100)}
+tourGo=function(i){ti=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[ti],my=++tk;
+$$('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));closeSide();switchTab(s.tab,true);
+$('#tClq').classList.remove('on');$('#tCur').style.opacity=0;
+$('#tour').classList.remove('hidden');$('#tourN').textContent=`${ti+1}/${TOUR.length}`;$('#tourT').textContent=s.t;$('#tourP').textContent=s.p;
+$$('.td').forEach((d,j)=>{d.style.background=j===ti?'var(--tx)':'var(--bd2)'});$('#tourPrev').style.visibility=ti?'visible':'hidden';$('#tourNext').textContent=s.last?'Concluir ✓':'Próximo ›';
+setTimeout(()=>{if(my!==tk)return;const el=s.sel&&$(s.sel);tgt=el||null;
+if(!el){R=null;place(null);setTimeout(()=>showClq(my),300);return}
+if(s.side&&innerWidth<1024)openSide();
+el.style.scrollMarginTop='90px';const tall=el.getBoundingClientRect().height>innerHeight*.6;
+el.scrollIntoView({behavior:rm?'auto':'smooth',block:tall?'start':'center'});
+setTimeout(()=>{if(my!==tk)return;place(el);fly(el,my)},rm?50:(s.side?650:800))},150);
+if(!raf)loop()};
+const _tc=tourClose;tourClose=function(){tk++;tgt=null;R=null;cancelAnimationFrame(raf);raf=0;$('#tSpot').style.opacity=0;$('#tCur').style.opacity=0;$('#tClq').classList.remove('on');_tc()};
+})();
+// ===== v5: Treineiro, AFS, notificações, horário/matérias e calendário automático =====
+(function(){
+OPP.push({id:'afs',s:'AF',c:'#8acbff',cat:'Intercâmbios',t:'AFS Intercâmbio',org:'AFS Intercultura Brasil',st:'Previsto',d:'Organização de intercâmbio cultural com programas de Ensino Médio no exterior, com opção de bolsas. Confira idade, série, processo seletivo e prazos no site oficial.',u:'https://www.afs.org.br/'});
+ELIG.afs=['1','2','3'];
+const TREIN=['enem','ssa'],isTr=id=>prof&&['1','2'].includes(prof.s)&&TREIN.includes(id);
+const _card5=card;card=function(o,c){let h=_card5(o,c);return isTr(o.id)?h.replace('</h3>',' <span class="text-[10px] font-bold px-2 py-0.5 rounded-full align-middle" style="background:var(--ac);color:#18181b">Treineiro</span></h3>'):h};
+const _oo5=openOpp;openOpp=function(id){_oo5(id);const o=OPP.find(x=>x.id===id);let h='';
+if(isTr(id))h+=`<div class="soft rounded-2xl p-3 text-xs"><b>🎯 Treineiro.</b> Para quem está no ${SERIE[prof.s]}, esta é uma ótima chance de treinar o formato da prova. Confira no edital como a sua participação é considerada.</div>`;
+h+=`<button onclick="openDates('${id}')" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">🔔 Datas e alertas deste concurso</button>`;
+$('#detailBox').insertAdjacentHTML('beforeend',h)};
+// ---- datas do edital (o app nunca presume datas: o aluno informa conforme o edital)
+let ctD=store.get('cqd_dates',{});const FL=[['ab','Abertura das inscrições','abre as inscrições'],['is','Isenção da taxa','tem prazo de isenção da taxa'],['pv','Data da prova','tem prova']];
+const ctSeg=t=>(t||'').split(' · ').filter(Boolean),pad=n=>String(n).padStart(2,'0'),fmtM=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const dObj=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function syncContestNotes(){Object.keys(notes).forEach(k=>{const r=ctSeg(notes[k]).filter(x=>!x.startsWith('🏁')).join(' · ');if(r)notes[k]=r;else delete notes[k]});
+favs.forEach(id=>{const o=OPP.find(x=>x.id===id),d=ctD[id];if(!o||!d)return;FL.forEach(f=>{const v=d[f[0]];if(!v)return;notes[v]=ctSeg(notes[v]).concat('🏁 '+o.t+' — '+f[1].toLowerCase()).join(' · ')})});
+store.set('cqd_notes',notes);renderCal()}
+function setCtDate(id,f,v){ctD[id]=ctD[id]||{};if(v)ctD[id][f]=v;else delete ctD[id][f];store.set('cqd_dates',ctD);syncContestNotes();renderDates();checkAlerts();toast('Data salva no calendário 🏁')}
+$('#tab-favorites').insertAdjacentHTML('afterbegin','<div id="datesCard" class="card rounded-[28px] p-5 space-y-4"></div>');
+function renderDates(){const t=new Date();t.setHours(0,0,0,0);const st=!('Notification' in window)?'unsupported':Notification.permission,on=store.get('cqd_notif',false)&&st==='granted';
+const l=OPP.filter(o=>favs.includes(o.id));
+$('#datesCard').innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="fd font-extrabold text-xl">📅 Datas dos meus concursos</h3><p class="text-xs mu">Digite as datas conforme o edital oficial. O app não presume datas: elas vão direto para o seu calendário.</p></div>
+<button onclick="enableNotif()" class="${on?'soft':'btn'} px-4 py-2 rounded-xl text-xs font-semibold">${on?'🔔 Alertas ligados':st==='denied'?'🔕 Alertas bloqueados no navegador':st==='unsupported'?'Sem suporte a alertas':'🔔 Ativar alertas'}</button></div>`+
+(l.length?l.map(o=>{const d=ctD[o.id]||{},pv=d.pv&&dObj(d.pv)<t;return`<div class="soft rounded-2xl p-4 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-sm">${o.t}${isTr(o.id)?' · Treineiro':''}</b><a href="${o.u}" target="_blank" rel="noopener" class="text-xs font-bold">Abrir edital ↗</a></div><div class="grid sm:grid-cols-3 gap-2">${FL.map(f=>`<label class="text-[11px] font-bold uppercase tracking-wider mu">${f[1]}<input type="date" value="${d[f[0]]||''}" onchange="setCtDate('${o.id}','${f[0]}',this.value)" class="inp w-full px-3 py-2 rounded-xl text-sm mt-1 normal-case"></label>`).join('')}</div>${pv?'<div class="text-xs font-semibold">✅ A prova já passou. Lembre de conferir seu resultado no site oficial.</div>':''}</div>`}).join(''):'<p class="text-sm mu">Favorite um concurso (estrela ☆) para informar as datas e receber alertas.</p>')}
+function openDates(id){if(!favs.includes(id))toggleFav(id);closeDetail();switchTab('favorites');renderDates()}
+// ---- notificações do navegador
+function notify(t,b){try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,tag:t+b}));else new Notification(t,{body:b})}catch(e){try{new Notification(t,{body:b})}catch(_){}}}
+async function enableNotif(){if(!('Notification' in window)){toast('Seu navegador não suporta alertas');return}
+let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
+store.set('cqd_notif',p==='granted');renderDates();
+if(p==='granted'){notify('Alertas ligados 🔔','Vou avisar sobre os concursos que você escolheu.');checkAlerts()}else toast('Sem permissão, os alertas ficam desligados')}
+function checkAlerts(){if(!store.get('cqd_notif',false)||!('Notification' in window)||Notification.permission!=='granted')return;
+const t=new Date();t.setHours(0,0,0,0);const sent=store.get('cqd_sent',{});let ch=false;
+favs.forEach(id=>{const o=OPP.find(x=>x.id===id),d=ctD[id];if(!o||!d)return;FL.forEach(f=>{const v=d[f[0]];if(!v)return;const df=Math.round((dObj(v)-t)/864e5);if(![0,1,3,7].includes(df))return;const key=id+'|'+f[0]+'|'+v+'|'+df;if(sent[key])return;sent[key]=1;ch=true;
+notify(o.t+' 🏁',o.t+' '+f[2]+' '+(df===0?'hoje!':df===1?'amanhã!':'em '+df+' dias.')+' Confira o edital oficial.')})});
+if(ch)store.set('cqd_sent',sent)}
+setInterval(checkAlerts,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
+const _tf5=toggleFav;toggleFav=function(id){const had=favs.includes(id);_tf5(id);syncContestNotes();renderDates();
+if(!had&&!store.get('cqd_ask',0)&&'Notification' in window&&Notification.permission==='default'){store.set('cqd_ask',1);enableNotif()}};
+const _rf5=renderFavs;renderFavs=function(){_rf5();renderDates()};
+// ---- melhor horário e matérias com dificuldade
+const SUBJ=['Matemática','Português','Redação','Física','Química','Biologia','História','Geografia','Inglês','Filosofia','Sociologia'];let selSubj=new Set(store.get('cqd_subj',[]));
+$('#pDiff').parentNode.insertAdjacentHTML('afterend',`<div class="space-y-3"><div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5" for="pWhen">Melhor horário para estudar</label><div class="flex flex-wrap items-center gap-2"><input type="time" id="pWhen" class="inp px-4 py-2.5 rounded-2xl text-sm" value="${store.get('cqd_when','19:00')}"><button type="button" data-w="06:30" class="soft px-3 py-1.5 rounded-full text-xs font-semibold">🌅 Manhã</button><button type="button" data-w="14:00" class="soft px-3 py-1.5 rounded-full text-xs font-semibold">☀️ Tarde</button><button type="button" data-w="19:00" class="soft px-3 py-1.5 rounded-full text-xs font-semibold">🌙 Noite</button></div></div><div><label class="block text-xs font-bold uppercase tracking-wider mu mb-1.5">Matérias com dificuldade (marque quantas quiser)</label><div id="subjChips" class="flex flex-wrap gap-2"></div></div></div>`);
+function paintSubj(){$('#subjChips').innerHTML=SUBJ.map(s=>`<button type="button" aria-pressed="${selSubj.has(s)}" class="soft px-3 py-1.5 rounded-full text-xs font-semibold" style="${selSubj.has(s)?'background:var(--ac);color:#18181b':''}">${s}</button>`).join('');
+$$('#subjChips button').forEach((b,i)=>b.onclick=()=>{const s=SUBJ[i];selSubj.has(s)?selSubj.delete(s):selSubj.add(s);store.set('cqd_subj',[...selSubj]);paintSubj()})}
+paintSubj();$('#pWhen').onchange=()=>store.set('cqd_when',$('#pWhen').value);
+$$('[data-w]').forEach(b=>b.onclick=()=>{$('#pWhen').value=b.dataset.w;store.set('cqd_when',b.dataset.w)});
+// ---- plano -> calendário automático (horários organizados + datas dos concursos)
+function fillAgenda(silent){if(!plan||!plan.p||!plan.p.weeks)return;const t=new Date();t.setHours(0,0,0,0);const mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
+const late=((plan.p.weeks[0]||{}).days||[]).some(d=>{const i=DN.indexOf(d.day);const x=new Date(mon);x.setDate(mon.getDate()+i);return i>=0&&x<t}),sh=late?7:0,[H,M]=($('#pWhen').value||'19:00').split(':').map(Number);let n=0;
+plan.p.weeks.forEach((w,wi)=>(w.days||[]).forEach(d=>{const i=DN.indexOf(d.day);if(i<0)return;const x=new Date(mon);x.setDate(mon.getDate()+sh+wi*7+i);const k=dk(x);let m=H*60+M;
+const parts=(d.tasks||[]).map(a=>{const s=m;m+=(+a.min||15);return fmtM(s)+'–'+fmtM(m)+' '+a.t});
+notes[k]=ctSeg(notes[k]).filter(z=>!z.startsWith('📚')).concat('📚 '+parts.join('; ')).join(' · ');n++}));
+store.set('cqd_notes',notes);syncContestNotes();toast(silent?'Calendário preenchido com seus horários 📅':n+' dias de estudo na agenda 📅')}
+toAgenda=function(){fillAgenda(false);switchTab('calendar')};
+const _gp5=genPlan;genPlan=async function(ex){const d=$('#pDiff'),s=[...selSubj];d.value=(d.value.replace(/\s*Matérias marcadas:.*$/,'')+(s.length?' Matérias marcadas: '+s.join(', ')+'.':'')).trim();
+const pv=plan;await _gp5(ex);if(plan&&plan!==pv)fillAgenda(true)};
+$('#genBtn').onclick=()=>genPlan();
+window.setCtDate=setCtDate;window.openDates=openDates;window.enableNotif=enableNotif;window.fillAgenda=fillAgenda;
+syncContestNotes();renderDates();checkAlerts();renderOpp();
+})();
+// ===== v6: Provas antigas, simulados personalizados e "Não entendi por que errei" =====
+(function(){
+const L='ABCDE',BANK=[
+['Matemática','Se 3x + 5 = 20, qual é o valor de x?',['3','4','5','6'],2],['Matemática','Um produto de R$ 80 recebe 25% de desconto. Qual é o novo preço?',['R$ 55','R$ 60','R$ 65','R$ 70'],1],
+['Português','Em "Os alunos chegaram cedo", o sujeito da oração é:',['Os alunos','chegaram','cedo','Os'],0],['Português','Qual frase está correta quanto à concordância?',['Fazem dois anos que moro aqui.','Faz dois anos que moro aqui.','Houveram muitos problemas.','Haviam dúvidas na turma.'],1],
+['Redação','A proposta de intervenção da redação do Enem deve apresentar:',['Apenas uma crítica ao problema','Agente, ação, meio e finalidade','Uma repetição da introdução','Uma citação sem relação com o tema'],1],['Redação','Qual conectivo indica conclusão?',['Porém','Portanto','Embora','Quando'],1],
+['Física','A unidade de força no Sistema Internacional é:','Joule Watt Newton Pascal'.split(' '),2],['Física','Um carro percorre 120 km em 2 h. Sua velocidade média é:',['40 km/h','50 km/h','60 km/h','80 km/h'],2],
+['Química','O símbolo químico do sódio é:',['S','So','Na','Sd'],2],['Química','Uma solução com pH igual a 3 é:',['Básica','Neutra','Ácida','Salina'],2],
+['Biologia','A organela responsável pela respiração celular é:',['Ribossomo','Mitocôndria','Lisossomo','Núcleo'],1],['Biologia','O processo em que as plantas produzem glicose usando luz é:',['Fotossíntese','Fermentação','Digestão','Transpiração'],0],
+['História','A Proclamação da República no Brasil ocorreu em:',['1822','1888','1889','1930'],2],['História','A Lei Áurea, de 1888, determinou:',['A independência do Brasil','O fim da escravidão','A criação da República','O voto feminino'],1],
+['Geografia','O maior bioma brasileiro em extensão é:',['Caatinga','Cerrado','Amazônia','Pampa'],2],['Geografia','A Caatinga predomina em qual região do Brasil?',['Sul','Nordeste','Norte','Centro-Oeste'],1],
+['Inglês','Choose the correct form: "She ___ to school every day."',['go','goes','going','gone'],1],['Inglês','What is the past tense of "write"?',['writed','wrote','written','writes'],1],
+['Filosofia','Quem formulou a frase "Penso, logo existo"?',['Platão','Descartes','Kant','Marx'],1],['Filosofia','A ética estuda:',['As estrelas','A conduta e os valores morais','As leis da física','Os números'],1],
+['Sociologia','Qual pensador é associado ao conceito de "fato social"?',['Émile Durkheim','Karl Marx','Max Weber','Auguste Comte'],0],['Sociologia','Desigualdade social é:',['A distribuição desigual de recursos e oportunidades','A diferença de clima entre regiões','A mudança do relevo','A variação da língua falada'],0]
+].map((b,i)=>({m:b[0],q:b[1],o:b[2],g:b[3],k:'b'+i}));
+const MAT=[...new Set(BANK.map(b=>b.m))],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---- cota diária da IA (10 chat + 10 explicações), salva neste navegador
+const LIM={chat:10,expl:10};let busy=false;
+const quota=()=>{let q=store.get('cqd_quota',{});if(q.d!==dk(new Date()))q={d:dk(new Date()),chat:0,expl:0};return q};
+const left=k=>Math.max(0,LIM[k]-quota()[k]);
+const SYSP='Você é a Mimu, tutora virtual de estudantes do Ensino Médio em Pernambuco. Responda em português do Brasil, de forma simples, acolhedora e passo a passo, com até 250 palavras. Domine todas as matérias do Ensino Médio e as regras gerais de concursos (Enem, SSA, SiSU, ProUni, Fies, intercâmbios). Nunca invente datas, vagas ou regras de edital: se não tiver certeza, mande conferir o site oficial.';
+async function viaClaude(message,history){try{const sm=window.claude&&await claude.use('sample');if(!sm)return null;const ctx=(history||[]).slice(-4).map(h=>(h.role==='user'?'Aluno: ':'Mimu: ')+h.text).join('\n'),r=await sm(SYSP+'\n\n'+ctx+'\nAluno: '+message.slice(0,900)+'\nMimu:'),t=(typeof r==='string'?r:(r&&(r.text||r.content))||'').toString().trim();return t||null}catch(e){return null}}
+async function aiCall(kind,message,history){if(left(kind)<=0)return{ok:false,err:'Você usou suas '+LIM[kind]+' de hoje. Renova à meia-noite 🌙'};
+const done=t=>{const q=quota();q[kind]++;store.set('cqd_quota',q);return{ok:true,text:t}};let st=0;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:kind==='expl'?'explain':'chat',message,history:(history||[]).slice(-4)})});st=r.status;
+if(st===429)return{ok:false,err:'A cota geral da escola acabou por hoje. Tente de novo amanhã, tá? 💙'};
+if(r.ok){const j=await r.json(),t=(j.reply||'').trim();if(t)return done(t)}}catch(e){st=0}
+const c=await viaClaude(message,history);if(c)return done(c);
+return{ok:false,err:st===0||st===404?'A IA não está conectada: a rota api/chat.js precisa estar na pasta api do projeto na Vercel. (código '+st+')':st===500?'A IA ainda não foi configurada: falta a variável GEMINI_API_KEY na Vercel. (código 500)':'A IA está indisponível agora. Tente de novo em instantes. (código '+st+')'}}
+window.cqdAI={aiCall,left,quota,LIM};
+// ---- aba Provas
+$('#tab-favorites').insertAdjacentHTML('afterend','<section id="tab-exams" class="tab space-y-6"><div><h2 class="fd font-extrabold text-3xl">Provas e simulados 📝</h2><p class="text-sm mu mt-1">Refaça provas dos concursos com correção automática pelo gabarito oficial ou monte um simulado nas matérias em que você precisa melhorar.</p></div><div id="exMain" class="space-y-6"></div></section>');
+$('#nav').insertAdjacentHTML('beforeend','<button data-tab="exams" class="nav w-full flex items-center px-3.5 py-2.5 rounded-2xl text-sm"><span class="flex items-center gap-3"><span>📝</span>Provas e simulados</span></button>');
+$$('.nav').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+const _sw6=switchTab;switchTab=function(id,k){_sw6(id,k);if(id==='exams'){gs=new Set(store.get('cqd_subj',[]));ex.s=ex.s==='run'?'run':'menu';render()}};
+let ex={s:'menu',run:null},gs=new Set(store.get('cqd_subj',[])),tipo='cartao',provas=store.get('cqd_provas',[]),M=$('#exMain');
+const badge=()=>`<div id="exQuota" class="soft rounded-2xl px-3 py-2 text-xs font-semibold">✨ Explicações com IA restantes hoje: ${left('expl')}/${LIM.expl} · cada aluno tem essa cota gratuita por dia, e ela renova à meia-noite</div>`;
+function parseGab(t){const m={};let r,re=/(\d+)\s*[-:.)]?\s*([A-Ea-e*])(?![A-Za-z])/g;while((r=re.exec(t)))m[+r[1]]=r[2].toUpperCase();
+let a;if(Object.keys(m).length>1){const n=Math.max(...Object.keys(m).map(Number));a=[...Array(n)].map((_,i)=>m[i+1])}else a=(t.toUpperCase().match(/[A-E*]/g)||[]);
+return a.map(x=>x==='*'?-1:L.indexOf(x))}
+function parseTxt(t){const qs=[];t.split(/\n\s*\n/).forEach(b=>{const o={};b.split('\n').forEach(l=>{const m=l.match(/^\s*([QABCDEGM]):\s*(.+)$/i);if(m)o[m[1].toUpperCase()]=m[2].trim()});
+const op=[...'ABCDE'].map(x=>o[x]).filter(Boolean),g=L.indexOf((o.G||'').trim().toUpperCase()[0]);if(o.Q&&op.length>=2&&g>=0&&g<op.length)qs.push({m:o.M||'',q:o.Q,o:op,g})});return qs}
+function startRun(title,qs,extra){ex.warned=false;ex.run=Object.assign({title,qs,ans:[],id:'r'+Date.now()},extra||{});ex.s='run';render();window.scrollTo({top:0,behavior:'smooth'})}
+function rMenu(){const off=['enem','ssa'].map(id=>OPP.find(o=>o.id===id)).filter(Boolean),h=store.get('cqd_exh',[]);
+M.innerHTML=`<div class="card rounded-[28px] p-5 space-y-4"><div><h3 class="fd font-extrabold text-xl">📚 Provas antigas dos concursos</h3><p class="text-xs mu mt-1">As provas e os gabaritos oficiais ficam nos sites dos concursos. Importe aqui o gabarito oficial (ou a prova inteira) e o app corrige para você.</p></div>
+<div class="flex flex-wrap gap-2">${off.map(o=>`<a href="${o.u}" target="_blank" rel="noopener" class="soft px-3 py-2 rounded-xl text-xs font-semibold">${o.t}: provas e gabaritos oficiais ↗</a>`).join('')}</div>
+<div class="grid sm:grid-cols-2 gap-2"><button data-a="treino" class="soft rounded-2xl p-4 text-left"><b class="text-sm">🎯 Treino geral (${BANK.length} questões)</b><div class="text-[11px] mu">Questões de treino do app, de todas as matérias. O gabarito é do app, não oficial.</div></button>
+${provas.map((p,i)=>`<div class="soft rounded-2xl p-4"><b class="text-sm">${esc(p.t)}</b><div class="text-[11px] mu">${p.tipo==='texto'?p.qs.length+' questões com texto':p.g.length+' questões (cartão-resposta)'} · gabarito oficial</div><div class="flex gap-2 mt-2"><button data-a="refazer" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">Refazer</button><button data-a="del" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Apagar</button></div></div>`).join('')}</div>
+<details class="soft rounded-2xl p-4"><summary class="text-sm font-bold cursor-pointer">➕ Importar uma prova oficial</summary><div class="space-y-2 mt-3">
+<div class="grid sm:grid-cols-2 gap-2"><input id="exCon" class="inp px-3 py-2 rounded-xl text-sm" placeholder="Concurso (ex.: Enem)"><input id="exAno" class="inp px-3 py-2 rounded-xl text-sm" placeholder="Ano e dia (ex.: 2023 · 1º dia)"></div>
+<div class="flex gap-2"><button data-a="tipo" data-t="cartao" class="px-3 py-1.5 rounded-full text-xs font-semibold ${tipo==='cartao'?'btn':'soft'}">Só o gabarito (cartão-resposta)</button><button data-a="tipo" data-t="texto" class="px-3 py-1.5 rounded-full text-xs font-semibold ${tipo==='texto'?'btn':'soft'}">Prova completa em texto</button></div>
+<textarea id="exTxt" rows="6" class="inp w-full px-3 py-2 rounded-xl text-sm" placeholder="${tipo==='cartao'?'Cole o gabarito oficial. Ex.: 1-C 2-A 3-E 4-B ... (use * para questão anulada)':'Cole as questões, separadas por linha em branco:\nQ: enunciado\nA: alternativa\nB: alternativa\nC: alternativa\nD: alternativa\nE: alternativa\nG: letra do gabarito oficial\nM: matéria (opcional)'}"></textarea>
+<button data-a="import" class="btn px-4 py-2 rounded-xl text-xs">Salvar prova</button></div></details></div>
+<div class="card rounded-[28px] p-5 space-y-4"><div><h3 class="fd font-extrabold text-xl">🎯 Gerador de simulado</h3><p class="text-xs mu mt-1">Escolha as matérias em que você precisa melhorar. As que você marcou no plano de estudo já vêm selecionadas.</p></div>
+<div class="flex flex-wrap gap-2">${MAT.map(m=>`<button data-a="subj" data-s="${m}" aria-pressed="${gs.has(m)}" class="soft px-3 py-1.5 rounded-full text-xs font-semibold" style="${gs.has(m)?'background:var(--ac);color:#18181b':''}">${m}</button>`).join('')}</div>
+<div class="flex flex-wrap items-center gap-2"><select id="exQty" class="inp px-3 py-2 rounded-xl text-sm"><option>5</option><option selected>10</option><option>15</option><option>22</option></select><span class="text-xs mu">questões</span><button data-a="gen" class="btn px-5 py-2 rounded-xl text-sm">Gerar simulado ↗</button></div></div>
+${h.length?`<div class="card rounded-[28px] p-5"><h3 class="fd font-bold text-base mb-2">Seus últimos resultados</h3><div class="space-y-1 text-xs">${h.slice(0,5).map(x=>`<div class="flex justify-between soft rounded-xl px-3 py-2"><span>${esc(x.t)}</span><b>${x.a}/${x.n} · ${x.at}</b></div>`).join('')}</div></div>`:''}`}
+function rRun(){const r=ex.run,n=r.qs?r.qs.length:r.g.length;
+const body=r.qs?r.qs.map((q,i)=>`<div class="soft rounded-2xl p-4 space-y-2"><div class="text-[11px] font-bold mu">${i+1}${q.m?' · '+esc(q.m):''}</div><div class="text-sm font-semibold">${esc(q.q)}</div><div class="grid gap-1.5" data-g="${i}">${q.o.map((t,j)=>`<button data-a="opt" data-q="${i}" data-o="${j}" class="soft rounded-xl px-3 py-2 text-left text-sm">${L[j]}) ${esc(t)}</button>`).join('')}</div></div>`).join(''):
+`<div class="grid sm:grid-cols-2 gap-2">${r.g.map((_,i)=>`<div class="soft rounded-xl px-3 py-2 flex items-center gap-2" data-g="${i}"><b class="text-xs w-7">${String(i+1).padStart(2,'0')}</b>${[...'ABCDE'].map((c,j)=>`<button data-a="opt" data-q="${i}" data-o="${j}" class="soft rounded-full w-8 h-8 text-xs font-bold">${c}</button>`).join('')}</div>`).join('')}</div>`;
+M.innerHTML=`<div class="card rounded-[28px] p-5 space-y-4"><div class="flex items-center justify-between gap-2"><h3 class="fd font-extrabold text-xl">${esc(r.title)}</h3><span id="exProg" class="text-xs font-bold soft px-3 py-1.5 rounded-full">0/${n}</span></div>${body}<div class="flex gap-2"><button data-a="fin" class="btn px-5 py-3 rounded-2xl text-sm flex-1">Finalizar e corrigir ✓</button><button data-a="menu" class="soft px-4 py-3 rounded-2xl text-sm">Sair</button></div></div>`;
+Object.keys(ex.run.ans).forEach(i=>paintOpt(+i))}
+function paintOpt(i){const g=M.querySelector('[data-g="'+i+'"]');if(!g)return;g.querySelectorAll('[data-a=opt]').forEach(b=>{const on=+b.dataset.o===ex.run.ans[i];b.style.background=on?'var(--ac)':'';b.style.color=on?'#18181b':''});const p=$('#exProg');if(p)p.textContent=Object.keys(ex.run.ans).length+'/'+(ex.run.qs?ex.run.qs.length:ex.run.g.length)}
+function phrase(n){return n>=10?'PARABÉNS! Você conseguiu se superar e acertar tudo!':n>=8?'Incrível, você está voando!':n>=4?'Muito bem, quase lá!':'É só o começo, não desista!'}
+function finish(){const r=ex.run,n=r.qs?r.qs.length:r.g.length,gab=i=>r.qs?r.qs[i].g:r.g[i];let a=0;const bad=[];
+for(let i=0;i<n;i++){if(gab(i)===-1||r.ans[i]===gab(i))a++;else bad.push(i)}
+const n10=a===n?10:Math.min(9,Math.round(a/n*10));r.res={a,n,n10,bad};ex.s='res';
+const h=store.get('cqd_exh',[]);h.unshift({t:r.title,a,n,at:todayKey()});store.set('cqd_exh',h.slice(0,20));
+render();window.scrollTo({top:0,behavior:'smooth'});if(n10>0)addBonus(n10*3);popup('Nota '+n10+'/10 🎯','<b>'+esc(displayName(curK()))+':</b> '+esc(phrase(n10)))}
+function rRes(){const r=ex.run,s=r.res;
+M.innerHTML=`<div class="card rounded-[28px] p-6 space-y-4 text-center"><div class="text-[11px] font-bold uppercase tracking-widest mu">${esc(r.title)}</div><div class="fd font-extrabold text-6xl">${s.n10}<span class="text-2xl mu">/10</span></div><div class="text-sm mu">${s.a} acertos em ${s.n} questões${r.qs&&r.title.indexOf('Treino')===0||r.qs&&r.title.indexOf('Simulado')===0?' · gabarito do app':' · gabarito oficial'}</div><p class="fd font-extrabold text-xl">${phrase(s.n10)}</p>
+<div class="flex flex-wrap gap-2 justify-center"><button data-a="menu" class="btn px-5 py-2.5 rounded-2xl text-sm">Voltar às provas</button><button data-a="again" class="soft px-5 py-2.5 rounded-2xl text-sm font-semibold">Refazer</button></div></div>
+${s.bad.length?`<div class="card rounded-[28px] p-5 space-y-3"><h3 class="fd font-bold text-lg">Para revisar (${s.bad.length})</h3>${r.qs?badge():''}${s.bad.map(i=>{const m=r.ans[i];return r.qs?`<div class="soft rounded-2xl p-4 space-y-2"><div class="text-[11px] font-bold mu">${i+1}${r.qs[i].m?' · '+esc(r.qs[i].m):''}</div><div class="text-sm font-semibold">${esc(r.qs[i].q)}</div><div class="text-xs">Você marcou: <b>${m==null?'em branco':L[m]+') '+esc(r.qs[i].o[m])}</b><br>Gabarito: <b>${L[r.qs[i].g]}) ${esc(r.qs[i].o[r.qs[i].g])}</b></div><button data-a="exp" data-i="${i}" class="soft px-3 py-2 rounded-xl text-xs font-semibold">🤔 Não entendi por que errei</button><div id="expl-${i}" class="text-sm whitespace-pre-wrap"></div></div>`:`<div class="soft rounded-xl px-3 py-2 text-sm">Questão <b>${i+1}</b>: você marcou <b>${m==null?'em branco':L[m]}</b> · gabarito oficial <b>${L[r.g[i]]}</b></div>`}).join('')}</div>`:''}`;
+if(r.qs){const c=store.get('cqd_expl',{});s.bad.forEach(i=>{if(c[r.qs[i].k])$('#expl-'+i).textContent=c[r.qs[i].k]})}}
+async function explain(i,btn){const r=ex.run,q=r.qs[i],c=store.get('cqd_expl',{}),box=$('#expl-'+i);if(c[q.k]){box.textContent=c[q.k];return}if(busy)return;
+if(left('expl')<=0){box.textContent='Você usou suas '+LIM.expl+' explicações de hoje. Elas renovam à meia-noite 🌙. As que você já pediu ficam salvas aqui para reler.';return}
+busy=true;btn.disabled=true;box.textContent='A Mimu está explicando...';const m=r.ans[i];
+const msg=('Explique de forma simples e curta por que errei esta questão. Questão: '+q.q+' Alternativas: '+q.o.map((t,j)=>L[j]+') '+t).join(' | ')+'. Minha resposta: '+(m==null?'em branco':L[m])+'. Gabarito: '+L[q.g]+'.').slice(0,900);
+const res=await aiCall('expl',msg,[]);busy=false;btn.disabled=false;
+if(res.ok){c[q.k]=res.text;const ks=Object.keys(c);if(ks.length>200)delete c[ks[0]];store.set('cqd_expl',c);box.textContent=res.text;const qb=$('#exQuota');if(qb)qb.outerHTML=badge()}else box.textContent=res.err}
+function render(){({menu:rMenu,run:rRun,res:rRes})[ex.s]()}
+M.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+if(a==='opt'){ex.run.ans[+b.dataset.q]=+b.dataset.o;paintOpt(+b.dataset.q)}
+else if(a==='treino')startRun('Treino geral',shuf(BANK));
+else if(a==='refazer'){const p=provas[i];startRun(p.t,p.tipo==='texto'?p.qs.map((q,j)=>Object.assign({},q,{k:p.id+':'+j})):null,p.tipo==='texto'?{}:{g:p.g})}
+else if(a==='del'){provas.splice(i,1);store.set('cqd_provas',provas);render()}
+else if(a==='tipo'){tipo=b.dataset.t;const v=[$('#exCon').value,$('#exAno').value];rMenu();$('#exCon').value=v[0];$('#exAno').value=v[1];M.querySelector('details').open=true}
+else if(a==='import'){const t=$('#exTxt').value,nm=($('#exCon').value.trim()||'Prova')+($('#exAno').value.trim()?' · '+$('#exAno').value.trim():'');
+if(tipo==='cartao'){const g=parseGab(t);if(g.length<2){toast('Não consegui ler o gabarito. Use o formato 1-C 2-A 3-E...');return}provas.push({id:'p'+Date.now(),t:nm,tipo,g})}
+else{const qs=parseTxt(t);if(!qs.length){toast('Não achei questões. Use Q:, A:, B:, G: em cada bloco.');return}provas.push({id:'p'+Date.now(),t:nm,tipo,qs})}
+store.set('cqd_provas',provas);toast('Prova salva ✓');render()}
+else if(a==='subj'){const s=b.dataset.s;gs.has(s)?gs.delete(s):gs.add(s);store.set('cqd_subj',[...gs]);const q=$('#exQty').value;rMenu();$('#exQty').value=q}
+else if(a==='gen'){if(!gs.size){toast('Marque ao menos uma matéria');return}const n=+$('#exQty').value,by=[...gs].map(m=>shuf(BANK.filter(x=>x.m===m)));const out=[];
+for(let k=0;out.length<n&&by.some(x=>x.length);k++)by.forEach(x=>{if(x.length&&out.length<n)out.push(x.shift())});
+if(out.length<n)toast('Só há '+out.length+' questões nessas matérias por enquanto');startRun('Simulado: '+[...gs].join(', '),shuf(out))}
+else if(a==='fin'){const n=ex.run.qs?ex.run.qs.length:ex.run.g.length,k=Object.keys(ex.run.ans).length;if(k<n&&!ex.warned){ex.warned=true;b.textContent='Faltam '+(n-k)+' em branco. Toque de novo para finalizar';return}ex.warned=false;finish()}
+else if(a==='menu'){ex.s='menu';render()}
+else if(a==='again'){const r=ex.run;r.ans=[];r.res=null;if(r.qs)r.qs=shuf(r.qs);ex.s='run';render();window.scrollTo({top:0,behavior:'smooth'})}
+else if(a==='exp')explain(i,b)};
+render();
+})();
+// ===== v7: avatar, amigos, chat livre com IA, consulta ao vivo dos concursos e PWA =====
+(function(){
+const EMO=['🦊','🐼','🦁','🐯','🐨','🐸','🐵','🦄','🐙','🦉','🐧','🐢'],INC=['Bora estudar hoje? 📚','Você consegue! 💪','Boa, continua assim! 🔥','Não deixa o foguinho apagar! 🔥','Orgulho de você! 🌟'];
+let AV=store.get('cqd_av',null),myId=store.get('cqd_myid',''),fr=store.get('cqd_friends',[]),openF=null;
+if(!myId){myId=Math.random().toString(36).slice(2,10);store.set('cqd_myid',myId)}
+const initial=n=>esc((n||'?').trim().charAt(0).toUpperCase()||'?');
+function avH(a,s,n){const b=`width:${s}px;height:${s}px;border-radius:50%;flex:none;`;
+if(a&&a.t==='img'&&typeof a.v==='string'&&a.v.indexOf('data:image/jpeg;base64,')===0)return`<img src="${a.v}" alt="Foto de ${esc(n||'')}" style="${b}object-fit:cover">`;
+if(a&&a.t==='emo')return`<div style="${b}display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*.58)}px;background:var(--bd2)">${esc(a.v)}</div>`;
+return`<div style="${b}display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(s*.45)}px;background:var(--ac);color:#18181b">${initial(n)}</div>`}
+const myName=()=>(typeof prof!=='undefined'&&prof&&prof.name)||'Estudante';
+function paintAv(){const h=$('#hdrAv');if(h)h.innerHTML=avH(AV,36,myName());renderFr()}
+function setAv(a){AV=a;store.set('cqd_av',a);paintAv();closeAv()}
+// ---- avatar: prontos ou foto (canvas 150x150 JPEG)
+document.body.insertAdjacentHTML('beforeend',`<div id="avModal" class="fixed inset-0 bg-black/45 z-[70] hidden items-center justify-center p-4"><div class="card w-full max-w-sm rounded-[32px] p-5 space-y-4"><div class="flex items-center justify-between"><h3 class="fd font-extrabold text-xl">Seu avatar</h3><button id="avX" class="p-2 rounded-full soft mu" aria-label="Fechar">✕</button></div>
+<div class="grid grid-cols-6 gap-2" id="avGrid">${EMO.map(e=>`<button data-e="${e}" class="soft rounded-2xl py-2 text-2xl">${e}</button>`).join('')}</div>
+<label class="btn block text-center py-3 rounded-2xl text-sm cursor-pointer">📷 Enviar foto da galeria<input id="avFile" type="file" accept="image/*" class="hidden"></label>
+<p class="text-[11px] mu">A foto é reduzida para 150×150 e fica salva só neste navegador.</p><button id="avDel" class="soft w-full py-2 rounded-2xl text-xs font-semibold">Usar a inicial do meu nome</button></div></div>`);
+const openAv=()=>$('#avModal').classList.replace('hidden','flex'),closeAv=()=>$('#avModal').classList.replace('flex','hidden');
+$('#avX').onclick=closeAv;$('#avModal').onclick=e=>{if(e.target.id==='avModal')closeAv()};$('#avDel').onclick=()=>setAv(null);
+$('#avGrid').onclick=e=>{const b=e.target.closest('[data-e]');if(b)setAv({t:'emo',v:b.dataset.e})};
+$('#avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!/^image\//.test(f.type)){toast('Escolha uma imagem');return}
+const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=150;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,150,150);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,150,150);
+const t=document.createElement('canvas');t.width=t.height=48;t.getContext('2d').drawImage(c,0,0,48,48);
+try{setAv({t:'img',v:c.toDataURL('image/jpeg',.8),th:t.toDataURL('image/jpeg',.6)});toast('Foto atualizada 📷')}catch(err){toast('Não consegui salvar a foto. Tente uma menor.')}};im.onerror=()=>toast('Não consegui abrir essa imagem');im.src=rd.result};rd.readAsDataURL(f)};
+$('#hello').insertAdjacentHTML('beforebegin','<button id="hdrAv" class="rounded-full" aria-label="Trocar avatar" title="Trocar avatar"></button>');$('#hdrAv').onclick=openAv;
+// ---- abas novas
+$('#tab-exams').insertAdjacentHTML('afterend',`<section id="tab-chat" class="tab space-y-4"><div><h2 class="fd font-extrabold text-3xl">Tire dúvidas com a IA 💬</h2><p class="text-sm mu mt-1">Pergunte sobre qualquer matéria do Ensino Médio, sobre os concursos e seus editais.</p></div>
+<div id="chQ" class="soft rounded-2xl px-4 py-2.5 text-sm font-semibold"></div><div id="chMain" class="card rounded-[28px] p-4 space-y-3"><div id="chLog" class="space-y-3 overflow-y-auto" style="max-height:26rem"></div>
+<div><textarea id="chIn" rows="3" maxlength="500" class="inp w-full px-4 py-3 rounded-2xl text-sm resize-none" placeholder="Escreva sua dúvida (até 500 caracteres)"></textarea><div class="flex items-center justify-between mt-2"><span id="chCnt" class="text-xs mu">0/500</span><button id="chSend" class="btn px-5 py-2.5 rounded-2xl text-sm">Enviar ↗</button></div></div></div></section>
+<section id="tab-friends" class="tab space-y-4"><div><h2 class="fd font-extrabold text-3xl">Amigos 👥</h2><p class="text-sm mu mt-1">Estudem juntos e mantenham o foguinho em dupla aceso.</p></div><div id="frMain" class="space-y-4"></div></section>`);
+$('#nav').insertAdjacentHTML('beforeend','<button data-tab="chat" class="nav w-full flex items-center px-3.5 py-2.5 rounded-2xl text-sm"><span class="flex items-center gap-3"><span>💬</span>Tire dúvidas (IA)</span></button><button data-tab="friends" class="nav w-full flex items-center px-3.5 py-2.5 rounded-2xl text-sm"><span class="flex items-center gap-3"><span>👥</span>Amigos</span></button>');
+$$('.nav').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+const _sw7=switchTab;switchTab=function(id,k){_sw7(id,k);if(id==='chat')chBadge();if(id==='friends')renderFr()};
+// ---- chat livre com IA (cota 10/dia, 500 caracteres, 4 mensagens de histórico, trava de clique duplo)
+let chBusy=false,chH=store.get('cqd_chat',[]);
+const chBadge=()=>{$('#chQ').textContent=`✨ Você tem ${cqdAI.left('chat')}/${cqdAI.LIM.chat} perguntas disponíveis hoje — renova todo dia à meia-noite. Cada aluno tem essa cota gratuita para todos da escola conseguirem estudar.`};
+function bub(r,t){const m=r==='u';return`<div class="flex ${m?'justify-end':'justify-start'}"><div class="rounded-2xl px-4 py-2.5 text-sm max-w-[85%] whitespace-pre-wrap ${m?'':'soft'}" style="${m?'background:var(--ac);color:#18181b':''}">${esc(t)}</div></div>`}
+function chDraw(){$('#chLog').innerHTML=bub('a','Oi! Eu sou a Mimu 🐮 Pode perguntar qualquer dúvida de estudos, matérias ou editais de concursos.')+chH.map(x=>bub(x.r,x.t)).join('');$('#chLog').scrollTop=1e6}
+$('#chIn').oninput=()=>{const v=$('#chIn');if(v.value.length>500)v.value=v.value.slice(0,500);$('#chCnt').textContent=v.value.length+'/500'};
+$('#chSend').onclick=async()=>{const t=$('#chIn').value.trim().slice(0,500);if(!t||chBusy)return;
+if(cqdAI.left('chat')<=0){chH.push({r:'a',t:'Você usou suas '+cqdAI.LIM.chat+' perguntas de hoje. Elas renovam à meia-noite 🌙. Que tal revisar com um simulado enquanto isso?'});chDraw();return}
+chBusy=true;$('#chSend').disabled=true;$('#chSend').textContent='A Mimu está pensando...';const hist=chH.filter(x=>!x.e).slice(-4).map(x=>({role:x.r==='u'?'user':'model',text:x.t}));
+chH.push({r:'u',t});$('#chIn').value='';$('#chCnt').textContent='0/500';chDraw();
+const r=await cqdAI.aiCall('chat',t,hist);chBusy=false;$('#chSend').disabled=false;$('#chSend').textContent='Enviar ↗';
+chH.push(r.ok?{r:'a',t:r.text}:{r:'a',t:r.err,e:1});chH=chH.slice(-30);store.set('cqd_chat',chH.filter(x=>!x.e));chDraw();chBadge()};
+chDraw();chBadge();
+// ---- amigos
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function snap(){const x={};fr.forEach(f=>{const o=f.chat.filter(c=>c.f==='me').slice(-10);if(o.length)x[f.id]=o.map(c=>({t:c.t,txt:c.txt,ts:c.ts}))});
+return{v:1,id:myId,n:myName().slice(0,24),av:AV&&AV.t==='img'?{t:'img',v:AV.th}:(AV||null),m:mascot,lv:lvl()[0],st:curStreak(),ds:[...days].sort().slice(-30),x}}
+const myCode=()=>'CQD1.'+b64(JSON.stringify(snap())),myLink=()=>location.href.split('#')[0]+'#amigo='+myCode();
+function importCode(raw){let c=(raw||'').trim();const i=c.indexOf('#amigo=');if(i>=0)c=c.slice(i+7);c=c.replace(/^CQD1\./,'').replace(/\s+/g,'');let o;
+try{o=JSON.parse(unb64(c))}catch(e){toast('Código inválido. Peça um novo ao seu amigo.');return false}
+if(!o||o.v!==1||typeof o.id!=='string'||o.id.length>16||o.id===myId){toast(o&&o.id===myId?'Esse é o seu próprio código 😄':'Código inválido');return false}
+const av=o.av&&o.av.t==='img'&&typeof o.av.v==='string'&&o.av.v.indexOf('data:image/jpeg;base64,')===0&&o.av.v.length<8000?{t:'img',v:o.av.v}:o.av&&o.av.t==='emo'?{t:'emo',v:String(o.av.v).slice(0,8)}:null;
+const n={id:o.id,n:String(o.n||'Amigo').slice(0,24),av,m:MASC[o.m]?o.m:'tigre',lv:Math.min(4,Math.max(1,+o.lv||1)),st:Math.max(0,+o.st||0),ds:(Array.isArray(o.ds)?o.ds:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30),at:todayKey()};
+let f=fr.find(x=>x.id===n.id);if(f)Object.assign(f,n);else{f=Object.assign(n,{chat:[]});fr.push(f)}
+const inc=o.x&&Array.isArray(o.x[myId])?o.x[myId]:[];inc.slice(-10).forEach(m=>{const txt=String(m.txt||'').slice(0,140),ts=+m.ts||0;if(txt&&!f.chat.some(c=>c.f==='them'&&c.ts===ts&&c.txt===txt))f.chat.push({f:'them',t:m.t==='inc'?'inc':'msg',txt,ts})});
+store.set('cqd_friends',fr);toast(inc.length?'Amigo atualizado e mensagens novas recebidas 💌':'Amigo adicionado ✓');return true}
+function pair(f){const s=new Set(f.ds||[]),both=d=>days.has(ymd(d))&&s.has(ymd(d)),d=new Date(),t=new Date(),today=both(t);if(!today)d.setDate(d.getDate()-1);let n=0;while(both(d)){n++;d.setDate(d.getDate()-1)}return{n,today,me:days.has(ymd(t)),fr:s.has(ymd(t))}}
+function frCard(f,i){const p=pair(f),o=openF===f.id,msg=p.today?'Aceso hoje! Os dois estudaram 🎉':p.me?'Falta '+esc(f.n)+' estudar hoje':p.fr?'Falta você estudar hoje!':'Estudem hoje para acender';
+return`<div class="soft rounded-2xl p-4 space-y-3"><div class="flex items-center gap-3">${avH(f.av,48,f.n)}<div class="min-w-0 flex-1"><b class="text-sm">${esc(f.n)}</b><div class="text-xs mu">${LV[f.lv-1][1]} · nível ${f.lv} · 🔥 ${f.st} ${f.st===1?'dia':'dias'}</div><div class="text-[10px] mu">Perfil de ${esc(f.at||'')}</div></div><div class="flex-none">${an(f.m,44)}</div></div>
+<div class="flex items-center gap-2 text-xs"><span class="text-xl" style="${p.today?'':'filter:grayscale(1);opacity:.6'}">🔥</span><div><b>Foguinho em dupla: ${p.n} ${p.n===1?'dia':'dias'}</b><div class="mu">${msg}</div></div></div>
+<div class="flex flex-wrap gap-2"><button data-a="chat" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">💬 ${o?'Fechar chat':'Chat e incentivos'}</button><button data-a="rm" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Remover</button></div>
+${o?`<div class="space-y-2"><div class="space-y-1.5 max-h-56 overflow-y-auto">${f.chat.slice(-30).map(c=>bub(c.f==='me'?'u':'a',(c.t==='inc'?'✨ ':'')+c.txt)).join('')||'<p class="text-xs mu">Nenhuma mensagem ainda.</p>'}</div><div class="flex flex-wrap gap-1.5">${INC.map(t=>`<button data-a="inc" data-i="${i}" data-x="${esc(t)}" class="soft px-2.5 py-1 rounded-full text-[11px] font-semibold">${esc(t)}</button>`).join('')}</div><div class="flex gap-2"><input id="frMsg" maxlength="140" class="inp flex-1 px-3 py-2 rounded-xl text-sm" placeholder="Mensagem rápida (até 140)"><button data-a="send" data-i="${i}" class="btn px-4 py-2 rounded-xl text-xs">Enviar</button></div><p class="text-[11px] mu">Para ${esc(f.n)} receber, envie seu código atualizado. Ele(a) cola em “Adicionar amigo”.</p></div>`:''}</div>`}
+function renderFr(){const M=$('#frMain');if(!M)return;const code=myCode();
+M.innerHTML=`<div class="card rounded-[28px] p-5 space-y-3"><div class="flex items-center gap-4">${avH(AV,64,myName())}<div class="flex-1"><div class="fd font-extrabold text-xl">${esc(myName())}</div><div class="text-xs mu">${lvl()[1]} · nível ${lvl()[0]} · 🔥 ${curStreak()} ${curStreak()===1?'dia':'dias'}</div><button data-a="av" class="underline text-xs font-semibold mt-1">Trocar avatar ou foto</button></div><div class="flex-none">${an(curK(),56)}</div></div>
+<div><label class="text-[11px] font-bold uppercase tracking-wider mu" for="frMy">Meu código de amigo</label><textarea id="frMy" readonly rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs mt-1">${code}</textarea><div class="flex flex-wrap gap-2 mt-2"><button data-a="cc" class="btn px-3 py-2 rounded-xl text-xs">Copiar código</button><button data-a="cl" class="soft px-3 py-2 rounded-xl text-xs font-semibold">Copiar link de convite</button></div></div></div>
+<div class="card rounded-[28px] p-5 space-y-2"><h3 class="fd font-bold text-lg">Adicionar amigo</h3><textarea id="frIn" rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs" placeholder="Cole o código ou o link de convite do seu amigo"></textarea><button data-a="add" class="btn px-4 py-2 rounded-xl text-xs">Adicionar / atualizar</button><p class="text-[11px] mu">Para ver o progresso mais recente, peça o código atualizado do seu amigo.</p></div>
+<div class="space-y-3">${fr.length?fr.map(frCard).join(''):'<div class="card rounded-[28px] p-8 text-center mu text-sm">Você ainda não tem amigos adicionados. Troque códigos com um colega para começar o foguinho em dupla 🔥</div>'}</div>`}
+const copy=t=>{(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado ✓')).catch(()=>{const e=$('#frMy');if(e){e.focus();e.select()}toast('Selecione e copie o código')})};
+$('#frMain').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,send=(txt,t)=>{txt=txt.trim().slice(0,140);if(!txt)return;fr[i].chat.push({f:'me',t,txt,ts:Date.now()});store.set('cqd_friends',fr);toast('Salvo! Envie seu código atualizado para ele(a) receber 📨');renderFr()};
+if(a==='av')openAv();else if(a==='cc')copy(myCode());else if(a==='cl')copy(myLink());
+else if(a==='add'){if(importCode($('#frIn').value))renderFr()}
+else if(a==='chat'){openF=openF===fr[i].id?null:fr[i].id;renderFr()}
+else if(a==='rm'){fr.splice(i,1);store.set('cqd_friends',fr);openF=null;renderFr()}
+else if(a==='inc')send(b.dataset.x,'inc');else if(a==='send')send($('#frMsg').value,'msg')};
+if(/^#amigo=/.test(location.hash)){setTimeout(()=>{switchTab('friends');$('#frIn').value=location.hash;toast('Convite encontrado! Toque em Adicionar 👥')},1500)}
+// ---- consulta ao vivo dos sites oficiais e aviso de concurso encerrado
+const ended=id=>{const d=(store.get('cqd_dates',{})[id]||{}).pv;if(!d)return false;const[y,m,x]=d.split('-').map(Number),t=new Date();t.setHours(0,0,0,0);return new Date(y,m-1,x)<t};
+const _card7=card;card=function(o,c){const h=_card7(o,c);return ended(o.id)?h.replace('>'+o.st+'</span>','>Encerrado</span>'):h};
+const _oo7=openOpp;openOpp=function(id){_oo7(id);const o=OPP.find(x=>x.id===id);
+$('#detailBox').insertAdjacentHTML('beforeend',(ended(id)?`<div class="soft rounded-2xl p-3 text-xs"><b>🔒 Encerrado.</b> A prova já passou. Lembre de verificar seu resultado no <a href="${o.u}" target="_blank" rel="noopener" class="underline font-bold">site oficial ↗</a>.</div>`:'')+`<button onclick="liveCheck('${id}')" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">🔄 Ver ao vivo no site oficial</button><div id="liveOut" class="hidden soft rounded-2xl p-4 text-sm space-y-2"></div>`)};
+window.liveCheck=async function(id){const o=OPP.find(x=>x.id===id),out=$('#liveOut');out.classList.remove('hidden');out.textContent='Consultando o site oficial...';
+try{const r=await fetch('/api/concursos?id='+encodeURIComponent(id));if(!r.ok)throw 0;const j=await r.json();if(!j.ok)throw 0;
+const st=j.status==='encerrado'?'🔒 O site indica que as inscrições foram encerradas. Lembre de verificar seu resultado no site oficial.':j.status==='aberto'?'✅ O site indica inscrições abertas. Leia o edital completo antes de se inscrever.':'ℹ️ Não consegui identificar o status sozinho. Confira o edital no site oficial.';
+out.innerHTML=`<div class="font-semibold">${st}</div>${j.links.length?'<div class="text-xs font-bold mt-2">Editais e documentos encontrados:</div>'+j.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener" class="block text-xs underline">${esc(l.t)} ↗</a>`).join(''):'<div class="text-xs mu">Nenhum link de edital encontrado na página. Abra o site oficial.</div>'}<div class="text-[11px] mu">Consultado às ${new Date(j.at).toTimeString().slice(0,5)} · fonte: ${esc(j.src)}</div>`}
+catch(e){out.innerHTML=`Não consegui consultar agora. A consulta ao vivo funciona quando o site está publicado na Vercel. <a href="${o.u}" target="_blank" rel="noopener" class="underline font-bold">Abrir o site oficial ↗</a>`}};
+function checkEnded(){const sent=store.get('cqd_endsent',{});let ch=false;favs.forEach(id=>{if(ended(id)&&!sent[id]){sent[id]=1;ch=true;const o=OPP.find(x=>x.id===id);toast('🔒 '+o.t+': a prova já passou. Confira seu resultado no site oficial!');
+try{if('Notification' in window&&Notification.permission==='granted')new Notification(o.t+' encerrado',{body:'Verifique seu resultado no site oficial.'})}catch(e){}}});if(ch)store.set('cqd_endsent',sent)}
+setTimeout(checkEnded,2500);
+// ---- PWA
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
+const _ap7=applyProf;applyProf=function(){_ap7();paintAv()};
+paintAv();
+})();
+// ===== v8: temas vermelho/azul, mascote andando, atalhos de chat, permissão de notificações e conta =====
+(function(){
+document.head.insertAdjacentHTML('beforeend',`<style>
+:root[data-theme="red"][data-theme="red"]{--bg:#180909;--side:#1d0c0d;--card:#251213;--soft:#2e1819;--inp:#321b1c;--tx:#fbeeee;--mu:#c4a1a3;--bd:rgba(255,130,130,.13);--bd2:rgba(255,130,130,.26);--sh:0 10px 30px rgba(0,0,0,.4);--dk:#0f0505;color-scheme:dark}
+:root[data-theme="blue"][data-theme="blue"]{--bg:#0a1929;--side:#0d1f33;--card:#14253a;--soft:#1b2d45;--inp:#1e3149;--tx:#eef5fc;--mu:#9db4cc;--bd:rgba(130,190,255,.14);--bd2:rgba(130,190,255,.28);--sh:0 10px 30px rgba(0,0,0,.4);--dk:#06111d;color-scheme:dark}
+html[data-accent=red]{--ac:#e8384f;--acs:rgba(232,56,79,.3)}html[data-accent=sky]{--ac:#42a5f5;--acs:rgba(66,165,245,.3)}
+html[data-accent=red] .btn,html[data-accent=sky] .btn{color:#fff}
+#walker{position:fixed;left:0;z-index:57;bottom:calc(5rem + env(safe-area-inset-bottom,0px));background:none;border:0;padding:0;cursor:pointer;will-change:transform}
+@media(min-width:1024px){#walker{bottom:.75rem}}
+#walkIn{transition:transform .2s}#walker.walking #walkIn svg{animation:wbob .45s ease-in-out infinite}
+@keyframes wbob{50%{transform:translateY(-7px) rotate(3deg)}}
+</style>`);
+// ---- temas: dois novos fundos escuros com a cor de destaque combinando
+$('#themeModal .grid').insertAdjacentHTML('beforeend','<button data-th="red" class="thb p-3 rounded-2xl border-2 border-transparent text-sm font-bold text-white" style="background:#251213">❤️<br>Vermelho</button><button data-th="blue" class="thb p-3 rounded-2xl border-2 border-transparent text-sm font-bold text-white" style="background:#14253a">💙<br>Azul</button>');
+$('#themeModal .flex.gap-3').insertAdjacentHTML('beforeend','<button data-ac="red" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#e8384f" aria-label="Vermelho"></button><button data-ac="sky" class="acb w-10 h-10 rounded-full border-2 border-transparent" style="background:#42a5f5" aria-label="Azul vivo"></button>');
+$$('.thb').forEach(b=>b.onclick=()=>{theme=b.dataset.th;if(theme==='red')accent='red';if(theme==='blue')accent='sky';applyTheme()});
+$$('.acb').forEach(b=>b.onclick=()=>{accent=b.dataset.ac;applyTheme()});applyTheme();
+// ---- mascote inicial andando pela tela
+const fl=$('#floatM');if(fl)fl.style.display='none';
+document.body.insertAdjacentHTML('beforeend','<button id="walker" aria-label="Falar com meu mascote"><div id="walkIn"></div></button>');
+const W=$('#walker'),WI=$('#walkIn'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paintWalker=()=>{WI.innerHTML=an(curK(),68)};paintWalker();
+const _pm8=paintMascot;paintMascot=function(){_pm8();paintWalker()};
+W.onclick=()=>greet();
+let wx=-90,wd=1,pause=0,last=performance.now();
+function walk(t){const dt=Math.min(.05,(t-last)/1000);last=t;const max=Math.max(120,innerWidth-90);
+if(rm){W.style.transform=`translateX(${max-60}px)`}
+else if(!document.hidden){if(pause>0){pause-=dt;W.classList.remove('walking')}else{W.classList.add('walking');wx+=wd*46*dt;if(wx>max){wx=max;wd=-1;pause=1.5}if(wx<0&&wd<0){wx=0;wd=1;pause=1.5}if(Math.random()<.004)pause=1.5+Math.random()*2}
+W.style.transform=`translateX(${wx}px)`;WI.style.transform=`scaleX(${wd})`}
+requestAnimationFrame(walk)}
+requestAnimationFrame(walk);
+// ---- atalhos visíveis para o chat com a IA e para os amigos
+$('#hdrAv').insertAdjacentHTML('beforebegin','<button id="hdrChat" class="card hov px-3 py-2 rounded-2xl text-sm font-semibold">💬 IA</button><button id="hdrFr" class="card hov px-3 py-2 rounded-2xl text-sm" aria-label="Amigos">👥</button>');
+$('#hdrChat').onclick=()=>switchTab('chat');$('#hdrFr').onclick=()=>switchTab('friends');
+document.body.insertAdjacentHTML('beforeend','<button id="fabChat" class="fixed right-4 z-[56] btn rounded-full px-4 py-3 text-sm font-bold shadow-lg" style="bottom:calc(5rem + env(safe-area-inset-bottom,0px))">💬 Pergunte à IA</button>');
+$('#fabChat').onclick=()=>switchTab('chat');
+const _sw8=switchTab;switchTab=function(id,k){_sw8(id,k);$('#fabChat').style.display=id==='chat'?'none':''};
+// ---- pedido de permissão para notificações dos concursos escolhidos
+document.body.insertAdjacentHTML('beforeend',`<div id="ntModal" class="fixed inset-0 bg-black/45 z-[75] hidden items-center justify-center p-4"><div class="card w-full max-w-sm rounded-[32px] p-6 space-y-4 text-center"><div class="text-5xl">🔔</div><h3 class="fd font-extrabold text-xl">Quer receber avisos dos concursos?</h3><p class="text-sm mu">Posso te notificar quando as inscrições abrirem, quando o prazo de isenção estiver acabando e perto da data da prova, só dos concursos que você escolher.</p><button id="ntYes" class="btn w-full py-3 rounded-2xl text-sm">Permitir notificações</button><button id="ntNo" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">Agora não</button></div></div>`);
+const ntOpen=()=>$('#ntModal').classList.replace('hidden','flex'),ntClose=()=>$('#ntModal').classList.replace('flex','hidden');
+$('#ntYes').onclick=()=>{ntClose();enableNotif()};$('#ntNo').onclick=()=>{store.set('cqd_nt_snooze',Date.now());ntClose()};
+let ntTry=0;const ntTimer=setInterval(()=>{ntTry++;if(ntTry>8||!('Notification' in window)||Notification.permission!=='default'){clearInterval(ntTimer);return}
+if(!prof||!$('#onb').classList.contains('hidden'))return;if(Date.now()-store.get('cqd_nt_snooze',0)<3*864e5){clearInterval(ntTimer);return}clearInterval(ntTimer);ntOpen()},4000);
+const _tf8=toggleFav;toggleFav=function(id){const had=favs.includes(id);_tf8(id);if(!had&&'Notification' in window&&Notification.permission==='default')ntOpen()};
+function dailyNotify(){if(!('Notification' in window)||Notification.permission!=='granted'||!store.get('cqd_notif',false)||!favs.length)return;
+const k=todayKey();if(store.get('cqd_dn','')===k)return;store.set('cqd_dn',k);const n=OPP.filter(o=>favs.includes(o.id)).map(o=>o.t).join(', ');
+try{new Notification('Seus concursos 🎯',{body:'Hoje vale conferir o edital de: '+n+'.'})}catch(e){}}
+setTimeout(dailyNotify,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyNotify()});
+// ---- conta: nome, sair e nome já preenchido no cadastro
+const au=(()=>{try{return JSON.parse(localStorage.getItem('cqd_users')||'[]').find(u=>u.id===localStorage.getItem('cqd_active'))}catch(e){return null}})();
+if($('#acctName'))$('#acctName').textContent=au?'Conta: '+au.n:'';
+if($('#logoutBtn'))$('#logoutBtn').onclick=()=>{try{localStorage.setItem('cqd_active','')}catch(e){}location.reload()};
+if(au){const _op8=typeof openProf==='function'?openProf:null;if(_op8)openProf=function(f){_op8(f);const i=$('#onbName');if(i&&!i.value)i.value=au.n}}
+})();
+// ---- recomeçar do zero (apaga os dados da conta atual e abre como na primeira vez)
+(function(){const b=document.getElementById('resetBtn');if(!b)return;let t;
+b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Apagar TODOS os meus dados? Toque de novo';clearTimeout(t);t=setTimeout(()=>{b.dataset.s='';b.textContent='♻️ Recomeçar do zero'},5000);return}
+try{const p='u_'+__ACT+'_',ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(k=>{if(k.indexOf(p)===0)localStorage.removeItem(k)})}catch(e){}location.reload()}})();
+</script>
+<script>
+(function(){
+var G=['cqd_active','cqd_users'];
+function ls(){try{return window.localStorage}catch(e){return null}}
+function users(){try{return JSON.parse(ls().getItem('cqd_users')||'[]')}catch(e){return[]}}
+function saveUsers(u){try{ls().setItem('cqd_users',JSON.stringify(u))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function runApp(){var s=document.createElement('script');s.textContent=document.getElementById('appsrc').textContent;document.body.appendChild(s)}
+async function hash(pin,salt){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){var h=5381,t=salt+':'+pin;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return'f'+h}}
+function clear(id){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('u_'+id+'_')===0)st.removeItem(k)})}
+function fresh(id){try{var st=ls();if(!st.getItem('rst_v2_'+id)){clear(id);st.setItem('rst_v2_'+id,'1')}}catch(e){}}
+function dropLegacy(){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('cqd_')===0&&G.indexOf(k)<0)st.removeItem(k)})}
+function enter(id){try{ls().setItem('cqd_active',id)}catch(e){}fresh(id);var o=document.getElementById('loginScr');if(o)o.remove();runApp()}
+function migrate(id){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('cqd_')===0&&G.indexOf(k)<0){st.setItem('u_'+id+'_'+k,st.getItem(k));st.removeItem(k)}})}
+function wipe(id){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('u_'+id+'_')===0)st.removeItem(k)});saveUsers(users().filter(function(u){return u.id!==id}))}
+function shell(inner){var o=document.getElementById('loginScr');if(!o){o=document.createElement('div');o.id='loginScr';o.className='fixed inset-0 z-[120] overflow-y-auto';o.style.background='var(--bg)';document.body.appendChild(o)}
+o.innerHTML='<div class="min-h-full flex items-center justify-center p-5"><div class="card w-full max-w-sm rounded-[32px] p-6 space-y-4"><div class="text-center"><div class="text-5xl">🐮</div><h1 class="fd font-extrabold text-2xl mt-1">CorreQueDá</h1><p class="text-xs mu">Feito para os estudantes da EREM Martins Júnior</p></div>'+inner+'<p class="text-[11px] mu text-center">As contas ficam salvas só neste aparelho. Para entrar em outro dispositivo, é preciso ligar o banco de dados online.</p></div></div>';return o}
+function viewPick(){var u=users();if(!u.length){viewNew();return}
+var o=shell('<div class="space-y-2"><div class="text-xs font-bold uppercase tracking-wider mu">Entrar como</div>'+u.map(function(x){return'<button data-u="'+esc(x.id)+'" class="soft w-full rounded-2xl p-3 flex items-center gap-3 text-left"><span style="width:36px;height:36px;border-radius:50%;background:var(--ac);color:#18181b;display:flex;align-items:center;justify-content:center;font-weight:800">'+esc(x.n.charAt(0).toUpperCase())+'</span><b class="text-sm">'+esc(x.n)+'</b></button>'}).join('')+'</div><button id="lgNew" class="btn w-full py-3 rounded-2xl text-sm">➕ Criar nova conta</button>');
+o.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){viewPin(b.dataset.u)}});o.querySelector('#lgNew').onclick=viewNew}
+function viewPin(id,err){var x=users().filter(function(u){return u.id===id})[0];if(!x){viewPick();return}
+var o=shell('<div class="text-center"><b>'+esc(x.n)+'</b></div><input id="lgPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" class="inp w-full px-4 py-3 rounded-2xl text-center text-lg tracking-widest" placeholder="Seu PIN"><div id="lgErr" class="text-xs text-center" style="min-height:1rem">'+(err||'')+'</div><button id="lgGo" class="btn w-full py-3 rounded-2xl text-sm">Entrar</button><button id="lgBack" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">Voltar</button><button id="lgForgot" class="w-full text-[11px] mu underline">Esqueci meu PIN</button>');
+var pin=o.querySelector('#lgPin');pin.focus();
+async function go(){var v=pin.value.trim();if(!/^\d{4,6}$/.test(v)){o.querySelector('#lgErr').textContent='Digite o PIN de 4 a 6 números.';return}var h=await hash(v,x.s);if(h===x.h)enter(x.id);else{pin.value='';o.querySelector('#lgErr').textContent='PIN incorreto. Tente de novo.'}}
+o.querySelector('#lgGo').onclick=go;pin.onkeydown=function(e){if(e.key==='Enter')go()};o.querySelector('#lgBack').onclick=viewPick;
+var fg=o.querySelector('#lgForgot');fg.onclick=function(){if(fg.dataset.s!=='1'){fg.dataset.s='1';fg.textContent='Isso apaga TODOS os dados desta conta neste aparelho. Toque de novo para confirmar.';return}wipe(id);viewPick()}}
+function viewNew(err){var has=users().length>0;
+var o=shell('<div class="space-y-2"><label class="text-xs font-bold uppercase tracking-wider mu" for="lgName">Seu nome</label><input id="lgName" maxlength="24" autocomplete="name" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Como quer ser chamado(a)?"><label class="text-xs font-bold uppercase tracking-wider mu" for="lgP1">Crie um PIN (4 a 6 números)</label><input id="lgP1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm"><input id="lgP2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Repita o PIN"></div><div id="lgErr" class="text-xs text-center" style="min-height:1rem">'+(err||'')+'</div><button id="lgMk" class="btn w-full py-3 rounded-2xl text-sm">Criar conta e entrar</button>'+(has?'<button id="lgBack" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">Voltar</button>':''));
+var e=function(t){o.querySelector('#lgErr').textContent=t};
+o.querySelector('#lgMk').onclick=async function(){var n=o.querySelector('#lgName').value.trim().slice(0,24),a=o.querySelector('#lgP1').value.trim(),b=o.querySelector('#lgP2').value.trim();
+if(n.length<2){e('Digite seu nome.');return}if(!/^\d{4,6}$/.test(a)){e('O PIN precisa ter de 4 a 6 números.');return}if(a!==b){e('Os PINs não são iguais.');return}
+var all=users(),id=Math.random().toString(36).slice(2,10),salt=Math.random().toString(36).slice(2,12),first=all.length===0;
+all.push({id:id,n:n,s:salt,h:await hash(a,salt)});saveUsers(all);if(first)dropLegacy();try{ls().setItem('rst_v2_'+id,'1')}catch(e){}enter(id)};
+if(has)o.querySelector('#lgBack').onclick=viewPick}
+if(!ls()){runApp();return}
+var act=ls()&&ls().getItem('cqd_active');
+if(act&&users().some(function(u){return u.id===act})){fresh(act);runApp()}else{if(act)try{ls().setItem('cqd_active','')}catch(e){}viewPick()}
+})();
+</script>
+</body>
+</html>

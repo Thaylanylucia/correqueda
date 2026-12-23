@@ -1,0 +1,56 @@
+# .gitignore — CorreQueDá (EREM Martins Júnior)
+
+# Variáveis de ambiente e segredos (NUNCA enviar para o GitHub)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test.local
+.env.production
+.env.production.local
+.env*.local
+
+# Dependências
+node_modules/
+bower_components/
+jspm_packages/
+.pnp
+.pnp.js
+
+# Vercel
+.vercel/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build e cache
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Arquivos de editor e sistema operacional
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Chaves e certificados
+*.pem
+*.key
+*.p12

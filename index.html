@@ -729,7 +729,7 @@ $('#datesCard').innerHTML=`<div class="flex flex-wrap items-center justify-betwe
 (l.length?l.map(o=>{const d=ctD[o.id]||{},pv=d.pv&&dObj(d.pv)<t;return`<div class="soft rounded-2xl p-4 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-sm">${o.t}${isTr(o.id)?' · Treineiro':''}</b><a href="${o.u}" target="_blank" rel="noopener" class="text-xs font-bold">Abrir edital ↗</a></div><div class="grid sm:grid-cols-3 gap-2">${FL.map(f=>`<label class="text-[11px] font-bold uppercase tracking-wider mu">${f[1]}<input type="date" value="${d[f[0]]||''}" onchange="setCtDate('${o.id}','${f[0]}',this.value)" class="inp w-full px-3 py-2 rounded-xl text-sm mt-1 normal-case"></label>`).join('')}</div>${pv?'<div class="text-xs font-semibold">✅ A prova já passou. Lembre de conferir seu resultado no site oficial.</div>':''}</div>`}).join(''):'<p class="text-sm mu">Favorite um concurso (estrela ☆) para informar as datas e receber alertas.</p>')}
 function openDates(id){if(!favs.includes(id))toggleFav(id);closeDetail();switchTab('favorites');renderDates()}
 // ---- notificações do navegador
-function notify(t,b){try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,tag:t+b}));else new Notification(t,{body:b})}catch(e){try{new Notification(t,{body:b})}catch(_){}}}
+function notify(t,b){window.pushInbox&&window.pushInbox(t,b,'concurso');try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,tag:t+b}));else new Notification(t,{body:b})}catch(e){try{new Notification(t,{body:b})}catch(_){}}}
 async function enableNotif(){if(!('Notification' in window)){toast('Seu navegador não suporta alertas');return}
 let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
 store.set('cqd_notif',p==='granted');renderDates();
@@ -868,7 +868,7 @@ render();
 // ===== v7: avatar, amigos, chat livre com IA, consulta ao vivo dos concursos e PWA =====
 (function(){
 const EMO=['🦊','🐼','🦁','🐯','🐨','🐸','🐵','🦄','🐙','🦉','🐧','🐢'],INC=['Bora estudar hoje? 📚','Você consegue! 💪','Boa, continua assim! 🔥','Não deixa o foguinho apagar! 🔥','Orgulho de você! 🌟'];
-let AV=store.get('cqd_av',null),myId=store.get('cqd_myid',''),fr=store.get('cqd_friends',[]),openF=null;
+let AV=store.get('cqd_av',null),myId=store.get('cqd_myid',''),fr=store.get('cqd_friends',[]),reqs=store.get('cqd_reqs',[]),openF=null;
 if(!myId){myId=Math.random().toString(36).slice(2,10);store.set('cqd_myid',myId)}
 const initial=n=>esc((n||'?').trim().charAt(0).toUpperCase()||'?');
 function avH(a,s,n){const b=`width:${s}px;height:${s}px;border-radius:50%;flex:none;`;
@@ -888,7 +888,7 @@ $('#avX').onclick=closeAv;$('#avModal').onclick=e=>{if(e.target.id==='avModal')c
 $('#avGrid').onclick=e=>{const b=e.target.closest('[data-e]');if(b)setAv({t:'emo',v:b.dataset.e})};
 $('#avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!/^image\//.test(f.type)){toast('Escolha uma imagem');return}
 const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=150;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,150,150);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,150,150);
-const t=document.createElement('canvas');t.width=t.height=48;t.getContext('2d').drawImage(c,0,0,48,48);
+const t=document.createElement('canvas');t.width=t.height=72;t.getContext('2d').drawImage(c,0,0,72,72);
 try{setAv({t:'img',v:c.toDataURL('image/jpeg',.8),th:t.toDataURL('image/jpeg',.6)});toast('Foto atualizada 📷')}catch(err){toast('Não consegui salvar a foto. Tente uma menor.')}};im.onerror=()=>toast('Não consegui abrir essa imagem');im.src=rd.result};rd.readAsDataURL(f)};
 $('#hello').insertAdjacentHTML('beforebegin','<button id="hdrAv" class="rounded-full" aria-label="Trocar avatar" title="Trocar avatar"></button>');$('#hdrAv').onclick=openAv;
 // ---- abas novas
@@ -912,38 +912,82 @@ chH.push({r:'u',t});$('#chIn').value='';$('#chCnt').textContent='0/500';chDraw()
 const r=await cqdAI.aiCall('chat',t,hist);chBusy=false;$('#chSend').disabled=false;$('#chSend').textContent='Enviar ↗';
 chH.push(r.ok?{r:'a',t:r.text}:{r:'a',t:r.err,e:1});chH=chH.slice(-30);store.set('cqd_chat',chH.filter(x=>!x.e));chDraw();chBadge()};
 chDraw();chBadge();
-// ---- amigos
+// ---- amigos: pedir amizade, perfil público e códigos pessoais
+let outs=store.get('cqd_out',[]);
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
-function snap(){const x={};fr.forEach(f=>{const o=f.chat.filter(c=>c.f==='me').slice(-10);if(o.length)x[f.id]=o.map(c=>({t:c.t,txt:c.txt,ts:c.ts}))});
-return{v:1,id:myId,n:myName().slice(0,24),av:AV&&AV.t==='img'?{t:'img',v:AV.th}:(AV||null),m:mascot,lv:lvl()[0],st:curStreak(),ds:[...days].sort().slice(-30),x}}
-const myCode=()=>'CQD1.'+b64(JSON.stringify(snap())),myLink=()=>location.href.split('#')[0]+'#amigo='+myCode();
-function importCode(raw){let c=(raw||'').trim();const i=c.indexOf('#amigo=');if(i>=0)c=c.slice(i+7);c=c.replace(/^CQD1\./,'').replace(/\s+/g,'');let o;
-try{o=JSON.parse(unb64(c))}catch(e){toast('Código inválido. Peça um novo ao seu amigo.');return false}
-if(!o||o.v!==1||typeof o.id!=='string'||o.id.length>16||o.id===myId){toast(o&&o.id===myId?'Esse é o seu próprio código 😄':'Código inválido');return false}
+const enc=o=>'CQD2.'+b64(JSON.stringify(o)),pubOn=()=>store.get('cqd_pub',true);
+const uname=()=>{try{const u=JSON.parse(localStorage.getItem('cqd_users')||'[]').find(x=>x.id===localStorage.getItem('cqd_active'));return u?u.n:''}catch(e){return''}};
+function base(){const p=pubOn();return{v:2,id:myId,n:myName().slice(0,24),u:uname(),m:mascot,lv:lvl()[0],st:curStreak(),pb:p?1:0,av:p?(AV&&AV.t==='img'?{t:'img',v:AV.th}:(AV||null)):null,xp:p?ev():0,bs:p?best:0,mn:p?minutes:0,md:p?MED.filter(m=>m[3]()).map(m=>m[0]):[],ds:p?[...days].sort().slice(-30):[]}}
+const pubCode=()=>enc(base()),pubLink=()=>location.href.split('#')[0]+'#amigo='+pubCode();
+function codeFor(id){const o=base();o.to=id;const f=fr.find(x=>x.id===id);if(f){o.ok=1;const m=f.chat.filter(c=>c.f==='me').slice(-10);if(m.length)o.x=m.map(c=>({t:c.t,txt:c.txt,ts:c.ts}))}else if(outs.some(x=>x.id===id))o.rq=1;return enc(o)}
+function parse(raw){let c=(raw||'').trim();const i=c.indexOf('#amigo=');if(i>=0)c=c.slice(i+7);c=c.replace(/^CQD[12]\./,'').replace(/\s+/g,'');let o;try{o=JSON.parse(unb64(c))}catch(e){return null}
+if(!o||typeof o.id!=='string'||o.id.length>16)return null;
 const av=o.av&&o.av.t==='img'&&typeof o.av.v==='string'&&o.av.v.indexOf('data:image/jpeg;base64,')===0&&o.av.v.length<8000?{t:'img',v:o.av.v}:o.av&&o.av.t==='emo'?{t:'emo',v:String(o.av.v).slice(0,8)}:null;
-const n={id:o.id,n:String(o.n||'Amigo').slice(0,24),av,m:MASC[o.m]?o.m:'tigre',lv:Math.min(4,Math.max(1,+o.lv||1)),st:Math.max(0,+o.st||0),ds:(Array.isArray(o.ds)?o.ds:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30),at:todayKey()};
-let f=fr.find(x=>x.id===n.id);if(f)Object.assign(f,n);else{f=Object.assign(n,{chat:[]});fr.push(f)}
-const inc=o.x&&Array.isArray(o.x[myId])?o.x[myId]:[];inc.slice(-10).forEach(m=>{const txt=String(m.txt||'').slice(0,140),ts=+m.ts||0;if(txt&&!f.chat.some(c=>c.f==='them'&&c.ts===ts&&c.txt===txt))f.chat.push({f:'them',t:m.t==='inc'?'inc':'msg',txt,ts})});
-store.set('cqd_friends',fr);toast(inc.length?'Amigo atualizado e mensagens novas recebidas 💌':'Amigo adicionado ✓');return true}
+return{id:o.id,n:String(o.n||'Amigo').slice(0,24),u:String(o.u||'').slice(0,20),av,m:MASC[o.m]?o.m:'tigre',lv:Math.min(4,Math.max(1,+o.lv||1)),st:Math.max(0,+o.st||0),pb:o.pb?1:0,xp:Math.max(0,+o.xp||0),bs:Math.max(0,+o.bs||0),mn:Math.max(0,+o.mn||0),
+md:(Array.isArray(o.md)?o.md:[]).slice(0,10).map(x=>String(x).slice(0,4)),ds:(Array.isArray(o.ds)?o.ds:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30),to:String(o.to||''),rq:o.rq?1:0,ok:o.ok?1:0,
+x:(Array.isArray(o.x)?o.x:[]).slice(-10).map(m=>({t:m.t==='inc'?'inc':'msg',txt:String(m.txt||'').slice(0,140),ts:+m.ts||0})).filter(m=>m.txt)}}
+const snapOf=p=>({id:p.id,n:p.n,u:p.u,av:p.av,m:p.m,lv:p.lv,st:p.st,pb:p.pb,xp:p.xp,bs:p.bs,mn:p.mn,md:p.md,ds:p.ds,at:todayKey()});
+const save=()=>{store.set('cqd_friends',fr);store.set('cqd_reqs',reqs);store.set('cqd_out',outs)};
+function badgeFr(){const h=$('#hdrFr');if(h)h.innerHTML='👥'+(reqs.length?` <span style="background:#f43f5e;color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;font-weight:700">${reqs.length}</span>`:'')}
+function mergeMsgs(f,x){let nw=0;x.forEach(m=>{if(!f.chat.some(c=>c.f==='them'&&c.ts===m.ts&&c.txt===m.txt)){f.chat.push({f:'them',t:m.t,txt:m.txt,ts:m.ts});nw++}});if(nw)window.pushNotif('Mensagem de '+f.n,f.chat.filter(c=>c.f==='them').slice(-1)[0].txt,'msg');return nw}
+function importCode(raw){const p=parse(raw);if(!p){toast('Código inválido. Peça um novo ao seu amigo.');return false}if(p.id===myId){toast('Esse é o seu próprio código 😄');return false}
+const mine=p.to===myId;let f=fr.find(x=>x.id===p.id);
+if(f){Object.assign(f,snapOf(p));const nw=mine?mergeMsgs(f,p.x):0;save();if(!nw)toast('Perfil de '+f.n+' atualizado ✓');return true}
+const oi=outs.findIndex(x=>x.id===p.id);
+if(mine&&p.ok&&oi>=0){outs.splice(oi,1);fr.push(Object.assign(snapOf(p),{chat:[]}));mergeMsgs(fr[fr.length-1],p.x);save();window.pushNotif('Amizade aceita 🎉',p.n+' aceitou seu pedido de amizade!','amizade');return true}
+if(mine&&p.rq){if(oi>=0){outs.splice(oi,1);fr.push(Object.assign(snapOf(p),{chat:[]}));save();window.pushNotif('Amizade aceita 🎉',p.n+' também tinha pedido amizade. Vocês já são amigos!','amizade');return true}
+const r=reqs.find(x=>x.id===p.id);if(r)Object.assign(r,snapOf(p));else reqs.push(Object.assign(snapOf(p),{rts:Date.now()}));save();badgeFr();window.pushNotif('Pedido de amizade',p.n+' pediu para ser seu amigo(a). Abra Amigos para aceitar ou recusar.','amizade');return true}
+showProfile(p,'stranger');return true}
+function ask(p){if(fr.some(x=>x.id===p.id)){toast('Vocês já são amigos 😉');return}if(outs.some(x=>x.id===p.id)){toast('Você já pediu amizade para '+p.n);return}
+outs.push(Object.assign(snapOf(p),{ots:Date.now()}));save();closePr();renderFr();toast('Pedido criado! Copie o código e envie para '+p.n+' 📨')}
+function acceptReq(i){const r=reqs.splice(i,1)[0];fr.push(Object.assign(r,{at:todayKey(),chat:[]}));delete r.rts;save();badgeFr();renderFr();toast('Amizade aceita 🎉 Envie o código para '+r.n+' saber')}
+function declineReq(i){reqs.splice(i,1);save();badgeFr();renderFr();toast('Pedido recusado')}
+// ---- perfil (qualquer pessoa com o código ou link pode ver)
+document.body.insertAdjacentHTML('beforeend','<div id="prModal" class="fixed inset-0 bg-black/45 z-[85] hidden items-center justify-center p-4"><div class="card w-full max-w-sm rounded-[32px] p-5 space-y-4 overflow-y-auto" style="max-height:92vh"><div id="prBody" class="space-y-4"></div><div id="prAct" class="flex flex-wrap gap-2"></div></div></div>');
+let pr=null;const closePr=()=>$('#prModal').classList.replace('flex','hidden');
+function profHTML(p){p=Object.assign({xp:0,bs:0,mn:0,md:[],ds:[],pb:0,st:0},p);const L4=LV[p.lv-1],from=L4[2],to=L4[3],pct=p.lv>=4?100:Math.max(0,Math.min(100,Math.round((p.xp-from)/(to-from)*100))),t=new Date(),strip=[...Array(30)].map((_,i)=>{const d=new Date(t);d.setDate(t.getDate()-29+i);return p.ds.includes(ymd(d))});
+return`<div class="flex flex-col items-center text-center gap-2">${avH(p.av,96,p.n)}<div><div class="fd font-extrabold text-xl">${esc(p.n)}</div>${p.u?`<div class="text-xs mu">@${esc(p.u)}</div>`:''}</div><div class="flex items-center gap-2">${an(p.m,52)}<span class="soft rounded-full px-3 py-1 text-xs font-bold">${L4[1]} · nível ${p.lv}</span></div></div>`+
+(p.pb?`<div><div class="flex justify-between text-[11px] mu mb-1"><span>Evolução</span><span>${p.xp} XP${p.lv<4?' · faltam '+Math.max(0,to-p.xp)+' para o próximo nível':' · nível máximo'}</span></div><div class="h-2 rounded-full" style="background:var(--bd2)"><div class="h-full rounded-full" style="width:${pct}%;background:var(--ac)"></div></div></div>
+<div class="grid grid-cols-3 gap-2 text-center"><div class="soft rounded-2xl p-2"><div class="fd font-extrabold text-lg">🔥 ${p.st}</div><div class="text-[10px] mu">ofensiva</div></div><div class="soft rounded-2xl p-2"><div class="fd font-extrabold text-lg">🏆 ${p.bs}</div><div class="text-[10px] mu">recorde</div></div><div class="soft rounded-2xl p-2"><div class="fd font-extrabold text-lg">⏱️ ${p.mn}</div><div class="text-[10px] mu">min estudados</div></div></div>
+<div><div class="text-[11px] mu mb-1">Últimos 30 dias (${strip.filter(Boolean).length} estudados)</div><div style="display:grid;grid-template-columns:repeat(30,1fr);gap:3px">${strip.map(x=>`<div style="height:14px;border-radius:3px;background:${x?'var(--ac)':'var(--bd2)'}"></div>`).join('')}</div></div>
+${p.md.length?`<div class="flex flex-wrap gap-1.5 justify-center">${p.md.map(m=>`<span class="soft rounded-xl px-2 py-1 text-base">${esc(m)}</span>`).join('')}</div>`:''}`:'<p class="text-xs mu text-center">Este perfil escolheu não mostrar foto nem evolução detalhada.</p>')}
+function showProfile(p,ctx,i){pr={p,ctx,i};$('#prBody').innerHTML=profHTML(p);
+const isF=fr.some(x=>x.id===p.id),isO=outs.some(x=>x.id===p.id);
+$('#prAct').innerHTML=(ctx==='stranger'?(isF?'<span class="text-xs mu">Vocês já são amigos 😉</span>':isO?'<span class="text-xs mu">Pedido já enviado, aguardando resposta</span>':'<button data-a="ask" class="btn px-4 py-2 rounded-xl text-xs">➕ Pedir amizade</button>'):'')+(ctx==='req'?'<button data-a="pacc" class="btn px-4 py-2 rounded-xl text-xs">Aceitar</button><button data-a="pdec" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Recusar</button>':'')+'<button data-a="pclose" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Fechar</button>';
+$('#prModal').classList.replace('hidden','flex')}
+$('#prAct').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!pr)return;const a=b.dataset.a;if(a==='ask')ask(pr.p);else if(a==='pacc'){closePr();acceptReq(pr.i)}else if(a==='pdec'){closePr();declineReq(pr.i)}else closePr()};
+$('#prModal').onclick=e=>{if(e.target.id==='prModal')closePr()};
+// ---- tela de amigos
 function pair(f){const s=new Set(f.ds||[]),both=d=>days.has(ymd(d))&&s.has(ymd(d)),d=new Date(),t=new Date(),today=both(t);if(!today)d.setDate(d.getDate()-1);let n=0;while(both(d)){n++;d.setDate(d.getDate()-1)}return{n,today,me:days.has(ymd(t)),fr:s.has(ymd(t))}}
 function frCard(f,i){const p=pair(f),o=openF===f.id,msg=p.today?'Aceso hoje! Os dois estudaram 🎉':p.me?'Falta '+esc(f.n)+' estudar hoje':p.fr?'Falta você estudar hoje!':'Estudem hoje para acender';
-return`<div class="soft rounded-2xl p-4 space-y-3"><div class="flex items-center gap-3">${avH(f.av,48,f.n)}<div class="min-w-0 flex-1"><b class="text-sm">${esc(f.n)}</b><div class="text-xs mu">${LV[f.lv-1][1]} · nível ${f.lv} · 🔥 ${f.st} ${f.st===1?'dia':'dias'}</div><div class="text-[10px] mu">Perfil de ${esc(f.at||'')}</div></div><div class="flex-none">${an(f.m,44)}</div></div>
+return`<div class="soft rounded-2xl p-4 space-y-3"><div class="flex items-center gap-3"><button data-a="view" data-i="${i}" class="flex items-center gap-3 flex-1 min-w-0 text-left">${avH(f.av,48,f.n)}<span class="min-w-0"><b class="text-sm">${esc(f.n)}</b><span class="block text-xs mu">${LV[f.lv-1][1]} · nível ${f.lv} · 🔥 ${f.st} ${f.st===1?'dia':'dias'}</span><span class="block text-[10px] mu">Toque para ver o perfil · atualizado em ${esc(f.at||'')}</span></span></button><div class="flex-none">${an(f.m,44)}</div></div>
 <div class="flex items-center gap-2 text-xs"><span class="text-xl" style="${p.today?'':'filter:grayscale(1);opacity:.6'}">🔥</span><div><b>Foguinho em dupla: ${p.n} ${p.n===1?'dia':'dias'}</b><div class="mu">${msg}</div></div></div>
-<div class="flex flex-wrap gap-2"><button data-a="chat" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">💬 ${o?'Fechar chat':'Chat e incentivos'}</button><button data-a="rm" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Remover</button></div>
-${o?`<div class="space-y-2"><div class="space-y-1.5 max-h-56 overflow-y-auto">${f.chat.slice(-30).map(c=>bub(c.f==='me'?'u':'a',(c.t==='inc'?'✨ ':'')+c.txt)).join('')||'<p class="text-xs mu">Nenhuma mensagem ainda.</p>'}</div><div class="flex flex-wrap gap-1.5">${INC.map(t=>`<button data-a="inc" data-i="${i}" data-x="${esc(t)}" class="soft px-2.5 py-1 rounded-full text-[11px] font-semibold">${esc(t)}</button>`).join('')}</div><div class="flex gap-2"><input id="frMsg" maxlength="140" class="inp flex-1 px-3 py-2 rounded-xl text-sm" placeholder="Mensagem rápida (até 140)"><button data-a="send" data-i="${i}" class="btn px-4 py-2 rounded-xl text-xs">Enviar</button></div><p class="text-[11px] mu">Para ${esc(f.n)} receber, envie seu código atualizado. Ele(a) cola em “Adicionar amigo”.</p></div>`:''}</div>`}
-function renderFr(){const M=$('#frMain');if(!M)return;const code=myCode();
-M.innerHTML=`<div class="card rounded-[28px] p-5 space-y-3"><div class="flex items-center gap-4">${avH(AV,64,myName())}<div class="flex-1"><div class="fd font-extrabold text-xl">${esc(myName())}</div><div class="text-xs mu">${lvl()[1]} · nível ${lvl()[0]} · 🔥 ${curStreak()} ${curStreak()===1?'dia':'dias'}</div><button data-a="av" class="underline text-xs font-semibold mt-1">Trocar avatar ou foto</button></div><div class="flex-none">${an(curK(),56)}</div></div>
-<div><label class="text-[11px] font-bold uppercase tracking-wider mu" for="frMy">Meu código de amigo</label><textarea id="frMy" readonly rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs mt-1">${code}</textarea><div class="flex flex-wrap gap-2 mt-2"><button data-a="cc" class="btn px-3 py-2 rounded-xl text-xs">Copiar código</button><button data-a="cl" class="soft px-3 py-2 rounded-xl text-xs font-semibold">Copiar link de convite</button></div></div></div>
-<div class="card rounded-[28px] p-5 space-y-2"><h3 class="fd font-bold text-lg">Adicionar amigo</h3><textarea id="frIn" rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs" placeholder="Cole o código ou o link de convite do seu amigo"></textarea><button data-a="add" class="btn px-4 py-2 rounded-xl text-xs">Adicionar / atualizar</button><p class="text-[11px] mu">Para ver o progresso mais recente, peça o código atualizado do seu amigo.</p></div>
-<div class="space-y-3">${fr.length?fr.map(frCard).join(''):'<div class="card rounded-[28px] p-8 text-center mu text-sm">Você ainda não tem amigos adicionados. Troque códigos com um colega para começar o foguinho em dupla 🔥</div>'}</div>`}
-const copy=t=>{(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado ✓')).catch(()=>{const e=$('#frMy');if(e){e.focus();e.select()}toast('Selecione e copie o código')})};
-$('#frMain').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,send=(txt,t)=>{txt=txt.trim().slice(0,140);if(!txt)return;fr[i].chat.push({f:'me',t,txt,ts:Date.now()});store.set('cqd_friends',fr);toast('Salvo! Envie seu código atualizado para ele(a) receber 📨');renderFr()};
-if(a==='av')openAv();else if(a==='cc')copy(myCode());else if(a==='cl')copy(myLink());
-else if(a==='add'){if(importCode($('#frIn').value))renderFr()}
+<div class="flex flex-wrap gap-2"><button data-a="chat" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">💬 ${o?'Fechar chat':'Chat e incentivos'}</button><button data-a="cf" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs font-semibold">📨 Código para ${esc(f.n)}</button><button data-a="rm" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Remover</button></div>
+${o?`<div class="space-y-2"><div class="space-y-1.5 max-h-56 overflow-y-auto">${f.chat.slice(-30).map(c=>bub(c.f==='me'?'u':'a',(c.t==='inc'?'✨ ':'')+c.txt)).join('')||'<p class="text-xs mu">Nenhuma mensagem ainda.</p>'}</div><div class="flex flex-wrap gap-1.5">${INC.map(t=>`<button data-a="inc" data-i="${i}" data-x="${esc(t)}" class="soft px-2.5 py-1 rounded-full text-[11px] font-semibold">${esc(t)}</button>`).join('')}</div><div class="flex gap-2"><input id="frMsg" maxlength="140" class="inp flex-1 px-3 py-2 rounded-xl text-sm" placeholder="Mensagem rápida (até 140)"><button data-a="send" data-i="${i}" class="btn px-4 py-2 rounded-xl text-xs">Enviar</button></div><p class="text-[11px] mu">Para ${esc(f.n)} receber, toque em “Código para ${esc(f.n)}” e envie a ele(a). Só ele(a) vê as mensagens.</p></div>`:''}</div>`}
+function renderFr(){const M=$('#frMain');if(!M)return;badgeFr();const pb=pubOn();
+M.innerHTML=`<div class="card rounded-[28px] p-5 space-y-3"><div class="flex items-center gap-4">${avH(AV,64,myName())}<div class="flex-1"><div class="fd font-extrabold text-xl">${esc(myName())}</div><div class="text-xs mu">${uname()?'@'+esc(uname())+' · ':''}${lvl()[1]} · nível ${lvl()[0]} · 🔥 ${curStreak()} ${curStreak()===1?'dia':'dias'}</div><button data-a="av" class="underline text-xs font-semibold mt-1">Trocar avatar ou foto</button></div><div class="flex-none">${an(curK(),56)}</div></div>
+<div class="flex flex-wrap gap-2"><button data-a="mine" class="btn px-3 py-2 rounded-xl text-xs">👤 Ver meu perfil como os outros veem</button><button data-a="cl" class="soft px-3 py-2 rounded-xl text-xs font-semibold">Copiar link do meu perfil</button><button data-a="cc" class="soft px-3 py-2 rounded-xl text-xs font-semibold">Copiar código do perfil</button></div>
+<label class="flex items-center gap-2 text-xs"><input id="frPub" type="checkbox" ${pb?'checked':''}> Mostrar minha foto e minha evolução no perfil público</label>
+<textarea id="frMy" readonly rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs" aria-label="Código do meu perfil">${pubCode()}</textarea><p class="text-[11px] mu">Qualquer pessoa com este link ou código vê seu perfil, mas só pode pedir amizade. Mensagens só vão por código pessoal, entre amigos.</p></div>
+<div class="card rounded-[28px] p-5 space-y-2"><h3 class="fd font-bold text-lg">Pedir amizade</h3><textarea id="frIn" rows="2" class="inp w-full px-3 py-2 rounded-xl text-xs" placeholder="Cole o link ou o código do perfil de alguém"></textarea><button data-a="add" class="btn px-4 py-2 rounded-xl text-xs">Ver perfil / Pedir amizade</button><p class="text-[11px] mu">Para atualizar o perfil de um amigo ou receber mensagens, cole aqui o “código para você” que ele(a) enviar.</p></div>
+${reqs.length?`<div class="card rounded-[28px] p-5 space-y-3"><h3 class="fd font-bold text-lg">Pedidos de amizade (${reqs.length})</h3>${reqs.map((r,i)=>`<div class="soft rounded-2xl p-4 flex items-center gap-3"><button data-a="reqv" data-i="${i}" class="flex items-center gap-3 flex-1 min-w-0 text-left">${avH(r.av,44,r.n)}<span class="min-w-0"><b class="text-sm">${esc(r.n)}</b><span class="block text-xs mu">pediu para ser seu amigo(a) · toque para ver o perfil</span></span></button><button data-a="acc" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">Aceitar</button><button data-a="dec" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Recusar</button></div>`).join('')}</div>`:''}
+${outs.length?`<div class="card rounded-[28px] p-5 space-y-3"><h3 class="fd font-bold text-lg">Pedidos enviados (${outs.length})</h3>${outs.map((r,i)=>`<div class="soft rounded-2xl p-4 flex items-center gap-3"><button data-a="outv" data-i="${i}" class="flex items-center gap-3 flex-1 min-w-0 text-left">${avH(r.av,44,r.n)}<span class="min-w-0"><b class="text-sm">${esc(r.n)}</b><span class="block text-xs mu">Aguardando aceitar · envie o código do pedido</span></span></button><button data-a="outc" data-i="${i}" class="btn px-3 py-1.5 rounded-xl text-xs">Copiar código</button><button data-a="outx" data-i="${i}" class="soft px-3 py-1.5 rounded-xl text-xs">Cancelar</button></div>`).join('')}</div>`:''}
+<div class="space-y-3">${fr.length?fr.map(frCard).join(''):'<div class="card rounded-[28px] p-8 text-center mu text-sm">Você ainda não tem amigos. Peça amizade a um colega e estudem juntos 🔥</div>'}</div>`}
+const copy=t=>{(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado ✓')).catch(()=>{const e=$('#frMy');if(e){e.value=t;e.focus();e.select()}toast('Selecione e copie o texto do campo')})};
+$('#frMain').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,send=(txt,t)=>{txt=txt.trim().slice(0,140);if(!txt)return;fr[i].chat.push({f:'me',t,txt,ts:Date.now()});save();toast('Salvo! Envie o código para '+fr[i].n+' receber 📨');renderFr()};
+if(a==='av')openAv();else if(a==='cc')copy(pubCode());else if(a==='cl')copy(pubLink());
+else if(a==='mine')showProfile(parse(pubCode()),'me');
+else if(a==='add'){const v=$('#frIn').value;if(importCode(v)&&$('#frIn'))$('#frIn').value='';renderFr()}
+else if(a==='view')showProfile(fr[i],'friend',i);else if(a==='reqv')showProfile(reqs[i],'req',i);else if(a==='outv')showProfile(outs[i],'stranger',i);
+else if(a==='acc')acceptReq(i);else if(a==='dec')declineReq(i);
+else if(a==='outc')copy(codeFor(outs[i].id));else if(a==='outx'){outs.splice(i,1);save();renderFr();toast('Pedido cancelado')}
+else if(a==='cf')copy(codeFor(fr[i].id));
 else if(a==='chat'){openF=openF===fr[i].id?null:fr[i].id;renderFr()}
-else if(a==='rm'){fr.splice(i,1);store.set('cqd_friends',fr);openF=null;renderFr()}
+else if(a==='rm'){fr.splice(i,1);save();openF=null;renderFr()}
 else if(a==='inc')send(b.dataset.x,'inc');else if(a==='send')send($('#frMsg').value,'msg')};
-if(/^#amigo=/.test(location.hash)){setTimeout(()=>{switchTab('friends');$('#frIn').value=location.hash;toast('Convite encontrado! Toque em Adicionar 👥')},1500)}
+$('#frMain').onchange=e=>{if(e.target.id==='frPub'){store.set('cqd_pub',e.target.checked);renderFr();toast(e.target.checked?'Seu perfil mostra foto e evolução':'Seu perfil esconde foto e evolução')}};
+if(/^#amigo=/.test(location.hash)){setTimeout(()=>{switchTab('friends');importCode(location.hash)},1500)}
+badgeFr();
 // ---- consulta ao vivo dos sites oficiais e aviso de concurso encerrado
 const ended=id=>{const d=(store.get('cqd_dates',{})[id]||{}).pv;if(!d)return false;const[y,m,x]=d.split('-').map(Number),t=new Date();t.setHours(0,0,0,0);return new Date(y,m-1,x)<t};
 const _card7=card;card=function(o,c){const h=_card7(o,c);return ended(o.id)?h.replace('>'+o.st+'</span>','>Encerrado</span>'):h};
@@ -955,7 +999,7 @@ const st=j.status==='encerrado'?'🔒 O site indica que as inscrições foram en
 out.innerHTML=`<div class="font-semibold">${st}</div>${j.links.length?'<div class="text-xs font-bold mt-2">Editais e documentos encontrados:</div>'+j.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener" class="block text-xs underline">${esc(l.t)} ↗</a>`).join(''):'<div class="text-xs mu">Nenhum link de edital encontrado na página. Abra o site oficial.</div>'}<div class="text-[11px] mu">Consultado às ${new Date(j.at).toTimeString().slice(0,5)} · fonte: ${esc(j.src)}</div>`}
 catch(e){out.innerHTML=`Não consegui consultar agora. A consulta ao vivo funciona quando o site está publicado na Vercel. <a href="${o.u}" target="_blank" rel="noopener" class="underline font-bold">Abrir o site oficial ↗</a>`}};
 function checkEnded(){const sent=store.get('cqd_endsent',{});let ch=false;favs.forEach(id=>{if(ended(id)&&!sent[id]){sent[id]=1;ch=true;const o=OPP.find(x=>x.id===id);toast('🔒 '+o.t+': a prova já passou. Confira seu resultado no site oficial!');
-try{if('Notification' in window&&Notification.permission==='granted')new Notification(o.t+' encerrado',{body:'Verifique seu resultado no site oficial.'})}catch(e){}}});if(ch)store.set('cqd_endsent',sent)}
+window.pushInbox&&window.pushInbox(o.t+' encerrado','A prova já passou. Verifique seu resultado no site oficial.','concurso');try{if('Notification' in window&&Notification.permission==='granted')new Notification(o.t+' encerrado',{body:'Verifique seu resultado no site oficial.'})}catch(e){}}});if(ch)store.set('cqd_endsent',sent)}
 setTimeout(checkEnded,2500);
 // ---- PWA
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
@@ -1008,7 +1052,7 @@ if(!prof||!$('#onb').classList.contains('hidden'))return;if(Date.now()-store.get
 const _tf8=toggleFav;toggleFav=function(id){const had=favs.includes(id);_tf8(id);if(!had&&'Notification' in window&&Notification.permission==='default')ntOpen()};
 function dailyNotify(){if(!('Notification' in window)||Notification.permission!=='granted'||!store.get('cqd_notif',false)||!favs.length)return;
 const k=todayKey();if(store.get('cqd_dn','')===k)return;store.set('cqd_dn',k);const n=OPP.filter(o=>favs.includes(o.id)).map(o=>o.t).join(', ');
-try{new Notification('Seus concursos 🎯',{body:'Hoje vale conferir o edital de: '+n+'.'})}catch(e){}}
+window.pushInbox&&window.pushInbox('Seus concursos 🎯','Hoje vale conferir o edital de: '+n+'.','concurso');try{new Notification('Seus concursos 🎯',{body:'Hoje vale conferir o edital de: '+n+'.'})}catch(e){}}
 setTimeout(dailyNotify,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyNotify()});
 // ---- conta: nome, sair e nome já preenchido no cadastro
 const au=(()=>{try{return JSON.parse(localStorage.getItem('cqd_users')||'[]').find(u=>u.id===localStorage.getItem('cqd_active'))}catch(e){return null}})();
@@ -1016,6 +1060,83 @@ if($('#acctName'))$('#acctName').textContent=au?'Conta: '+au.n:'';
 if($('#logoutBtn'))$('#logoutBtn').onclick=()=>{try{localStorage.setItem('cqd_active','')}catch(e){}location.reload()};
 if(au){const _op8=typeof openProf==='function'?openProf:null;if(_op8)openProf=function(f){_op8(f);const i=$('#onbName');if(i&&!i.value)i.value=au.n}}
 })();
+// ===== v9: central de notificações, horários de estudo com lembretes, mascote on/off e simulação =====
+(function(){
+const ICON={msg:'💬',amizade:'👥',concurso:'🎯',rotina:'⏰'},DNs=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'agora':m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
+const inbox=()=>store.get('cqd_inbox',[]);
+// ---- banner dentro do app + central de notificações (sino)
+document.body.insertAdjacentHTML('beforeend',`<div id="ntBanner" class="fixed left-1/2 z-[95] card rounded-2xl px-4 py-3 cursor-pointer" style="top:calc(.75rem + env(safe-area-inset-top,0px));width:min(26rem,94vw);transform:translate(-50%,-160%);transition:transform .4s"></div>
+<div id="ntView" class="fixed inset-0 bg-black/45 z-[90] hidden items-center justify-center p-4"><div class="card w-full max-w-sm rounded-[32px] p-6 space-y-3"><div id="ntViewBody"></div><div class="flex flex-wrap gap-2"><button id="ntAgain" class="btn px-4 py-2 rounded-xl text-xs">🔔 Mostrar de novo</button><button id="ntGo" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Abrir</button><button id="ntClose" class="soft px-4 py-2 rounded-xl text-xs font-semibold">Fechar</button></div></div></div>`);
+$('#notif').firstElementChild.insertAdjacentHTML('beforebegin','<div class="font-bold text-sm">Minhas notificações</div><div id="myInbox" class="space-y-1.5 overflow-y-auto" style="max-height:15rem"></div><button id="ntTest" class="soft w-full py-2 rounded-xl text-xs font-semibold">🧪 Testar notificações</button><hr style="border-color:var(--bd)">');
+function paintBell(){const l=inbox(),n=l.filter(x=>!x.r).length,d=$('#bellDot');if(d)d.classList.toggle('hidden',n===0);
+const e=$('#myInbox');if(e)e.innerHTML=l.length?l.slice(0,15).map(x=>`<button data-n="${x.id}" class="soft w-full text-left rounded-xl px-3 py-2 text-xs flex gap-2 items-start" style="${x.r?'opacity:.65':''}"><span>${ICON[x.k]||'🔔'}</span><span class="min-w-0 flex-1"><b>${esc(x.t)}</b>${x.s?' <span class="mu">(simulação)</span>':''}<br><span class="mu">${esc(x.b.slice(0,70))}</span></span><span class="mu text-[10px] flex-none">${ago(x.ts)}</span></button>`).join(''):'<div class="text-xs mu">Nenhuma notificação ainda. Mensagens e alertas ficam guardados aqui para você rever.</div>'}
+function hideB(){$('#ntBanner').style.transform='translate(-50%,-160%)'}
+function banner(id,t,b,k,sim){const e=$('#ntBanner');e.innerHTML=`<div class="flex gap-3 items-start"><span class="text-2xl">${ICON[k]||'🔔'}</span><div class="min-w-0"><div class="text-sm font-bold">${esc(t)}${sim?' <span class="mu font-normal">(simulação)</span>':''}</div><div class="text-xs mu">${esc(b)}</div></div></div>`;e.onclick=()=>{hideB();openNote(id)};e.style.transform='translate(-50%,0)';clearTimeout(e._t);e._t=setTimeout(hideB,6000)}
+function sysNotify(t,b){if(!('Notification' in window)||Notification.permission!=='granted')return;try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,tag:t+b}));else new Notification(t,{body:b})}catch(e){try{new Notification(t,{body:b})}catch(_){}}}
+window.pushInbox=function(t,b,k,sim){const id='n'+Date.now()+Math.random().toString(36).slice(2,5),l=inbox();l.unshift({id,t,b,k:k||'',ts:Date.now(),r:0,s:sim?1:0});store.set('cqd_inbox',l.slice(0,60));paintBell();banner(id,t,b,k,sim);return id};
+window.pushNotif=function(t,b,k,sim){window.pushInbox(t,b,k,sim);sysNotify(t,b)};
+let cur=null;
+function openNote(id){const l=inbox(),x=l.find(y=>y.id===id);if(!x)return;cur=x;x.r=1;store.set('cqd_inbox',l);paintBell();
+$('#ntViewBody').innerHTML=`<div class="text-4xl">${ICON[x.k]||'🔔'}</div><h3 class="fd font-extrabold text-xl mt-1">${esc(x.t)}${x.s?' <span class="mu text-sm font-normal">(simulação)</span>':''}</h3><p class="text-sm mt-2 whitespace-pre-wrap">${esc(x.b)}</p><p class="text-[11px] mu mt-2">Recebida há ${ago(x.ts)}</p>`;
+$('#ntGo').style.display=({msg:1,amizade:1,concurso:1,rotina:1})[x.k]?'':'none';$('#ntView').classList.replace('hidden','flex')}
+$('#ntClose').onclick=()=>$('#ntView').classList.replace('flex','hidden');
+$('#ntAgain').onclick=()=>{if(!cur)return;$('#ntView').classList.replace('flex','hidden');banner(cur.id,cur.t,cur.b,cur.k,cur.s);sysNotify(cur.t,cur.b)};
+$('#ntGo').onclick=()=>{$('#ntView').classList.replace('flex','hidden');$('#notif').classList.add('hidden');switchTab({msg:'friends',amizade:'friends',concurso:'favorites',rotina:'study'}[cur.k]||'overview')};
+$('#myInbox').onclick=e=>{const b=e.target.closest('[data-n]');if(b)openNote(b.dataset.n)};
+$('#bell').onclick=()=>{const n=$('#notif');n.classList.toggle('hidden');if(!n.classList.contains('hidden')){paintBell();setTimeout(()=>{const l=inbox();l.forEach(x=>x.r=1);store.set('cqd_inbox',l);const d=$('#bellDot');if(d)d.classList.add('hidden')},1500)}};
+// ---- simulação para conferir as notificações
+async function simulate(){let st='Notification' in window?Notification.permission:'unsupported';if(st==='default'){try{st=await Notification.requestPermission()}catch(e){}}
+const S=[['Mensagem de Bia','Oi! Bora estudar hoje? 📚','msg'],['ENEM: inscrições abrem amanhã','Confira o edital no site oficial para não perder o prazo.','concurso'],['06:00 · Teste de inglês','Hora de estudar! Bora? 💪','rotina']];
+S.forEach((x,i)=>setTimeout(()=>window.pushNotif(x[0],x[1],x[2],true),700+i*3800));
+toast(st==='granted'?'Simulação: 3 avisos, no app e no sistema 🔔':'Simulação: os avisos aparecem aqui no app. Para os do sistema, permita notificações.')}
+$('#ntTest').onclick=simulate;
+// ---- horários de estudo (ex.: 06:00 Teste de inglês) com lembrete na hora
+let rt=store.get('cqd_routine',[]),rdone=store.get('cqd_rdone',{}),fired=store.get('cqd_rfired',{}),rsel=new Set([1,2,3,4,5]);
+$('#legendCard').insertAdjacentHTML('afterend','<div id="routineCard" class="card rounded-[28px] p-5 space-y-3"></div>');
+const rk=()=>ymd(new Date());
+function todayItems(){const d=new Date(),dow=d.getDay(),a=rt.filter(x=>x.d.includes(dow)).map(x=>({id:x.id,time:x.time,title:x.title,own:1})),pl=[];
+String(notes[dk(d)]||'').split(' · ').forEach(sg=>{if(sg.indexOf('📚')!==0)return;const re=/(\d{2}:\d{2})–(\d{2}:\d{2}) ([^;]+)/g;let m;while((m=re.exec(sg)))pl.push({id:'p'+m[1]+m[3].trim().slice(0,10),time:m[1],title:m[3].trim()})});
+return a.concat(pl).sort((x,y)=>x.time.localeCompare(y.time))}
+function renderRoutine(){const dow=new Date().getDay(),items=todayItems(),k=rk(),st='Notification' in window?Notification.permission:'unsupported';
+$('#routineCard').innerHTML=`<div class="flex items-center justify-between gap-2"><h3 class="fd font-extrabold text-xl">⏰ Meu horário de estudo</h3><span class="text-xs mu">hoje · ${DNs[dow]}</span></div>
+<div class="space-y-1.5">${items.length?items.map(it=>{const dn=rdone[k+'|'+it.id];return`<div class="soft rounded-2xl px-3 py-2 flex items-center gap-3"><button data-a="rd" data-id="${esc(it.id)}" class="w-6 h-6 rounded-md flex-none text-xs font-bold" style="border:2px solid var(--bd2);${dn?'background:var(--ac);color:#18181b':''}" aria-label="Marcar como feito">${dn?'✓':''}</button><b class="text-sm w-14 flex-none">${it.time}</b><span class="text-sm flex-1 ${dn?'line-through mu':''}">${esc(it.title)}</span>${it.own?`<button data-a="rdel" data-id="${esc(it.id)}" class="mu text-xs" aria-label="Apagar">✕</button>`:'<span class="text-[10px] mu">plano</span>'}</div>`}).join(''):'<p class="text-sm mu">Nada marcado para hoje. Adicione um horário abaixo ou gere seu plano semanal.</p>'}</div>
+<div class="soft rounded-2xl p-3 space-y-2"><div class="flex flex-wrap gap-2"><input id="rtTime" type="time" value="06:00" class="inp px-3 py-2 rounded-xl text-sm" aria-label="Horário"><input id="rtTitle" maxlength="60" class="inp flex-1 min-w-[10rem] px-3 py-2 rounded-xl text-sm" placeholder="O que estudar? (ex.: Teste de inglês)"></div>
+<div class="flex flex-wrap gap-1.5">${DNs.map((n,i)=>`<button data-a="rday" data-d="${i}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${rsel.has(i)?'btn':'soft'}">${n}</button>`).join('')}</div>
+<div class="flex flex-wrap gap-2"><button data-a="radd" class="btn px-4 py-2 rounded-xl text-xs">Adicionar horário</button><button data-a="rex" class="soft px-4 py-2 rounded-xl text-xs font-semibold">➕ Exemplo: 06:00 Teste de inglês</button><button data-a="rtest" class="soft px-4 py-2 rounded-xl text-xs font-semibold">🧪 Testar notificações</button></div></div>
+${rt.length?`<div class="text-[11px] mu">Minha rotina: ${rt.map(x=>x.time+' '+esc(x.title)+' ('+x.d.map(d=>DNs[d]).join(', ')+')').join(' · ')}</div>`:''}
+<p class="text-[11px] mu">Notificações do sistema: ${st==='granted'?'ativadas ✅':st==='denied'?'bloqueadas no navegador ⛔':st==='unsupported'?'sem suporte neste navegador':'ainda não permitidas'}. O lembrete toca na hora marcada enquanto o app estiver aberto ou instalado.</p>`}
+$('#routineCard').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='rd'){const key=rk()+'|'+b.dataset.id;rdone[key]=!rdone[key];if(!rdone[key])delete rdone[key];store.set('cqd_rdone',rdone);if(rdone[key])addBonus(3);renderRoutine()}
+else if(a==='rdel'){rt=rt.filter(x=>x.id!==b.dataset.id);store.set('cqd_routine',rt);renderRoutine()}
+else if(a==='rday'){const d=+b.dataset.d;rsel.has(d)?rsel.delete(d):rsel.add(d);const tm=$('#rtTime').value,ti=$('#rtTitle').value;renderRoutine();$('#rtTime').value=tm;$('#rtTitle').value=ti}
+else if(a==='radd'){const tm=$('#rtTime').value,ti=$('#rtTitle').value.trim();if(!tm||!ti){toast('Escolha o horário e escreva o que estudar');return}if(!rsel.size){toast('Marque ao menos um dia da semana');return}
+rt.push({id:'r'+Date.now(),time:tm,title:ti,d:[...rsel].sort()});store.set('cqd_routine',rt);toast('Horário adicionado ⏰');renderRoutine();tick()}
+else if(a==='rex'){rt.push({id:'r'+Date.now(),time:'06:00',title:'Teste de inglês',d:[...rsel].sort()});store.set('cqd_routine',rt);renderRoutine()}
+else if(a==='rtest')simulate()};
+function tick(){const d=new Date(),now=d.getHours()*60+d.getMinutes(),k=rk();let ch=false;
+todayItems().forEach(it=>{const[h,m]=it.time.split(':').map(Number),t=h*60+m,key=k+'|'+it.id;if(now>=t&&now-t<=2&&!fired[key]&&!rdone[key]){fired[key]=1;ch=true;window.pushNotif(it.time+' · '+it.title,'Hora de estudar! Bora? 💪','rotina')}});
+if(ch){const ks=Object.keys(fired);if(ks.length>200)ks.slice(0,ks.length-200).forEach(x=>delete fired[x]);store.set('cqd_rfired',fired)}}
+setInterval(tick,20000);setTimeout(tick,3000);
+const _rs9=renderStudy;renderStudy=function(){_rs9();renderRoutine()};renderRoutine();
+// ---- mascote andando: ligar/desligar
+let walkOn=store.get('cqd_walk',true);
+function applyWalk(){const W=$('#walker'),f=$('#floatM');if(W)W.style.display=walkOn?'':'none';if(f)f.style.display=walkOn?'none':'';const b=$('#walkBtn');if(b)b.textContent='🐾 Mascote andando: '+(walkOn?'ligado':'desligado');const g=$('#greetWalk');if(g)g.textContent=walkOn?'Parar de andar pela tela':'Voltar a andar pela tela'}
+$('#resetBtn').insertAdjacentHTML('beforebegin','<button id="walkBtn" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold mb-2"></button>');
+const toggleWalk=()=>{walkOn=!walkOn;store.set('cqd_walk',walkOn);applyWalk()};$('#walkBtn').onclick=toggleWalk;
+const _g9=greet;greet=function(){_g9();if(!$('#greetWalk')){$('#greet').insertAdjacentHTML('beforeend','<button id="greetWalk" class="underline text-[11px] mu mt-2 block"></button>');$('#greetWalk').onclick=toggleWalk}applyWalk()};
+applyWalk();paintBell();
+})();
+// ---- botão da IA livre para arrastar
+(function(){const f=$('#fabChat');if(!f)return;f.style.touchAction='none';f.style.cursor='grab';f.title='Toque para perguntar à IA. Arraste para mudar de lugar.';f.onclick=null;
+function place(x,y){const w=f.offsetWidth,h=f.offsetHeight;x=Math.min(Math.max(8,x),innerWidth-w-8);y=Math.min(Math.max(8,y),innerHeight-h-8);f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto'}
+const sv=store.get('cqd_fab',null);if(sv)place(sv.x*innerWidth,sv.y*innerHeight);
+let sx=0,sy=0,ox=0,oy=0,mv=false,dr=false;
+f.onpointerdown=e=>{dr=true;mv=false;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect();ox=r.left;oy=r.top;try{f.setPointerCapture(e.pointerId)}catch(x){}};
+f.onpointermove=e=>{if(!dr)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;f.style.cursor='grabbing';place(ox+dx,oy+dy)};
+f.onpointerup=()=>{if(!dr)return;dr=false;f.style.cursor='grab';if(mv){const r=f.getBoundingClientRect();store.set('cqd_fab',{x:r.left/innerWidth,y:r.top/innerHeight})}else switchTab('chat')};
+f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchTab('chat')}};
+addEventListener('resize',()=>{const q=store.get('cqd_fab',null);if(q)place(q.x*innerWidth,q.y*innerHeight)})})();
 // ---- recomeçar do zero (apaga os dados da conta atual e abre como na primeira vez)
 (function(){const b=document.getElementById('resetBtn');if(!b)return;let t;
 b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Apagar TODOS os meus dados? Toque de novo';clearTimeout(t);t=setTimeout(()=>{b.dataset.s='';b.textContent='♻️ Recomeçar do zero'},5000);return}
@@ -1037,7 +1158,7 @@ function enter(id){try{ls().setItem('cqd_active',id)}catch(e){}fresh(id);var o=d
 function migrate(id){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('cqd_')===0&&G.indexOf(k)<0){st.setItem('u_'+id+'_'+k,st.getItem(k));st.removeItem(k)}})}
 function wipe(id){var st=ls(),ks=[];for(var i=0;i<st.length;i++)ks.push(st.key(i));ks.forEach(function(k){if(k.indexOf('u_'+id+'_')===0)st.removeItem(k)});saveUsers(users().filter(function(u){return u.id!==id}))}
 function shell(inner){var o=document.getElementById('loginScr');if(!o){o=document.createElement('div');o.id='loginScr';o.className='fixed inset-0 z-[120] overflow-y-auto';o.style.background='var(--bg)';document.body.appendChild(o)}
-o.innerHTML='<div class="min-h-full flex items-center justify-center p-5"><div class="card w-full max-w-sm rounded-[32px] p-6 space-y-4"><div class="text-center"><div class="text-5xl">🐮</div><h1 class="fd font-extrabold text-2xl mt-1">CorreQueDá</h1><p class="text-xs mu">Feito para os estudantes da EREM Martins Júnior</p></div>'+inner+'<p class="text-[11px] mu text-center">As contas ficam salvas só neste aparelho. Para entrar em outro dispositivo, é preciso ligar o banco de dados online.</p></div></div>';return o}
+o.innerHTML='<div class="min-h-full flex items-center justify-center p-5"><div class="card w-full max-w-sm rounded-[32px] p-6 space-y-4"><div class="text-center"><div class="text-5xl">🐮</div><h1 class="fd font-extrabold text-2xl mt-1">CorreQueDá</h1><p class="text-xs mu">Feito para os estudantes da EREM Martins Júnior</p></div>'+inner+'<p class="text-[11px] mu text-center">As contas ficam salvas só neste aparelho, e o nome de usuário é único aqui. Para ser único no mundo todo e entrar em outro dispositivo, é preciso ligar o banco de dados online.</p></div></div>';return o}
 function viewPick(){var u=users();if(!u.length){viewNew();return}
 var o=shell('<div class="space-y-2"><div class="text-xs font-bold uppercase tracking-wider mu">Entrar como</div>'+u.map(function(x){return'<button data-u="'+esc(x.id)+'" class="soft w-full rounded-2xl p-3 flex items-center gap-3 text-left"><span style="width:36px;height:36px;border-radius:50%;background:var(--ac);color:#18181b;display:flex;align-items:center;justify-content:center;font-weight:800">'+esc(x.n.charAt(0).toUpperCase())+'</span><b class="text-sm">'+esc(x.n)+'</b></button>'}).join('')+'</div><button id="lgNew" class="btn w-full py-3 rounded-2xl text-sm">➕ Criar nova conta</button>');
 o.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){viewPin(b.dataset.u)}});o.querySelector('#lgNew').onclick=viewNew}
@@ -1048,10 +1169,10 @@ async function go(){var v=pin.value.trim();if(!/^\d{4,6}$/.test(v)){o.querySelec
 o.querySelector('#lgGo').onclick=go;pin.onkeydown=function(e){if(e.key==='Enter')go()};o.querySelector('#lgBack').onclick=viewPick;
 var fg=o.querySelector('#lgForgot');fg.onclick=function(){if(fg.dataset.s!=='1'){fg.dataset.s='1';fg.textContent='Isso apaga TODOS os dados desta conta neste aparelho. Toque de novo para confirmar.';return}wipe(id);viewPick()}}
 function viewNew(err){var has=users().length>0;
-var o=shell('<div class="space-y-2"><label class="text-xs font-bold uppercase tracking-wider mu" for="lgName">Seu nome</label><input id="lgName" maxlength="24" autocomplete="name" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Como quer ser chamado(a)?"><label class="text-xs font-bold uppercase tracking-wider mu" for="lgP1">Crie um PIN (4 a 6 números)</label><input id="lgP1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm"><input id="lgP2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Repita o PIN"></div><div id="lgErr" class="text-xs text-center" style="min-height:1rem">'+(err||'')+'</div><button id="lgMk" class="btn w-full py-3 rounded-2xl text-sm">Criar conta e entrar</button>'+(has?'<button id="lgBack" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">Voltar</button>':''));
+var o=shell('<div class="space-y-2"><label class="text-xs font-bold uppercase tracking-wider mu" for="lgName">Nome de usuário</label><input id="lgName" maxlength="20" autocomplete="username" autocapitalize="none" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Ex.: ana_silva (só você pode usar)"><div class="text-[11px] mu">3 a 20 letras, números, _ ou ponto, sem espaços. Cada nome de usuário é único.</div><label class="text-xs font-bold uppercase tracking-wider mu" for="lgP1">Crie um PIN (4 a 6 números)</label><input id="lgP1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm"><input id="lgP2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="inp w-full px-4 py-3 rounded-2xl text-sm" placeholder="Repita o PIN"></div><div id="lgErr" class="text-xs text-center" style="min-height:1rem">'+(err||'')+'</div><button id="lgMk" class="btn w-full py-3 rounded-2xl text-sm">Criar conta e entrar</button>'+(has?'<button id="lgBack" class="soft w-full py-2.5 rounded-2xl text-xs font-semibold">Voltar</button>':''));
 var e=function(t){o.querySelector('#lgErr').textContent=t};
-o.querySelector('#lgMk').onclick=async function(){var n=o.querySelector('#lgName').value.trim().slice(0,24),a=o.querySelector('#lgP1').value.trim(),b=o.querySelector('#lgP2').value.trim();
-if(n.length<2){e('Digite seu nome.');return}if(!/^\d{4,6}$/.test(a)){e('O PIN precisa ter de 4 a 6 números.');return}if(a!==b){e('Os PINs não são iguais.');return}
+o.querySelector('#lgMk').onclick=async function(){var n=o.querySelector('#lgName').value.trim().slice(0,20),a=o.querySelector('#lgP1').value.trim(),b=o.querySelector('#lgP2').value.trim();
+if(!/^[A-Za-z0-9_.]{3,20}$/.test(n)){e('Use de 3 a 20 letras, números, _ ou ponto, sem espaços.');return}if(users().some(function(u){return u.n.toLowerCase()===n.toLowerCase()})){e('Esse nome de usuário já está em uso. Escolha outro.');return}if(!/^\d{4,6}$/.test(a)){e('O PIN precisa ter de 4 a 6 números.');return}if(a!==b){e('Os PINs não são iguais.');return}
 var all=users(),id=Math.random().toString(36).slice(2,10),salt=Math.random().toString(36).slice(2,12),first=all.length===0;
 all.push({id:id,n:n,s:salt,h:await hash(a,salt)});saveUsers(all);if(first)dropLegacy();try{ls().setItem('rst_v2_'+id,'1')}catch(e){}enter(id)};
 if(has)o.querySelector('#lgBack').onclick=viewPick}

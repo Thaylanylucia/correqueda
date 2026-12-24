@@ -25,9 +25,9 @@ Regras:
 
 const EXPLAIN_EXTRA = `\nModo explicação de erro: o aluno errou uma questão. Explique de forma simples por que a resposta dele está errada, por que o gabarito está certo e como evitar o mesmo erro.`;
 
-async function callGemini(model, key, body) {
+async function callGemini(model, key, body, ms) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
+  const timer = setTimeout(() => ctrl.abort(), ms);
   try {
     return await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -104,11 +104,16 @@ module.exports = async function handler(req, res) {
 
   let sawQuota = false;
 
+  const deadline = Date.now() + 8500;
+
   for (const model of MODELS) {
+    const left = deadline - Date.now();
+    if (left < 1500) break;
     let r;
     try {
-      r = await callGemini(model, key, payload);
+      r = await callGemini(model, key, payload, left);
     } catch (e) {
+      console.error('[chat] falha de rede ou tempo esgotado no modelo', model);
       continue;
     }
 

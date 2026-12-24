@@ -1,5 +1,7 @@
 // service-worker.js — funcionamento offline do CorreQueDá
-const CACHE = 'correquda-v2';
+// A cada versão nova do site, troque VERSION aqui e em public/version.json (veja o guia). Assim o celular atualiza sozinho.
+const VERSION = '2026-12-23.3';
+const CACHE = 'correquda-' + VERSION;
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 const CDN = [
   'cdn.tailwindcss.com',
@@ -13,28 +15,49 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(new Request(url, { cache: 'reload' })))))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      const upgraded = keys.some((k) => k !== CACHE);
+      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+      await self.clients.claim();
+      if (upgraded) {
+        const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        list.forEach((c) => {
+          c.postMessage({ type: 'UPDATED', v: VERSION });
+          if ('navigate' in c) c.navigate(c.url).catch(() => {});
+        });
+      }
+    })()
   );
 });
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request, { cache: 'no-store' });
+    if (response && response.ok) cache.put(request, response.clone());
+    return response;
+  } catch (e) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    if (request.mode === 'navigate') return (await cache.match('/index.html')) || (await cache.match('/'));
+    throw e;
+  }
+}
 
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(CACHE);
   const cached = await cache.match(request);
   const network = fetch(request)
     .then((response) => {
-      if (response && (response.ok || response.type === 'opaque')) {
-        cache.put(request, response.clone());
-      }
+      if (response && (response.ok || response.type === 'opaque')) cache.put(request, response.clone());
       return response;
     })
     .catch(() => cached);
@@ -46,25 +69,16 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  const same = url.origin === self.location.origin;
 
-  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
+  if (same && (url.pathname.startsWith('/api/') || url.pathname === '/version.json')) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
-          return response;
-        })
-        .catch(() =>
-          caches.match('/index.html').then((r) => r || caches.match('/'))
-        )
-    );
+  if (same) {
+    event.respondWith(networkFirst(request));
     return;
   }
 
-  if (url.origin === self.location.origin || CDN.includes(url.hostname)) {
+  if (CDN.includes(url.hostname)) {
     event.respondWith(staleWhileRevalidate(request));
   }
 });

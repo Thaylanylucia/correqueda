@@ -792,7 +792,7 @@ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'appl
 if(st===429)return{ok:false,err:'A cota geral da escola acabou por hoje. Tente de novo amanhã, tá? 💙'};
 if(r.ok){const j=await r.json(),t=(j.reply||'').trim();if(t)return done(t)}}catch(e){st=0}
 const c=await viaClaude(message,history);if(c)return done(c);
-return{ok:false,err:st===0||st===404?'A IA não está conectada: a rota api/chat.js precisa estar na pasta api do projeto na Vercel. (código '+st+')':st===500?'A IA ainda não foi configurada: falta a variável GEMINI_API_KEY na Vercel. (código 500)':'A IA está indisponível agora. Tente de novo em instantes. (código '+st+')'}}
+return{ok:false,err:st===0||st===404?'A IA não está conectada: a rota api/chat não respondeu (código '+st+'). Abra a aba Tire dúvidas e toque em “Testar conexão da IA”.':st===500?'A IA ainda não foi configurada: falta a variável GEMINI_API_KEY na Vercel. (código 500)':'A IA está indisponível agora. Tente de novo em instantes. (código '+st+')'}}
 window.cqdAI={aiCall,left,quota,LIM};
 // ---- aba Provas
 $('#tab-favorites').insertAdjacentHTML('afterend','<section id="tab-exams" class="tab space-y-6"><div><h2 class="fd font-extrabold text-3xl">Provas e simulados 📝</h2><p class="text-sm mu mt-1">Refaça provas dos concursos com correção automática pelo gabarito oficial ou monte um simulado nas matérias em que você precisa melhorar.</p></div><div id="exMain" class="space-y-6"></div></section>');
@@ -1238,6 +1238,13 @@ if(!j||!j.v)return;const seen=localStorage.getItem('cqd_vseen');if(!seen){localS
 setTimeout(check,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='UPDATED'&&sessionStorage.getItem('cqd_swr')!==e.data.v){sessionStorage.setItem('cqd_swr',e.data.v);location.reload()}});
 })();
+// ---- diagnóstico da conexão com a IA e com o servidor
+(function(){const q=$('#chQ');if(!q)return;q.insertAdjacentHTML('afterend','<div class="flex flex-wrap items-center gap-2"><button id="diagBtn" class="soft px-3 py-2 rounded-xl text-xs font-semibold">🔧 Testar conexão da IA</button><span id="diagOut" class="text-xs mu"></span></div>');
+$('#diagBtn').onclick=async()=>{const o=$('#diagOut');o.textContent='Testando...';
+const one=async u=>{try{const r=await fetch(u,{cache:'no-store'});let j=null;try{j=await r.json()}catch(e){}return{st:r.status,j}}catch(e){return{st:0,j:null}}};
+const say=(n,x,extra)=>x.st===200?'✅ '+n+' respondendo'+(extra||''):x.st===404?'❌ '+n+': a rota não existe neste site (404). A pasta api precisa estar na raiz do projeto na Vercel.':x.st===0?'❌ '+n+': sem resposta (sem internet, ou este não é o site da Vercel).':'⚠️ '+n+': erro '+x.st;
+const c=await one('/api/chat'),s=await one('/api/social');
+o.innerHTML=esc(say('api/chat',c,c.j&&c.j.hasKey===false?' · mas falta a variável GEMINI_API_KEY':c.j?' · chave configurada':''))+'<br>'+esc(say('api/social',s,s.j&&s.j.hasDb===false?' · mas falta ligar o banco (Upstash)':''))}})();
 // ---- recomeçar do zero (apaga os dados da conta atual e abre como na primeira vez)
 (function(){const b=document.getElementById('resetBtn');if(!b)return;let t;
 b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Apagar TODOS os meus dados? Toque de novo';clearTimeout(t);t=setTimeout(()=>{b.dataset.s='';b.textContent='♻️ Recomeçar do zero'},5000);return}

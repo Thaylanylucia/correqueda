@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
   if (!base) return res.status(400).json({ ok: false, error: 'unknown_id' });
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
+  const timer = setTimeout(() => ctrl.abort(), 8000);
 
   try {
     const r = await fetch(base, {
